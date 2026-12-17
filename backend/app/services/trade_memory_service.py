@@ -29,73 +29,81 @@ class TradeMemoryService:
         return conn
 
     @staticmethod
-    def init_db(conn: Optional[sqlite3.Connection] = None):
-        close_needed = False
-        if conn is None:
-            conn = TradeMemoryService.get_connection()
-            close_needed = True
+    def _apply_schema(conn: sqlite3.Connection):
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS trade_memory (
+                trade_id TEXT PRIMARY KEY,
+                broker_ticket TEXT,
+                order_id TEXT,
+                deal_id TEXT,
+                account_id TEXT NOT NULL,
+                strategy_track TEXT NOT NULL,
+                symbol TEXT NOT NULL,
+                side TEXT NOT NULL,
+                volume_lots REAL NOT NULL,
+                entry_price REAL NOT NULL,
+                exit_price REAL NOT NULL,
+                sl_price REAL,
+                tp_price REAL,
+                planned_risk_usd REAL,
+                gross_pnl_usd REAL NOT NULL,
+                commission_usd REAL DEFAULT 0.0,
+                swap_usd REAL DEFAULT 0.0,
+                net_pnl_usd REAL NOT NULL,
+                r_multiple REAL,
+                entry_time TEXT NOT NULL,
+                exit_time TEXT NOT NULL,
+                duration_seconds REAL,
+                exit_reason TEXT NOT NULL,
+                market_session TEXT,
+                spread_at_entry REAL,
+                ema_fast REAL,
+                ema_slow REAL,
+                atr_at_entry REAL,
+                trigger_candle_body REAL,
+                htf_bias TEXT,
+                outcome_class TEXT NOT NULL,
+                post_trade_explanation TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                execution_type TEXT DEFAULT 'ACTUAL_DEMO',
+                status TEXT DEFAULT 'CLOSED',
+                strategy_version TEXT DEFAULT 'v1.0.0',
+                instrument_type TEXT DEFAULT 'CFD',
+                signal_time TEXT,
+                signal_reason_json TEXT,
+                slippage_pts REAL DEFAULT 0.0,
+                mfe_price REAL,
+                mfe_r REAL DEFAULT 0.0,
+                mae_price REAL,
+                mae_r REAL DEFAULT 0.0,
+                outcome_status TEXT DEFAULT 'UNKNOWN',
+                failure_analysis_json TEXT,
+                learning_recommendations_json TEXT
+            )
+        """)
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_trade_mem_acc ON trade_memory(account_id)")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_trade_mem_track ON trade_memory(strategy_track)")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_trade_mem_sym ON trade_memory(symbol)")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_trade_mem_exec ON trade_memory(execution_type)")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_trade_mem_status ON trade_memory(outcome_status)")
 
-        try:
-            with conn:
-                conn.execute("""
-                    CREATE TABLE IF NOT EXISTS trade_memory (
-                        trade_id TEXT PRIMARY KEY,
-                        broker_ticket TEXT,
-                        order_id TEXT,
-                        deal_id TEXT,
-                        account_id TEXT NOT NULL,
-                        strategy_track TEXT NOT NULL,
-                        symbol TEXT NOT NULL,
-                        side TEXT NOT NULL,
-                        volume_lots REAL NOT NULL,
-                        entry_price REAL NOT NULL,
-                        exit_price REAL NOT NULL,
-                        sl_price REAL,
-                        tp_price REAL,
-                        planned_risk_usd REAL,
-                        gross_pnl_usd REAL NOT NULL,
-                        commission_usd REAL DEFAULT 0.0,
-                        swap_usd REAL DEFAULT 0.0,
-                        net_pnl_usd REAL NOT NULL,
-                        r_multiple REAL,
-                        entry_time TEXT NOT NULL,
-                        exit_time TEXT NOT NULL,
-                        duration_seconds REAL,
-                        exit_reason TEXT NOT NULL,
-                        market_session TEXT,
-                        spread_at_entry REAL,
-                        ema_fast REAL,
-                        ema_slow REAL,
-                        atr_at_entry REAL,
-                        trigger_candle_body REAL,
-                        htf_bias TEXT,
-                        outcome_class TEXT NOT NULL,
-                        post_trade_explanation TEXT NOT NULL,
-                        created_at TEXT NOT NULL,
-                        execution_type TEXT DEFAULT 'ACTUAL_DEMO',
-                        status TEXT DEFAULT 'CLOSED',
-                        strategy_version TEXT DEFAULT 'v1.0.0',
-                        instrument_type TEXT DEFAULT 'CFD',
-                        signal_time TEXT,
-                        signal_reason_json TEXT,
-                        slippage_pts REAL DEFAULT 0.0,
-                        mfe_price REAL,
-                        mfe_r REAL DEFAULT 0.0,
-                        mae_price REAL,
-                        mae_r REAL DEFAULT 0.0,
-                        outcome_status TEXT DEFAULT 'UNKNOWN',
-                        failure_analysis_json TEXT,
-                        learning_recommendations_json TEXT
-                    )
-                """)
-                conn.execute("CREATE INDEX IF NOT EXISTS idx_trade_mem_acc ON trade_memory(account_id)")
-                conn.execute("CREATE INDEX IF NOT EXISTS idx_trade_mem_track ON trade_memory(strategy_track)")
-                conn.execute("CREATE INDEX IF NOT EXISTS idx_trade_mem_sym ON trade_memory(symbol)")
-                conn.execute("CREATE INDEX IF NOT EXISTS idx_trade_mem_exec ON trade_memory(execution_type)")
-                conn.execute("CREATE INDEX IF NOT EXISTS idx_trade_mem_status ON trade_memory(outcome_status)")
-        finally:
-            if close_needed:
-                conn.close()
+    @staticmethod
+    def init_db(conn: Optional[sqlite3.Connection] = None):
+        """
+        Initialize TradeMemory schema.
+        Transaction ownership:
+        - When conn is None, this method owns the connection and commits/closes it.
+        - When conn is caller-provided, this method NEVER commits, rolls back, or closes conn.
+        """
+        if conn is None:
+            own = TradeMemoryService.get_connection()
+            try:
+                with own:
+                    TradeMemoryService._apply_schema(own)
+            finally:
+                own.close()
+        else:
+            TradeMemoryService._apply_schema(conn)
 
     @staticmethod
     def classify_outcome(trade_data: Dict[str, Any]) -> str:
@@ -362,6 +370,68 @@ class TradeMemoryService:
                         except Exception:
                             pass
                 results.append(d)
+            return results
+        finally:
+            conn.close()
+
+    @classmethod
+    def get_all_trade_history(
+        cls,
+        account_id: Optional[str] = None,
+        track: Optional[str] = None,
+        execution_type: Optional[str] = None,
+        batch_size: int = 1000,
+    ) -> List[Dict[str, Any]]:
+        """
+        Paginates deterministically across the entire matching trade_memory set
+        using SQLite rowid keyset pagination inside a single connection so >5,000
+        records are retrieved completely without silent LIMIT truncation.
+        """
+        if batch_size is None or int(batch_size) <= 0:
+            batch_size = 1000
+        batch_size = int(batch_size)
+        cls.init_db()
+        conn = cls.get_connection()
+        try:
+            results: List[Dict[str, Any]] = []
+            last_rowid: Optional[int] = None
+            while True:
+                query = "SELECT rowid AS _tm_rowid, * FROM trade_memory WHERE 1=1"
+                params: List[Any] = []
+                if account_id:
+                    query += " AND account_id = ?"
+                    params.append(account_id)
+                if track:
+                    query += " AND strategy_track = ?"
+                    params.append(track)
+                if execution_type:
+                    query += " AND execution_type = ?"
+                    params.append(execution_type)
+                if last_rowid is not None:
+                    query += " AND rowid < ?"
+                    params.append(last_rowid)
+                query += " ORDER BY rowid DESC LIMIT ?"
+                params.append(batch_size)
+
+                rows = conn.execute(query, params).fetchall()
+                if not rows:
+                    break
+                prev_last = last_rowid
+                for r in rows:
+                    d = dict(r)
+                    rid = d.pop("_tm_rowid", None)
+                    for json_field in ("post_trade_explanation", "failure_analysis_json", "learning_recommendations_json", "signal_reason_json"):
+                        if d.get(json_field):
+                            try:
+                                d[json_field] = json.loads(d[json_field])
+                            except Exception:
+                                pass
+                    results.append(d)
+                    last_rowid = rid
+                if last_rowid is None or (prev_last is not None and last_rowid >= prev_last):
+                    raise RuntimeError("TradeMemoryService keyset pagination cursor failed to advance")
+                if len(rows) < batch_size:
+                    break
             return results
         finally:
             conn.close()

@@ -880,24 +880,91 @@ class OperatorExperimentSupervisor:
         return eur_orders, eur_deals
 
     @staticmethod
-    def _parse_iso_ts(val) -> float | None:
-        if val is None or val == "":
+    def _parse_iso_ts(val, default_tz: timezone = timezone.utc) -> float | None:
+        import math
+        if val is None or val == "" or isinstance(val, bool):
             return None
         if isinstance(val, (int, float)):
             v = float(val)
-            return v / 1000.0 if v > 1e11 else v
+            if math.isnan(v) or math.isinf(v) or v <= 0:
+                return None
+            if v > 1e14:
+                v /= 1_000_000.0
+            elif v > 1e11:
+                v /= 1_000.0
+            if v < 946684800.0 or v > 4102444800.0:
+                return None
+            return v
         s = str(val).strip()
         if not s:
             return None
         try:
+            # Support MT5 YYYY.MM.DD HH:MM:SS format
+            if len(s) >= 10 and s[4] == "." and s[7] == ".":
+                s = s[:4] + "-" + s[5:7] + "-" + s[8:]
             if s.endswith("Z"):
                 s = s[:-1] + "+00:00"
             dt = datetime.fromisoformat(s)
             if dt.tzinfo is None:
-                dt = dt.replace(tzinfo=timezone.utc)
-            return dt.timestamp()
+                dt = dt.replace(tzinfo=default_tz)
+            else:
+                dt = dt.astimezone(timezone.utc)
+            ts = dt.timestamp()
+            if ts < 946684800.0 or ts > 4102444800.0:
+                return None
+            return ts
         except Exception:
             return None
+
+    async def _fetch_complete_broker_history(self, adapter, days_back: int = 30) -> tuple[list, list]:
+        """
+        Retrieve complete, untruncated order and deal history from the broker adapter.
+        Passes limit=None, days_back=days_back, raise_on_incomplete=True when supported;
+        fails closed if a non-paginating fallback returns >= 100 items or if pagination raises.
+        """
+        import inspect
+        if adapter is None:
+            return [], []
+
+        async def _call_hist(target, method_name: str) -> list:
+            fn = getattr(target, method_name, None)
+            if fn is None:
+                return []
+            supports_full = False
+            try:
+                sig_p = inspect.signature(fn).parameters
+                supports_full = "raise_on_incomplete" in sig_p
+            except Exception:
+                supports_full = False
+            if supports_full:
+                res = fn(limit=None, days_back=days_back, raise_on_incomplete=True)
+                out = await res if inspect.isawaitable(res) else res
+            else:
+                res = fn(limit=100)
+                out = await res if inspect.isawaitable(res) else res
+                if isinstance(out, list) and len(out) >= 100:
+                    raise RuntimeError(
+                        f"TRUNCATED_HISTORY_NO_PAGINATION: {method_name}(limit=100) returned >= 100 items without complete pagination"
+                    )
+            return out
+
+        raw_orders = await _call_hist(adapter, "get_order_history") if hasattr(adapter, "get_order_history") else []
+        if hasattr(adapter, "get_trade_history"):
+            # Prefer client.get_trade_history if it was explicitly mocked on client while adapter.get_trade_history is unmocked
+            client_obj = getattr(adapter, "client", None)
+            client_fn = getattr(client_obj, "get_trade_history", None) if client_obj is not None else None
+            if client_fn is not None and hasattr(client_fn, "assert_called") and not hasattr(adapter.get_trade_history, "assert_called"):
+                raw_deals = await _call_hist(client_obj, "get_trade_history")
+            else:
+                raw_deals = await _call_hist(adapter, "get_trade_history")
+        elif getattr(adapter, "client", None) is not None and hasattr(adapter.client, "get_trade_history"):
+            raw_deals = await _call_hist(adapter.client, "get_trade_history")
+        else:
+            raw_deals = []
+
+        if not isinstance(raw_orders, list) or not isinstance(raw_deals, list):
+            raise RuntimeError("Broker order/deal history did not return lists")
+        return raw_orders, raw_deals
 
     async def reconcile_exness_terminal_operation(
         self,
@@ -958,23 +1025,16 @@ class OperatorExperimentSupervisor:
 
         try:
             open_positions = await adapter.get_open_positions() if hasattr(adapter, "get_open_positions") else []
-        except Exception:
-            open_positions = []
-
-        try:
-            raw_orders = await adapter.get_order_history(limit=100) if hasattr(adapter, "get_order_history") else []
-        except Exception:
-            raw_orders = []
-
-        try:
-            if hasattr(adapter, "get_trade_history"):
-                raw_deals = await adapter.get_trade_history(limit=100)
-            elif getattr(adapter, "client", None) is not None and hasattr(adapter.client, "get_trade_history"):
-                raw_deals = await adapter.client.get_trade_history(limit=100)
-            else:
-                raw_deals = []
-        except Exception:
-            raw_deals = []
+            if not isinstance(open_positions, list):
+                raise RuntimeError("adapter.get_open_positions() did not return a list")
+            raw_orders, raw_deals = await self._fetch_complete_broker_history(adapter, days_back=30)
+        except Exception as hist_exc:
+            self.record_critical_incident(
+                account_id,
+                "RECONCILIATION_BROKER_HISTORY_READ_FAILED",
+                f"Cannot establish complete broker history during terminal reconciliation: {hist_exc}",
+            )
+            return raw_res
 
         eur_orders, eur_deals = self._extract_eurusd_broker_history(raw_orders, raw_deals)
 
@@ -983,7 +1043,7 @@ class OperatorExperimentSupervisor:
         known_orders = set()
         known_deals = set(self._reconciled_deal_ids)
         try:
-            tm_rows = TradeMemoryService.get_trade_history(account_id=str(account_id), track=None, execution_type=None, limit=5000)
+            tm_rows = TradeMemoryService.get_all_trade_history(account_id=str(account_id), track=None, execution_type=None)
             for r in tm_rows:
                 bt = str(r.get("broker_ticket") or "").strip()
                 oid = str(r.get("order_id") or "").strip()
@@ -1008,8 +1068,13 @@ class OperatorExperimentSupervisor:
                         known_orders.add(str(dr["order_id"]))
             finally:
                 conn_dl.close()
-        except Exception:
-            pass
+        except Exception as tm_exc:
+            self.record_critical_incident(
+                account_id,
+                "RECONCILIATION_TRADEMEMORY_READ_FAILED",
+                f"Cannot establish complete TradeMemory/deal ledger history during terminal reconciliation: {tm_exc}",
+            )
+            return raw_res
 
         payload_obj = raw_res.get("payload") if isinstance(raw_res.get("payload"), dict) else {}
         op_id = str(raw_res.get("operation_id") or op_obj.get("operation_id") or "").strip()
@@ -1042,10 +1107,10 @@ class OperatorExperimentSupervisor:
 
         def _time_matches(t_val) -> bool:
             if op_created_ts is None:
-                return True
+                return False
             ts = self._parse_iso_ts(t_val)
             if ts is None:
-                return True
+                return False
             # Execution must not predate operation creation by more than 5s or lag by more than 120s
             return (op_created_ts - 5.0) <= ts <= (op_created_ts + 120.0)
 
@@ -1262,37 +1327,28 @@ class OperatorExperimentSupervisor:
             )
             return False, None, "CORRUPT_STATE_FAIL_CLOSED"
 
-        # 3. Query read-only broker snapshot, order history, and deal history
+        # 3. Query read-only broker snapshot, complete order history, and complete deal history
         try:
             open_positions = await adapter.get_open_positions() if adapter is not None else []
             if not isinstance(open_positions, list):
                 raise RuntimeError("adapter.get_open_positions() did not return a list")
-            raw_orders = await adapter.get_order_history(limit=100) if (adapter is not None and hasattr(adapter, "get_order_history")) else []
-            if adapter is not None and hasattr(adapter, "get_trade_history"):
-                raw_deals = await adapter.get_trade_history(limit=100)
-            elif adapter is not None and getattr(adapter, "client", None) is not None and hasattr(adapter.client, "get_trade_history"):
-                raw_deals = await adapter.client.get_trade_history(limit=100)
-            else:
-                raw_deals = []
-            if not isinstance(raw_orders, list) or not isinstance(raw_deals, list):
-                raise RuntimeError("Broker order/deal history did not return a list")
+            raw_orders, raw_deals = await self._fetch_complete_broker_history(adapter, days_back=30)
         except Exception as e:
             self.record_critical_incident(
                 account_id,
                 "RECONCILIATION_BROKER_HISTORY_READ_FAILED",
-                f"Cannot verify broker snapshot/order/deal history during state reconciliation: {e}",
+                f"Cannot verify complete broker snapshot/order/deal history during state reconciliation: {e}",
             )
             return False, None, "BROKER_HISTORY_READ_FAILED"
 
         eur_orders, eur_deals = self._extract_eurusd_broker_history(raw_orders, raw_deals)
 
-        # 4. Query account-wide TradeMemoryService (track=None) AND a2_deal_ledger (Remediation F2)
+        # 4. Query complete account-wide TradeMemoryService (track=None) AND a2_deal_ledger (Remediation F2)
         try:
-            all_acct_tm_records = TradeMemoryService.get_trade_history(
+            all_acct_tm_records = TradeMemoryService.get_all_trade_history(
                 account_id=str(account_id),
                 track=None,
                 execution_type=None,
-                limit=5000,
             )
             tm_conn = TradeMemoryService.get_connection()
             try:

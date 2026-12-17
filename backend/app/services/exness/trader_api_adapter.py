@@ -1214,21 +1214,28 @@ class ExnessTraderAPIAdapter(ExnessBaseAdapter):
             return 503, {"error": "ACCESS_POINT_UNRESOLVED"}
         body_str = json.dumps(body, separators=(",", ":"), ensure_ascii=False) if body is not None else None
         headers = self.sign_request(method, path, body=body_str, idempotency_key=idempotency_key)
+        max_attempts = 3 if method.upper() == "GET" else 1
         async with httpx.AsyncClient(timeout=timeout) as client:
-            if method.upper() == "GET":
-                res = await client.get(f"{ap}{path}", headers=headers)
-            elif method.upper() == "POST":
-                res = await client.post(f"{ap}{path}", headers=headers, content=body_str.encode("utf-8") if body_str else b"")
-            elif method.upper() == "PATCH":
-                res = await client.patch(f"{ap}{path}", headers=headers, content=body_str.encode("utf-8") if body_str else b"")
-            elif method.upper() == "DELETE":
-                res = await client.delete(f"{ap}{path}", headers=headers)
-            else:
-                res = await client.request(method.upper(), f"{ap}{path}", headers=headers)
-            try:
-                return res.status_code, res.json()
-            except Exception:
-                return res.status_code, {"raw": res.text}
+            for attempt in range(max_attempts):
+                if attempt > 0:
+                    headers = self.sign_request(method, path, body=body_str, idempotency_key=idempotency_key)
+                if method.upper() == "GET":
+                    res = await client.get(f"{ap}{path}", headers=headers)
+                elif method.upper() == "POST":
+                    res = await client.post(f"{ap}{path}", headers=headers, content=body_str.encode("utf-8") if body_str else b"")
+                elif method.upper() == "PATCH":
+                    res = await client.patch(f"{ap}{path}", headers=headers, content=body_str.encode("utf-8") if body_str else b"")
+                elif method.upper() == "DELETE":
+                    res = await client.delete(f"{ap}{path}", headers=headers)
+                else:
+                    res = await client.request(method.upper(), f"{ap}{path}", headers=headers)
+                if res.status_code == 429 and attempt < (max_attempts - 1):
+                    await asyncio.sleep(0.65 * (attempt + 1))
+                    continue
+                try:
+                    return res.status_code, res.json()
+                except Exception:
+                    return res.status_code, {"raw": res.text}
 
     async def get_account_configuration(self, force_refresh: bool = False) -> Dict[str, Any]:
         """
@@ -1432,14 +1439,18 @@ class ExnessTraderAPIAdapter(ExnessBaseAdapter):
         cache_key = (self.account_id, clean_sym)
         now = time.time()
         cached = _CONDITIONS_CACHE.get(cache_key)
-        if cached and (now - cached[0]) < 60.0:
+        if cached and (now - cached[0]) < 3600.0:
+            if cached[1] is None:
+                return None
             res_copy = dict(cached[1])
             res_copy["requested_symbol"] = symbol
             return res_copy
 
         async with _get_coalesce_lock(f"cond:{self.account_id}:{clean_sym}"):
             cached = _CONDITIONS_CACHE.get(cache_key)
-            if cached and (time.time() - cached[0]) < 60.0:
+            if cached and (time.time() - cached[0]) < 3600.0:
+                if cached[1] is None:
+                    return None
                 res_copy = dict(cached[1])
                 res_copy["requested_symbol"] = symbol
                 return res_copy
@@ -1447,6 +1458,13 @@ class ExnessTraderAPIAdapter(ExnessBaseAdapter):
             code, data = await self._ap_request(
                 "GET", f"/v1/configuration/accounts/{self.account_id}/instruments/{clean_sym}/conditions"
             )
+            if code == 404:
+                _CONDITIONS_CACHE[cache_key] = (time.time(), None)
+                return None
+            if code != 200 and cached and cached[1] is not None:
+                res_copy = dict(cached[1])
+                res_copy["requested_symbol"] = symbol
+                return res_copy
             if code == 200 and isinstance(data, dict) and data.get("instrument"):
                 digits = int(data.get("point_digits", 2))
                 tick_size = round(10 ** (-digits), digits) if digits > 0 else 1.0
@@ -1615,8 +1633,16 @@ class ExnessTraderAPIAdapter(ExnessBaseAdapter):
         """
         clean_sym = normalize_exness_terminal_symbol(symbol)
         spec = await self.get_symbol_info(clean_sym)
-        digits = int((spec or {}).get("digits", 2))
-        tick_size = float((spec or {}).get("tick_size", 0.01))
+        if spec and spec.get("digits") is not None:
+            digits = int(spec["digits"])
+            tick_size = float(spec.get("tick_size") or (10 ** (-digits) if digits > 0 else 1.0))
+        else:
+            if "JPY" in clean_sym or "XAU" in clean_sym or "XAG" in clean_sym:
+                digits, tick_size = 3, 0.001
+            elif any(clean_sym.startswith(c) for c in ("BTC", "ETH", "SOL", "XRP", "LTC")):
+                digits, tick_size = 2, 0.01
+            else:
+                digits, tick_size = 5, 1e-5
 
         # Check fresh tick cache (<1.5s)
         cached_tick = _WS_TICK_CACHE.get((self.account_id, clean_sym))
@@ -1749,7 +1775,14 @@ class ExnessTraderAPIAdapter(ExnessBaseAdapter):
         dry_run = bool(order_req.get("dry_run", True)) or bool(self.live_execution_locked)
 
         spec = await self.get_symbol_info(clean_sym)
-        digits = int((spec or {}).get("digits", 2))
+        if spec and spec.get("digits") is not None:
+            digits = int(spec["digits"])
+        elif "JPY" in clean_sym or "XAU" in clean_sym or "XAG" in clean_sym:
+            digits = 3
+        elif any(clean_sym.startswith(c) for c in ("BTC", "ETH", "SOL", "XRP", "LTC")):
+            digits = 2
+        else:
+            digits = 5
 
         payload: Dict[str, Any] = {
             "instrument": clean_sym,
@@ -1998,26 +2031,45 @@ class ExnessTraderAPIAdapter(ExnessBaseAdapter):
     async def get_open_positions(self) -> List[Dict[str, Any]]:
         """
         Official Exness Trader API v1.0.2:
-        Extracts live open positions from GET /v1/trading/accounts/{account_id}/snapshot.
+        Extracts live open positions from GET /v1/trading/accounts/{account_id}/snapshot,
+        joining active 'sltp' orders so SL/TP and direction are accurately represented.
         """
         snap = await self.get_trading_snapshot()
         raw_positions = snap.get("positions") or []
+        raw_orders = snap.get("orders") or []
+        sltp_by_pos: Dict[str, Dict[str, Any]] = {}
+        for o in raw_orders:
+            o_pid = str(o.get("position_id") or "")
+            o_type = str(o.get("order_type") or o.get("type") or "").lower()
+            if o_pid and o_type == "sltp" and o.get("state") == "placed":
+                sltp_by_pos[o_pid] = o
+
         normalized: List[Dict[str, Any]] = []
         for p in raw_positions:
             pid = str(p.get("position_id") or p.get("id") or "")
             sym = str(p.get("instrument") or p.get("symbol") or "BTCUSD")
-            side_str = str(p.get("side") or "buy").upper()
+            side_str = str(p.get("direction") or p.get("side") or "buy").upper()
             vol = float(p.get("volume", 0.0))
             open_px = float(p.get("price") or p.get("open_price") or 0.0)
             cur_px = float(p.get("current_price") or open_px)
-            sl_px = float(p["stop_loss_price"]) if p.get("stop_loss_price") is not None else None
-            tp_px = float(p["take_profit_price"]) if p.get("take_profit_price") is not None else None
+            cached_tick = _WS_TICK_CACHE.get((self.account_id, sym))
+            if cached_tick and isinstance(cached_tick[1], dict):
+                t_px = cached_tick[1].get("ask" if side_str == "SELL" else "bid")
+                if t_px:
+                    cur_px = float(t_px)
+
+            linked_sltp = sltp_by_pos.get(pid) or {}
+            raw_sl = p.get("stop_loss_price") if p.get("stop_loss_price") is not None else linked_sltp.get("stop_loss_price")
+            raw_tp = p.get("take_profit_price") if p.get("take_profit_price") is not None else linked_sltp.get("take_profit_price")
+            sl_px = float(raw_sl) if raw_sl is not None and float(raw_sl) > 0 else None
+            tp_px = float(raw_tp) if raw_tp is not None and float(raw_tp) > 0 else None
             pnl = float(p.get("profit") or p.get("unrealized_pnl") or 0.0)
             swap = float(p.get("swap") or 0.0)
             comm = float(p.get("commission") or 0.0)
             normalized.append({
                 "ticket": pid,
                 "position_id": pid,
+                "protective_order_id": str(linked_sltp.get("order_id") or "") or None,
                 "symbol": sym,
                 "instrument": sym,
                 "side": side_str,
@@ -2034,69 +2086,217 @@ class ExnessTraderAPIAdapter(ExnessBaseAdapter):
                 "unrealized_pnl": pnl,
                 "swap": swap,
                 "commission": comm,
-                "open_time": p.get("open_time") or p.get("created_at"),
+                "open_time": p.get("create_time") or p.get("open_time") or p.get("created_at"),
                 "comment": p.get("comment", ""),
                 "source": "EXNESS_TERMINAL_SNAPSHOT",
             })
         return normalized
 
-    async def get_order_history(self, limit: int = 100) -> List[Dict[str, Any]]:
+    class BrokerHistoryPaginationError(RuntimeError):
+        """Raised when broker history pagination is incomplete, failed, or looped."""
+
+    async def _fetch_paginated_history(
+        self,
+        kind: str,
+        limit: Optional[int] = 100,
+        days_back: int = 7,
+        raise_on_incomplete: bool = False,
+        max_pages: int = 200,
+    ) -> List[Dict[str, Any]]:
+        """
+        Paginates forward chronologically across Exness Trader API history.
+        When raise_on_incomplete=True, fails closed on any failed page, missing cursor,
+        repeated/non-advancing cursor, or max_pages truncation.
+        """
+        page_size = 100
+        now_dt = datetime.now(timezone.utc)
+        cursor_dt = now_dt - timedelta(days=days_back)
+        to_dt = now_dt - timedelta(seconds=1)
+        to_iso = to_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+        all_items: List[Dict[str, Any]] = []
+        seen_keys = set()
+        seen_cursors = set()
+
+        for page_idx in range(max_pages):
+            from_iso = cursor_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+            if from_iso in seen_cursors:
+                if raise_on_incomplete:
+                    raise self.BrokerHistoryPaginationError(
+                        f"Repeated pagination cursor '{from_iso}' on {kind} page {page_idx + 1}"
+                    )
+                break
+            seen_cursors.add(from_iso)
+
+            q = urllib.parse.urlencode({"from": from_iso, "to": to_iso, "limit": page_size})
+            path = f"/v1/history/accounts/{self.account_id}/{kind}?{q}"
+            code, data = await self._ap_request("GET", path)
+            if code != 200 or not isinstance(data, dict) or not isinstance(data.get("items"), list):
+                if raise_on_incomplete:
+                    raise self.BrokerHistoryPaginationError(
+                        f"Exness {kind} history page {page_idx + 1} failed or malformed (http={code})"
+                    )
+                break
+
+            items = data.get("items") or []
+            if not items:
+                if data.get("has_more") is True and raise_on_incomplete:
+                    raise self.BrokerHistoryPaginationError(
+                        f"Exness {kind} history page {page_idx + 1} returned empty items with has_more=True"
+                    )
+                break
+
+            added = 0
+            last_time_str = None
+            for it in items:
+                inner = it.get("order") or it.get("deal") or it
+                uid = str(inner.get("order_id") or inner.get("deal_id") or "") + "|" + str(it.get("event_time") or "")
+                if uid not in seen_keys:
+                    seen_keys.add(uid)
+                    all_items.append(it)
+                    added += 1
+                if it.get("event_time"):
+                    last_time_str = it.get("event_time")
+
+            has_more_flag = data.get("has_more") is True
+            is_full_page = len(items) >= page_size
+            if not is_full_page and not has_more_flag:
+                break
+
+            if added == 0:
+                if raise_on_incomplete:
+                    raise self.BrokerHistoryPaginationError(
+                        f"Pagination loop detected on {kind} page {page_idx + 1}: 0 new items on full/has_more page"
+                    )
+                break
+
+            if not last_time_str:
+                if raise_on_incomplete:
+                    raise self.BrokerHistoryPaginationError(
+                        f"Missing pagination cursor (event_time) on {kind} page {page_idx + 1}"
+                    )
+                break
+
+            try:
+                raw_ts = datetime.fromisoformat(str(last_time_str).replace("Z", "+00:00"))
+                if raw_ts.tzinfo is None:
+                    raw_ts = raw_ts.replace(tzinfo=timezone.utc)
+                next_dt = raw_ts + timedelta(seconds=1)
+            except Exception as exc:
+                if raise_on_incomplete:
+                    raise self.BrokerHistoryPaginationError(
+                        f"Invalid pagination cursor '{last_time_str}' on {kind} page {page_idx + 1}: {exc}"
+                    ) from exc
+                break
+
+            if next_dt <= cursor_dt:
+                if raise_on_incomplete:
+                    raise self.BrokerHistoryPaginationError(
+                        f"Non-advancing pagination cursor '{next_dt.isoformat()}' <= '{cursor_dt.isoformat()}' on {kind} page {page_idx + 1}"
+                    )
+                break
+
+            if next_dt >= to_dt:
+                break
+
+            if page_idx + 1 >= max_pages:
+                if raise_on_incomplete:
+                    raise self.BrokerHistoryPaginationError(
+                        f"Exness {kind} history exceeded max_pages={max_pages} without reaching end of window"
+                    )
+                break
+
+            cursor_dt = next_dt
+            await asyncio.sleep(0.05 if raise_on_incomplete else 0.25)
+
+        if limit is not None and limit > 0 and len(all_items) > limit:
+            return all_items[-limit:]
+        return all_items
+
+    async def get_order_history(
+        self,
+        limit: Optional[int] = 100,
+        days_back: int = 7,
+        raise_on_incomplete: bool = False,
+    ) -> List[Dict[str, Any]]:
         """
         Official Exness Trader API v1.0.2:
         GET /v1/history/accounts/{account_id}/orders?from={iso}&to={iso}&limit={limit}
-        Uses a 7-day rolling window within the broker's 30-day history_age_days constraint.
+        When limit is None or raise_on_incomplete is True, bypasses cache and fetches complete history.
         """
+        if limit is None or raise_on_incomplete:
+            return await self._fetch_paginated_history(
+                "orders",
+                limit=limit,
+                days_back=days_back,
+                raise_on_incomplete=raise_on_incomplete,
+            )
+
         now = time.time()
         cached = _HISTORY_ORDERS_CACHE.get(self.account_id)
         if cached and (now - cached[0]) < 3.0:
-            return cached[1][:limit]
+            return cached[1][-limit:]
 
         async with _get_coalesce_lock(f"hist_ord:{self.account_id}"):
             cached = _HISTORY_ORDERS_CACHE.get(self.account_id)
             if cached and (time.time() - cached[0]) < 3.0:
-                return cached[1][:limit]
+                return cached[1][-limit:]
 
-            now_dt = datetime.now(timezone.utc)
-            from_iso = (now_dt - timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
-            to_iso = (now_dt - timedelta(seconds=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
-            safe_limit = max(1, min(int(limit or 100), 100))
-            q = urllib.parse.urlencode({"from": from_iso, "to": to_iso, "limit": safe_limit})
-            path = f"/v1/history/accounts/{self.account_id}/orders?{q}"
-            code, data = await self._ap_request("GET", path)
-            if code == 200 and isinstance(data, dict):
-                items = data.get("items") or []
+            items = await self._fetch_paginated_history(
+                "orders",
+                limit=max(limit, 100),
+                days_back=days_back,
+            )
+            if items:
                 _HISTORY_ORDERS_CACHE[self.account_id] = (time.time(), items)
-                return items
-            return cached[1][:limit] if cached else []
+                return items[-limit:]
+            return cached[1][-limit:] if cached else []
 
-    async def get_trade_history(self, limit: int = 100) -> List[Dict[str, Any]]:
+    async def get_trade_history(
+        self,
+        limit: Optional[int] = 100,
+        days_back: int = 7,
+        raise_on_incomplete: bool = False,
+    ) -> List[Dict[str, Any]]:
         """
         Official Exness Trader API v1.0.2:
         GET /v1/history/accounts/{account_id}/deals?from={iso}&to={iso}&limit={limit}
-        Returns historical deals including realized profit, commission, and swap.
+        When limit is None or raise_on_incomplete is True, bypasses cache and fetches complete history.
         """
+        if limit is None or raise_on_incomplete:
+            return await self._fetch_paginated_history(
+                "deals",
+                limit=limit,
+                days_back=days_back,
+                raise_on_incomplete=raise_on_incomplete,
+            )
+
         now = time.time()
         cached = _HISTORY_DEALS_CACHE.get(self.account_id)
         if cached and (now - cached[0]) < 3.0:
-            return cached[1][:limit]
+            return cached[1][-limit:]
 
         async with _get_coalesce_lock(f"hist_deals:{self.account_id}"):
             cached = _HISTORY_DEALS_CACHE.get(self.account_id)
             if cached and (time.time() - cached[0]) < 3.0:
-                return cached[1][:limit]
+                return cached[1][-limit:]
 
-            now_dt = datetime.now(timezone.utc)
-            from_iso = (now_dt - timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
-            to_iso = (now_dt - timedelta(seconds=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
-            safe_limit = max(1, min(int(limit or 100), 100))
-            q = urllib.parse.urlencode({"from": from_iso, "to": to_iso, "limit": safe_limit})
-            path = f"/v1/history/accounts/{self.account_id}/deals?{q}"
-            code, data = await self._ap_request("GET", path)
-            if code == 200 and isinstance(data, dict):
-                items = data.get("items") or []
+            items = await self._fetch_paginated_history(
+                "deals",
+                limit=max(limit, 100),
+                days_back=days_back,
+            )
+            if items:
                 _HISTORY_DEALS_CACHE[self.account_id] = (time.time(), items)
-                return items
-            return cached[1][:limit] if cached else []
+                return items[-limit:]
+            return cached[1][-limit:] if cached else []
+
+    async def get_complete_order_history(self, days_back: int = 30) -> List[Dict[str, Any]]:
+        """Fetch complete untruncated order history; raises BrokerHistoryPaginationError if incomplete."""
+        return await self._fetch_paginated_history("orders", limit=None, days_back=days_back, raise_on_incomplete=True)
+
+    async def get_complete_trade_history(self, days_back: int = 30) -> List[Dict[str, Any]]:
+        """Fetch complete untruncated deal history; raises BrokerHistoryPaginationError if incomplete."""
+        return await self._fetch_paginated_history("deals", limit=None, days_back=days_back, raise_on_incomplete=True)
 
     async def verify_protective_stop(self, ticket: str) -> Dict[str, Any]:
         positions = await self.get_open_positions()

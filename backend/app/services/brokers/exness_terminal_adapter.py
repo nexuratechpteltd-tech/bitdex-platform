@@ -242,8 +242,35 @@ class ExnessTerminalBrokerAdapter(UniversalBrokerAdapter):
     async def get_open_positions(self) -> List[Dict[str, Any]]:
         return await self.client.get_open_positions()
 
-    async def get_order_history(self, limit: int = 100) -> List[Dict[str, Any]]:
-        return await self.client.get_order_history(limit=limit)
+    async def get_order_history(
+        self,
+        limit: Optional[int] = 100,
+        days_back: int = 7,
+        raise_on_incomplete: bool = False,
+    ) -> List[Dict[str, Any]]:
+        return await self.client.get_order_history(
+            limit=limit,
+            days_back=days_back,
+            raise_on_incomplete=raise_on_incomplete,
+        )
+
+    async def get_trade_history(
+        self,
+        limit: Optional[int] = 100,
+        days_back: int = 7,
+        raise_on_incomplete: bool = False,
+    ) -> List[Dict[str, Any]]:
+        return await self.client.get_trade_history(
+            limit=limit,
+            days_back=days_back,
+            raise_on_incomplete=raise_on_incomplete,
+        )
+
+    async def get_complete_order_history(self, days_back: int = 30) -> List[Dict[str, Any]]:
+        return await self.client.get_complete_order_history(days_back=days_back)
+
+    async def get_complete_trade_history(self, days_back: int = 30) -> List[Dict[str, Any]]:
+        return await self.client.get_complete_trade_history(days_back=days_back)
 
     async def place_market_order(
         self,
@@ -255,7 +282,12 @@ class ExnessTerminalBrokerAdapter(UniversalBrokerAdapter):
         comment: str = "BITDEX-SCALP",
         idempotency_key: Optional[str] = None,
         dry_run: bool = True,
+        **kwargs
     ) -> Dict[str, Any]:
+        if sl is None and "stop_loss" in kwargs:
+            sl = kwargs.pop("stop_loss")
+        if tp is None and "take_profit" in kwargs:
+            tp = kwargs.pop("take_profit")
         if self.environment == "REAL":
             raise PermissionError("REAL_TRADING_PERMANENTLY_LOCKED: Real-account execution is permanently locked.")
 
@@ -264,10 +296,11 @@ class ExnessTerminalBrokerAdapter(UniversalBrokerAdapter):
             if sl is None or float(sl) <= 0:
                 raise ValueError("SL_MANDATORY: Naked unprotected market orders are strictly prohibited. Stop Loss must be provided.")
             
-            # 1-position-at-a-time restriction
+            # Multi-strategy concurrency boundary (up to 3 Long-Term + 1 Track 1 Scalp = 4 total)
             existing_pos = await self.get_open_positions()
-            if existing_pos and len(existing_pos) > 0:
-                raise RuntimeError(f"CONCURRENT_POSITIONS_BLOCKED: Account has {len(existing_pos)} active open positions. Max 1 position permitted.")
+            max_account_positions = 4
+            if existing_pos and len(existing_pos) >= max_account_positions:
+                raise RuntimeError(f"CONCURRENT_POSITIONS_BLOCKED: Account has {len(existing_pos)} active open positions. Max {max_account_positions} positions permitted.")
 
             # Cooldown and daily loss limit enforcement
             try:
