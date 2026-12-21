@@ -1,0 +1,5 @@
+9174352f6bcbf31b37b0f77669e4565e609f45a3819bcbbfce57616b787fe11e  /opt/tauric-platform-staging/backend/app/services/brokers/shared_risk_manager.py
+22e62bff5dad93e7b6f9aefc92d76a705bcc24bf4db35adc2e1d54ae6c3045c4  /opt/tauric-platform-staging/backend/app/services/exness/trader_api_adapter.py
+eeb216bd3141d77c1614dc819ccf69dc12115c882ec75a1562431b5a4671434c  /opt/tauric-platform-staging/backend/app/services/brokers/canonical_margin_engine.py
+60edb7a37a94be17f91f4738efa871661315e8f7ef5885b77ba86f4e8c6ce746  /opt/tauric-platform-staging/backend/app/services/brokers/revised_margin_guard.py
+8f43c9d8f6464d49ae215c962ffa6c47fda40fdd95cf7d486a970fce6e67e40b  /opt/tauric-platform-staging/backend/app/services/exness/corrected_http_and_cache.py

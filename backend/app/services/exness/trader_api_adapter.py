@@ -194,6 +194,8 @@ class ExnessTraderAPIAdapter(ExnessBaseAdapter):
         self.live_execution_locked = True
         self.account_type = self.environment
         self._cached_account_info: Optional[Dict[str, Any]] = None
+        self._http_client: Optional[httpx.AsyncClient] = None
+        self._http_pool_lock = asyncio.Lock()
         self._private_key: Optional[ed25519.Ed25519PrivateKey] = None
 
         self._initialize_private_key()
@@ -1200,6 +1202,24 @@ class ExnessTraderAPIAdapter(ExnessBaseAdapter):
             return self.api_url
         return None
 
+    async def _get_persistent_http_client(self, timeout: float = 6.0) -> httpx.AsyncClient:
+        if not hasattr(self, "_http_pool_lock"):
+            self._http_pool_lock = asyncio.Lock()
+            self._http_client = None
+        if self._http_client is None or self._http_client.is_closed:
+            async with self._http_pool_lock:
+                if self._http_client is None or self._http_client.is_closed:
+                    self._http_client = httpx.AsyncClient(
+                        limits=httpx.Limits(max_connections=20, max_keepalive_connections=10, keepalive_expiry=30.0),
+                        timeout=httpx.Timeout(timeout, connect=3.0),
+                    )
+        return self._http_client
+
+    async def aclose(self) -> None:
+        if getattr(self, "_http_client", None) is not None and not self._http_client.is_closed:
+            await self._http_client.aclose()
+        self._http_client = None
+
     async def _ap_request(
         self,
         method: str,
@@ -1215,27 +1235,27 @@ class ExnessTraderAPIAdapter(ExnessBaseAdapter):
         body_str = json.dumps(body, separators=(",", ":"), ensure_ascii=False) if body is not None else None
         headers = self.sign_request(method, path, body=body_str, idempotency_key=idempotency_key)
         max_attempts = 3 if method.upper() == "GET" else 1
-        async with httpx.AsyncClient(timeout=timeout) as client:
-            for attempt in range(max_attempts):
-                if attempt > 0:
-                    headers = self.sign_request(method, path, body=body_str, idempotency_key=idempotency_key)
-                if method.upper() == "GET":
-                    res = await client.get(f"{ap}{path}", headers=headers)
-                elif method.upper() == "POST":
-                    res = await client.post(f"{ap}{path}", headers=headers, content=body_str.encode("utf-8") if body_str else b"")
-                elif method.upper() == "PATCH":
-                    res = await client.patch(f"{ap}{path}", headers=headers, content=body_str.encode("utf-8") if body_str else b"")
-                elif method.upper() == "DELETE":
-                    res = await client.delete(f"{ap}{path}", headers=headers)
-                else:
-                    res = await client.request(method.upper(), f"{ap}{path}", headers=headers)
-                if res.status_code == 429 and attempt < (max_attempts - 1):
-                    await asyncio.sleep(0.65 * (attempt + 1))
-                    continue
-                try:
-                    return res.status_code, res.json()
-                except Exception:
-                    return res.status_code, {"raw": res.text}
+        client = await self._get_persistent_http_client(timeout=timeout)
+        for attempt in range(max_attempts):
+            if attempt > 0:
+                headers = self.sign_request(method, path, body=body_str, idempotency_key=idempotency_key)
+            if method.upper() == "GET":
+                res = await client.get(f"{ap}{path}", headers=headers)
+            elif method.upper() == "POST":
+                res = await client.post(f"{ap}{path}", headers=headers, content=body_str.encode("utf-8") if body_str else b"")
+            elif method.upper() == "PATCH":
+                res = await client.patch(f"{ap}{path}", headers=headers, content=body_str.encode("utf-8") if body_str else b"")
+            elif method.upper() == "DELETE":
+                res = await client.delete(f"{ap}{path}", headers=headers)
+            else:
+                res = await client.request(method.upper(), f"{ap}{path}", headers=headers)
+            if res.status_code == 429 and attempt < (max_attempts - 1):
+                await asyncio.sleep(0.65 * (attempt + 1))
+                continue
+            try:
+                return res.status_code, res.json()
+            except Exception:
+                return res.status_code, {"raw": res.text}
 
     async def get_account_configuration(self, force_refresh: bool = False) -> Dict[str, Any]:
         """
@@ -1821,8 +1841,9 @@ class ExnessTraderAPIAdapter(ExnessBaseAdapter):
             op_id = data.get("operation_id")
             op_status = data
             if op_id:
-                for _ in range(5):
-                    await asyncio.sleep(0.25)
+                for _delay in (0.0, 0.05, 0.10, 0.20, 0.40, 0.60):
+                    if _delay > 0:
+                        await asyncio.sleep(_delay)
                     op_status = await self.get_operation_status(str(op_id))
                     if op_status.get("status") in ("confirmed", "rejected", "failed"):
                         break

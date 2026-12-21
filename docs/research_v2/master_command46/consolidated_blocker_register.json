@@ -1,0 +1,30 @@
+{
+  "generated_at_utc": "2026-12-20T12:15:03Z",
+  "blockers": [
+    {
+      "id": "BLK-01",
+      "status": "BLOCKED_BY_EXTERNAL_EVIDENCE",
+      "summary": "Exness 17000694512 (dx.2.trial.raw) normal-condition margin precedence (1:2000 vs 1.0%) and 0% hedged-margin confirmation not yet archived."
+    },
+    {
+      "id": "BLK-02",
+      "status": "BLOCKED_BY_OPERATOR_APPROVAL",
+      "summary": "Dukascopy >= 3Y EURUSD Bid/Ask data acquisition requires operator approval."
+    },
+    {
+      "id": "BLK-03",
+      "status": "BLOCKED_BY_OPERATOR_APPROVAL",
+      "summary": "Staging integration of Command 31 + Command 46 canonical margin engine + Command 40 optimizations requires BLK-01 resolution + operator approval."
+    },
+    {
+      "id": "BLK-04",
+      "status": "BLOCKED_BY_TIME_GATE",
+      "summary": "14-day spread recorder maturity (2026-12-30T20:05:45Z) not yet reached."
+    },
+    {
+      "id": "BLK-05",
+      "status": "BLOCKED_BY_OPERATOR_APPROVAL",
+      "summary": "experiment_lock.json authorized=false; explicit operator authorization required for any future controlled DEMO execution."
+    }
+  ]
+}

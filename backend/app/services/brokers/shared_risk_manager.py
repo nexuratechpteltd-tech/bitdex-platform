@@ -305,7 +305,31 @@ class SharedCentralRiskManager:
                 entry_val = float(entry_price or 0.0)
                 sl_val = float(sl_price or 0.0)
                 sl_dist = abs(entry_val - sl_val)
-                req_margin = (volume * contract_size * entry_val) / 2000.0 if contract_size > 0 else 1.0
+                from datetime import datetime as _dt, timezone as _tz
+                from decimal import Decimal as _Dec
+                from app.services.brokers.revised_margin_guard import evaluate_revised_margin_guard
+                _sym_u = str(symbol or "").upper()
+                _base_ccy = _sym_u[:3] if len(_sym_u) >= 6 else "USD"
+                _quote_ccy = _sym_u[3:6] if len(_sym_u) >= 6 else "USD"
+                _acct_mode = getattr(adapter, "account_mode", "UNKNOWN")
+                _margin_method = getattr(adapter, "margin_calculation_method", "UNKNOWN")
+                _guard_dec = evaluate_revised_margin_guard(
+                    instrument=_sym_u,
+                    base_currency=_base_ccy,
+                    quote_currency=_quote_ccy,
+                    contract_size=_Dec(str(contract_size)),
+                    point_size=_Dec(str(getattr(adapter, "point_size", "0.00001") or "0.00001")),
+                    volume_lots=_Dec(str(volume)),
+                    instrument_price=_Dec(str(entry_val)) if entry_val > 0 else _Dec("1"),
+                    price_timestamp_utc=_dt.now(_tz.utc),
+                    account_mode=_acct_mode,
+                    margin_calculation_method=_margin_method,
+                    free_margin_usd=_Dec(str(equity)),
+                )
+                if not _guard_dec.approved:
+                    context["margin_guard_reason"] = _guard_dec.reason
+                    return False, _guard_dec.reason, context
+                req_margin = float(_guard_dec.required_margin_usd or 0.0)
                 
                 # Liquidation distance calculation (equity to 0)
                 max_adverse_move = equity / (volume * contract_size) if (volume * contract_size) > 0 else 99999.0

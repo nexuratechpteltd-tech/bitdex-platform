@@ -1,0 +1,26 @@
+{
+  "generated_at_utc": "2026-12-20T12:15:12Z",
+  "matrix_54_cases_exact_match": true,
+  "matrix_passed_count": 54,
+  "max_discrepancy_usd": "0",
+  "all_edge_tests_passed": true,
+  "edge_tests": {
+    "stale_price_usdjpy_fails_closed": true,
+    "stale_rate_eurjpy_fails_closed": true,
+    "float_input_disallowed": true,
+    "custom_volume_step_0_10_accepted": true,
+    "custom_volume_step_0_10_rejects_0_15": true,
+    "missing_explicit_pair_rate_fails": true,
+    "hmr_active_without_rate_fails": true,
+    "hedged_without_rate_fails": true
+  },
+  "cmd31_guard_blocks_unknown_mode": true,
+  "cmd31_guard_approves_valid_usdjpy": true,
+  "cmd40_direct_async_tests_passed": true,
+  "cmd40_direct_async_tests": {
+    "direct_client_post_ok": true,
+    "direct_client_timeout_no_retry": true,
+    "direct_client_503_no_retry": true,
+    "concurrent_symbol_cache_coalesced_to_1": true
+  }
+}

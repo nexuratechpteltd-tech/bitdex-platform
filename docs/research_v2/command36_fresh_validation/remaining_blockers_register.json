@@ -1,0 +1,35 @@
+{
+  "generated_at_utc": "2026-12-20T09:18:50Z",
+  "blockers": [
+    {
+      "id": "BLK-01",
+      "area": "Area 1 / Area 4",
+      "status": "BLOCKED_BY_EXTERNAL_EVIDENCE",
+      "description": "Written Exness confirmation missing for account_mode, margin_calculation_method, margin_percent=1.0% vs 1:2000, hedged_margin, swap_unit, swap-free eligibility."
+    },
+    {
+      "id": "BLK-02",
+      "area": "Area 2 / Area 3",
+      "status": "BLOCKED_BY_OPERATOR_APPROVAL",
+      "description": "Operator approval required to acquire >= 3Y Dukascopy EURUSD Bid/Ask data for fresh independent strategy validation."
+    },
+    {
+      "id": "BLK-03",
+      "area": "Area 4",
+      "status": "BLOCKED_BY_OPERATOR_APPROVAL",
+      "description": "Command 31 staging patch application blocked until BLK-01 resolved and operator approves staging deployment."
+    },
+    {
+      "id": "BLK-04",
+      "area": "Milestone 1 (Excluded)",
+      "status": "NOT_READY",
+      "description": "14-day spread recorder maturity (2026-12-30T20:05:45Z) not yet reached."
+    },
+    {
+      "id": "BLK-05",
+      "area": "Area 5",
+      "status": "BLOCKED_BY_OPERATOR_APPROVAL",
+      "description": "experiment_lock.json authorized=false; separate operator authorization required for any future controlled DEMO execution."
+    }
+  ]
+}

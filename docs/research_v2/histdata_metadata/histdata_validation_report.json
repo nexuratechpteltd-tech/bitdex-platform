@@ -1,0 +1,203 @@
+{
+  "generated_at_utc": "2026-12-20T12:46:24Z",
+  "source": "HistData.com Generic ASCII Tick Quotes (EURUSD, 2023-01 to 2025-12)",
+  "license_note": "Free for personal/academic research and backtesting; commercial redistribution prohibited.",
+  "source_timezone": "EST (UTC-5 without DST) converted to UTC (+5h)",
+  "months_downloaded": 36,
+  "total_valid_ticks": 67815440,
+  "invalid_ticks": 0,
+  "positive_spread_ticks": 67813851,
+  "zero_spread_ticks": 1589,
+  "zero_spread_pct": 0.0,
+  "same_ms_timestamp_ticks": 0,
+  "non_monotonic_ticks": 2,
+  "min_utc": "2023-01-01T22:04:01.067+00:00",
+  "max_utc": "2025-12-31T21:58:59.891+00:00",
+  "bars_generated": {
+    "M1": 1066984,
+    "H1": 17877,
+    "H4": 4825
+  },
+  "monthly_manifests": [
+    {
+      "month": "202301",
+      "ticks": 2977382,
+      "zip_sha256": "ad18725ce707f67889adbb7e63cc13daf53dbd31a1c7fca562e96775e31b322a"
+    },
+    {
+      "month": "202302",
+      "ticks": 2401122,
+      "zip_sha256": "05eee0b585d3fdbe4c783302a8cbcb7dd54ceb477a35fa1050ee7a1e9d7a222b"
+    },
+    {
+      "month": "202303",
+      "ticks": 2269166,
+      "zip_sha256": "5610fdaa6070c1cf56830889eda70ef751a211e886bdb0912c7cc8a8d19a41af"
+    },
+    {
+      "month": "202304",
+      "ticks": 1303430,
+      "zip_sha256": "5d984d13ee8a2692094a7b73450c79f9a353a5bcefdc701fe0b675fd9a3b2e27"
+    },
+    {
+      "month": "202305",
+      "ticks": 1566300,
+      "zip_sha256": "26ff261f29b939925b72fcb0346ceb11bcf6e753766a28c795160807e8312e34"
+    },
+    {
+      "month": "202306",
+      "ticks": 1413820,
+      "zip_sha256": "1cdc6319178806603766da0fce1e0af49bc9352fca20e0df6e3f6a36c544ca30"
+    },
+    {
+      "month": "202307",
+      "ticks": 1535263,
+      "zip_sha256": "e2eceddfa96f3cce9cf3c05749fa7692dab829b318d56625fa59fae80e3593b7"
+    },
+    {
+      "month": "202308",
+      "ticks": 2237719,
+      "zip_sha256": "8ec98242126ad63744665bff7a81abc1c91a12ceb601f0fe7490f3d5d1a2aabf"
+    },
+    {
+      "month": "202309",
+      "ticks": 1721099,
+      "zip_sha256": "98b2e55a03aed39d302532e146fd7e712136a6332df4ab720e17d61194cb78a5"
+    },
+    {
+      "month": "202310",
+      "ticks": 2212747,
+      "zip_sha256": "04ce16bbe3ea2b183d982ba85e3b40f670a7a9ecb9276835cb505ab51bdd5a99"
+    },
+    {
+      "month": "202311",
+      "ticks": 1940836,
+      "zip_sha256": "f0728f0441b6994fdd8d9a9867963e174c4f419f77e3c8808ab28b99fb6564a0"
+    },
+    {
+      "month": "202312",
+      "ticks": 2102540,
+      "zip_sha256": "0f641a897b87e5b28a197622aa14fa4bd1d51a2466077bb7698cf13c8e5c6cc1"
+    },
+    {
+      "month": "202401",
+      "ticks": 2176113,
+      "zip_sha256": "9a4ae15d87abff93311cc60adf7fe83de9078664c6baaf2984fcc70f160b3da9"
+    },
+    {
+      "month": "202402",
+      "ticks": 1702058,
+      "zip_sha256": "bf38a79ae8032429adef649c35005100ba60eb88d247ac0432b48590db133517"
+    },
+    {
+      "month": "202403",
+      "ticks": 1476727,
+      "zip_sha256": "b70fcaf5ee82ca6dc847f8a6c0f4354ecb456ae8579faed8563b53ac2ac324df"
+    },
+    {
+      "month": "202404",
+      "ticks": 1560509,
+      "zip_sha256": "cb9b219aa3c557f8f4c3e5bddcdd3fc75a7f5113590329153fc17fce34ad17f2"
+    },
+    {
+      "month": "202405",
+      "ticks": 1240628,
+      "zip_sha256": "c81fd7c2c94829664e523dd18e54e985c07f7b7be6f4fa5998cbe7a15569360c"
+    },
+    {
+      "month": "202406",
+      "ticks": 1344506,
+      "zip_sha256": "162e85bb8da67b35852b2950f1aa2e6d2eff7f2fef738849bc1327e4f5392d12"
+    },
+    {
+      "month": "202407",
+      "ticks": 1463751,
+      "zip_sha256": "d46ff671cd5fd65c605d7c03496217dcbca3ed39086dc3afe202f193f518442c"
+    },
+    {
+      "month": "202408",
+      "ticks": 1840228,
+      "zip_sha256": "89d4922aab8b3e83f10d8c9635f4e247652e8c0c1f7dcda306cbf83fc4b2751a"
+    },
+    {
+      "month": "202409",
+      "ticks": 1805004,
+      "zip_sha256": "00ab61749d1d70081c18f9dfe4a175e160c54de29edb779a713432fcbae10059"
+    },
+    {
+      "month": "202410",
+      "ticks": 1772075,
+      "zip_sha256": "5041948a91b7c3ab6036c08c5adfbe2438c7c3d21ff7ccdaafbc8d61f18d039d"
+    },
+    {
+      "month": "202411",
+      "ticks": 2312773,
+      "zip_sha256": "2ca378fffe3fcaee698ef2486e6407d72afd8f292002983463c338f329838f17"
+    },
+    {
+      "month": "202412",
+      "ticks": 1979900,
+      "zip_sha256": "a4dd430ed823a7671dd012faff1eda56f46a7cc54dd7bdb5cd5dc19db3eda3c5"
+    },
+    {
+      "month": "202501",
+      "ticks": 2283239,
+      "zip_sha256": "159f906f8055f6ee835d95806cf7fdf4023b6e3ef098aa308d2ab6ce53ac964a"
+    },
+    {
+      "month": "202502",
+      "ticks": 2053257,
+      "zip_sha256": "63c3b2717c024f7aada8642b38e7a944646dbe2440303632918e5c594db2313e"
+    },
+    {
+      "month": "202503",
+      "ticks": 2353340,
+      "zip_sha256": "0746c04af3a4aba26a559d0bbd665bbeda8e237c624b51625e63bf10066cc096"
+    },
+    {
+      "month": "202504",
+      "ticks": 3916978,
+      "zip_sha256": "613aa42d654e66853ec35d233a372adf66d818614a2ebe9f92be4add59f7970e"
+    },
+    {
+      "month": "202505",
+      "ticks": 2412228,
+      "zip_sha256": "3ce49d7b44e8b17c942ad2d5e77e317c023a5884f090c086806b888dae633f77"
+    },
+    {
+      "month": "202506",
+      "ticks": 2044343,
+      "zip_sha256": "a36a057d0afcb38e11cab1bec01c4e6de83f053530e0ea99c88acf99145af77c"
+    },
+    {
+      "month": "202507",
+      "ticks": 1555775,
+      "zip_sha256": "c671c79da3955d7f97dcbe4386165ac059878d29019e7ca6453b286bad2a2a74"
+    },
+    {
+      "month": "202508",
+      "ticks": 1338471,
+      "zip_sha256": "c9b4869da23f24082614b8666159ce4a1f83573f5e687879634d7640f507a229"
+    },
+    {
+      "month": "202509",
+      "ticks": 1493622,
+      "zip_sha256": "d3a6310bd8427b6d9ea2d68c0edf5da2c469511a61b957b0a0d41c45dc9d9310"
+    },
+    {
+      "month": "202510",
+      "ticks": 1483175,
+      "zip_sha256": "80ff5b3bb0e172e30cf6003feb59bbb147629443041555d5e44ab54e40f7de5e"
+    },
+    {
+      "month": "202511",
+      "ticks": 1242212,
+      "zip_sha256": "3e2b099ea6e94657b27c03ae64f4238d13ece34748289148b3675c250b0e65ae"
+    },
+    {
+      "month": "202512",
+      "ticks": 1283104,
+      "zip_sha256": "05a79fad8637861c997e7ab5e9854aa8a5d6030aee4d6b448f9fa52b915911a5"
+    }
+  ]
+}
