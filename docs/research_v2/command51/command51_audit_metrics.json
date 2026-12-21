@@ -1,0 +1,460 @@
+{
+  "generated_at_utc": "2026-12-21T15:50:43Z",
+  "raw_ws_frames_retained_for_valid_quotes": false,
+  "spec_summary": {
+    "AUDUSD": {
+      "source": "/opt/bitdex-research-v2/data/financing/contract_specifications.json",
+      "retrieved_at_utc": "2026-12-16T20:13:51Z",
+      "point_digits": 5,
+      "point_size": 1e-05,
+      "pip_size": 0.0001,
+      "tick_size": 1e-05
+    },
+    "EURUSD": {
+      "source": "/opt/bitdex-research-v2/data/financing/contract_specifications.json",
+      "retrieved_at_utc": "2026-12-16T20:13:51Z",
+      "point_digits": 5,
+      "point_size": 1e-05,
+      "pip_size": 0.0001,
+      "tick_size": 1e-05
+    },
+    "GBPUSD": {
+      "source": "/opt/bitdex-research-v2/data/financing/contract_specifications.json",
+      "retrieved_at_utc": "2026-12-16T20:13:51Z",
+      "point_digits": 5,
+      "point_size": 1e-05,
+      "pip_size": 0.0001,
+      "tick_size": 1e-05
+    },
+    "USDJPY": {
+      "source": "/opt/bitdex-research-v2/data/financing/contract_specifications.json",
+      "retrieved_at_utc": "2026-12-16T20:13:51Z",
+      "point_digits": 3,
+      "point_size": 0.001,
+      "pip_size": 0.01,
+      "tick_size": 0.001
+    },
+    "XAUUSD": {
+      "source": "/opt/bitdex-research-v2/data/financing/contract_specifications.json",
+      "retrieved_at_utc": "2026-12-16T20:13:51Z",
+      "point_digits": 3,
+      "point_size": 0.001,
+      "pip_size": 0.01,
+      "tick_size": 0.001
+    }
+  },
+  "xauusd_recalculation": {
+    "raw_spread_0_06_usd": {
+      "points_at_0_001": 60.0,
+      "pips_at_0_01": 6.0
+    },
+    "raw_spread_0_07_usd": {
+      "points_at_0_001": 70.0,
+      "pips_at_0_01": 7.0
+    }
+  },
+  "samples": {
+    "EURUSD": {
+      "zero_spread": [
+        {
+          "ts_utc": "2026-12-21T15:50:43.731Z",
+          "bid": 1.07081,
+          "ask": 1.07081,
+          "spread_abs": 0.0,
+          "spread_pips": 0.0,
+          "quality_flags": "ZERO_SPREAD_OBSERVED"
+        },
+        {
+          "ts_utc": "2026-12-21T15:50:42.192Z",
+          "bid": 1.0708000000000002,
+          "ask": 1.0708000000000002,
+          "spread_abs": 0.0,
+          "spread_pips": 0.0,
+          "quality_flags": "ZERO_SPREAD_OBSERVED"
+        }
+      ],
+      "positive_spread": [
+        {
+          "ts_utc": "2026-12-20T23:31:21.412Z",
+          "bid": 1.0674700000000001,
+          "ask": 1.0675400000000002,
+          "spread_abs": 7.00000000000145e-05,
+          "spread_pips": 0.700000000000145,
+          "quality_flags": "OK"
+        },
+        {
+          "ts_utc": "2026-12-20T23:31:19.408Z",
+          "bid": 1.06748,
+          "ask": 1.06755,
+          "spread_abs": 7.00000000000145e-05,
+          "spread_pips": 0.700000000000145,
+          "quality_flags": "OK"
+        }
+      ]
+    },
+    "GBPUSD": {
+      "zero_spread": [
+        {
+          "ts_utc": "2026-12-21T15:50:43.728Z",
+          "bid": 1.27739,
+          "ask": 1.27739,
+          "spread_abs": 0.0,
+          "spread_pips": 0.0,
+          "quality_flags": "ZERO_SPREAD_OBSERVED"
+        },
+        {
+          "ts_utc": "2026-12-21T15:50:43.072Z",
+          "bid": 1.2775,
+          "ask": 1.2775,
+          "spread_abs": 0.0,
+          "spread_pips": 0.0,
+          "quality_flags": "ZERO_SPREAD_OBSERVED"
+        }
+      ],
+      "positive_spread": [
+        {
+          "ts_utc": "2026-12-20T23:51:49.926Z",
+          "bid": 1.2783200000000001,
+          "ask": 1.2783700000000002,
+          "spread_abs": 5.0000000000105516e-05,
+          "spread_pips": 0.5000000000010552,
+          "quality_flags": "OK"
+        },
+        {
+          "ts_utc": "2026-12-20T23:46:04.663Z",
+          "bid": 1.2782300000000002,
+          "ask": 1.2782800000000003,
+          "spread_abs": 5.0000000000105516e-05,
+          "spread_pips": 0.5000000000010552,
+          "quality_flags": "OK"
+        }
+      ]
+    },
+    "USDJPY": {
+      "zero_spread": [
+        {
+          "ts_utc": "2026-12-21T15:50:43.671Z",
+          "bid": 161.668,
+          "ask": 161.668,
+          "spread_abs": 0.0,
+          "spread_pips": 0.0,
+          "quality_flags": "ZERO_SPREAD_OBSERVED"
+        },
+        {
+          "ts_utc": "2026-12-21T15:50:42.443Z",
+          "bid": 161.668,
+          "ask": 161.668,
+          "spread_abs": 0.0,
+          "spread_pips": 0.0,
+          "quality_flags": "ZERO_SPREAD_OBSERVED"
+        }
+      ],
+      "positive_spread": [
+        {
+          "ts_utc": "2026-12-20T23:59:59.399Z",
+          "bid": 161.693,
+          "ask": 161.69500000000002,
+          "spread_abs": 0.0020000000000095497,
+          "spread_pips": 0.20000000000095497,
+          "quality_flags": "OK"
+        },
+        {
+          "ts_utc": "2026-12-20T23:59:58.368Z",
+          "bid": 161.693,
+          "ask": 161.69500000000002,
+          "spread_abs": 0.0020000000000095497,
+          "spread_pips": 0.20000000000095497,
+          "quality_flags": "OK"
+        }
+      ]
+    }
+  },
+  "gaps_by_instrument": {
+    "AUDUSD": {
+      "largest_active_gap": {
+        "start_utc": "2026-12-17T19:22:55.119Z",
+        "end_utc": "2026-12-17T19:33:43.099Z",
+        "gap_seconds": 647.98
+      },
+      "top_5_active_gaps_gt_120s": [
+        {
+          "start_utc": "2026-12-17T19:22:55.119Z",
+          "end_utc": "2026-12-17T19:33:43.099Z",
+          "gap_seconds": 647.98
+        }
+      ],
+      "active_gaps_gt_120s_count": 1,
+      "weekend_gaps_ge_6h": [
+        {
+          "start_utc": "2026-12-18T21:57:59.946Z",
+          "end_utc": "2026-12-20T22:05:24.733Z",
+          "gap_seconds": 173244.787
+        }
+      ]
+    },
+    "EURUSD": {
+      "largest_active_gap": {
+        "start_utc": "2026-12-17T19:22:54.803Z",
+        "end_utc": "2026-12-17T19:33:43.100Z",
+        "gap_seconds": 648.297
+      },
+      "top_5_active_gaps_gt_120s": [
+        {
+          "start_utc": "2026-12-17T19:22:54.803Z",
+          "end_utc": "2026-12-17T19:33:43.100Z",
+          "gap_seconds": 648.297
+        },
+        {
+          "start_utc": "2026-12-16T22:01:45.686Z",
+          "end_utc": "2026-12-16T22:03:45.686Z",
+          "gap_seconds": 120.001
+        }
+      ],
+      "active_gaps_gt_120s_count": 2,
+      "weekend_gaps_ge_6h": [
+        {
+          "start_utc": "2026-12-18T21:58:59.682Z",
+          "end_utc": "2026-12-20T22:05:10.647Z",
+          "gap_seconds": 173170.964
+        }
+      ]
+    },
+    "GBPUSD": {
+      "largest_active_gap": {
+        "start_utc": "2026-12-17T21:59:57.742Z",
+        "end_utc": "2026-12-17T22:15:11.065Z",
+        "gap_seconds": 913.323
+      },
+      "top_5_active_gaps_gt_120s": [
+        {
+          "start_utc": "2026-12-17T21:59:57.742Z",
+          "end_utc": "2026-12-17T22:15:11.065Z",
+          "gap_seconds": 913.323
+        },
+        {
+          "start_utc": "2026-12-17T19:22:55.203Z",
+          "end_utc": "2026-12-17T19:33:43.571Z",
+          "gap_seconds": 648.369
+        },
+        {
+          "start_utc": "2026-12-16T21:59:59.913Z",
+          "end_utc": "2026-12-16T22:08:11.286Z",
+          "gap_seconds": 491.374
+        }
+      ],
+      "active_gaps_gt_120s_count": 3,
+      "weekend_gaps_ge_6h": [
+        {
+          "start_utc": "2026-12-18T21:58:58.787Z",
+          "end_utc": "2026-12-20T22:05:54.825Z",
+          "gap_seconds": 173216.039
+        }
+      ]
+    },
+    "USDJPY": {
+      "largest_active_gap": {
+        "start_utc": "2026-12-17T19:22:54.217Z",
+        "end_utc": "2026-12-17T19:33:43.551Z",
+        "gap_seconds": 649.334
+      },
+      "top_5_active_gaps_gt_120s": [
+        {
+          "start_utc": "2026-12-17T19:22:54.217Z",
+          "end_utc": "2026-12-17T19:33:43.551Z",
+          "gap_seconds": 649.334
+        },
+        {
+          "start_utc": "2026-12-17T21:59:57.742Z",
+          "end_utc": "2026-12-17T22:05:00.072Z",
+          "gap_seconds": 302.331
+        },
+        {
+          "start_utc": "2026-12-16T21:59:59.913Z",
+          "end_utc": "2026-12-16T22:05:00.071Z",
+          "gap_seconds": 300.158
+        }
+      ],
+      "active_gaps_gt_120s_count": 3,
+      "weekend_gaps_ge_6h": [
+        {
+          "start_utc": "2026-12-18T21:58:57.926Z",
+          "end_utc": "2026-12-20T22:05:07.057Z",
+          "gap_seconds": 173169.131
+        }
+      ]
+    },
+    "XAUUSD": {
+      "largest_active_gap": {
+        "start_utc": "2026-12-16T21:57:59.067Z",
+        "end_utc": "2026-12-16T23:00:32.382Z",
+        "gap_seconds": 3753.314
+      },
+      "top_5_active_gaps_gt_120s": [
+        {
+          "start_utc": "2026-12-16T21:57:59.067Z",
+          "end_utc": "2026-12-16T23:00:32.382Z",
+          "gap_seconds": 3753.314
+        },
+        {
+          "start_utc": "2026-12-17T21:57:59.864Z",
+          "end_utc": "2026-12-17T23:00:30.240Z",
+          "gap_seconds": 3750.376
+        },
+        {
+          "start_utc": "2026-12-17T19:22:54.768Z",
+          "end_utc": "2026-12-17T19:33:43.205Z",
+          "gap_seconds": 648.436
+        }
+      ],
+      "active_gaps_gt_120s_count": 3,
+      "weekend_gaps_ge_6h": [
+        {
+          "start_utc": "2026-12-18T21:57:55.970Z",
+          "end_utc": "2026-12-20T23:01:30.545Z",
+          "gap_seconds": 176614.575
+        }
+      ]
+    }
+  },
+  "reconnect_bursts_count": 17,
+  "reconnect_bursts": [
+    {
+      "first_error_utc": "2026-12-17T03:34:33.939Z",
+      "last_error_utc": "2026-12-17T03:34:33.939Z",
+      "error_count": 1,
+      "first_detail": "ConnectionClosedOK: received 1000 (OK); then sent 1000 (OK)",
+      "recovered_at_utc": "2026-12-17T03:34:35.702Z",
+      "recovery_latency_s": 1.763
+    },
+    {
+      "first_error_utc": "2026-12-17T03:57:02.464Z",
+      "last_error_utc": "2026-12-17T03:57:02.464Z",
+      "error_count": 1,
+      "first_detail": "ConnectionClosedOK: received 1001 (going away) CloudFlare WebSocket proxy restarting; then sent 1001",
+      "recovered_at_utc": "2026-12-17T03:57:04.397Z",
+      "recovery_latency_s": 1.933
+    },
+    {
+      "first_error_utc": "2026-12-17T05:01:36.634Z",
+      "last_error_utc": "2026-12-17T05:01:36.634Z",
+      "error_count": 1,
+      "first_detail": "ConnectionClosedError: no close frame received or sent",
+      "recovered_at_utc": "2026-12-17T05:01:38.518Z",
+      "recovery_latency_s": 1.884
+    },
+    {
+      "first_error_utc": "2026-12-17T06:49:27.305Z",
+      "last_error_utc": "2026-12-17T06:49:27.305Z",
+      "error_count": 1,
+      "first_detail": "ConnectionClosedError: no close frame received or sent",
+      "recovered_at_utc": "2026-12-17T06:49:28.877Z",
+      "recovery_latency_s": 1.572
+    },
+    {
+      "first_error_utc": "2026-12-17T10:59:50.157Z",
+      "last_error_utc": "2026-12-17T10:59:50.157Z",
+      "error_count": 1,
+      "first_detail": "ConnectionClosedError: no close frame received or sent",
+      "recovered_at_utc": "2026-12-17T10:59:52.150Z",
+      "recovery_latency_s": 1.993
+    },
+    {
+      "first_error_utc": "2026-12-17T11:45:53.801Z",
+      "last_error_utc": "2026-12-17T11:45:53.801Z",
+      "error_count": 1,
+      "first_detail": "ConnectionClosedOK: received 1000 (OK); then sent 1000 (OK)",
+      "recovered_at_utc": "2026-12-17T11:45:55.358Z",
+      "recovery_latency_s": 1.557
+    },
+    {
+      "first_error_utc": "2026-12-17T15:08:35.505Z",
+      "last_error_utc": "2026-12-17T15:08:35.505Z",
+      "error_count": 1,
+      "first_detail": "ConnectionClosedError: no close frame received or sent",
+      "recovered_at_utc": "2026-12-17T15:08:37.028Z",
+      "recovery_latency_s": 1.523
+    },
+    {
+      "first_error_utc": "2026-12-17T16:25:52.704Z",
+      "last_error_utc": "2026-12-17T16:25:52.704Z",
+      "error_count": 1,
+      "first_detail": "ConnectionClosedError: no close frame received or sent",
+      "recovered_at_utc": "2026-12-17T16:25:54.215Z",
+      "recovery_latency_s": 1.511
+    },
+    {
+      "first_error_utc": "2026-12-17T19:22:56.017Z",
+      "last_error_utc": "2026-12-17T19:33:12.305Z",
+      "error_count": 25,
+      "first_detail": "ConnectionClosedOK: received 1000 (OK); then sent 1000 (OK)",
+      "recovered_at_utc": "2026-12-17T19:33:42.813Z",
+      "recovery_latency_s": 646.796
+    },
+    {
+      "first_error_utc": "2026-12-17T23:45:10.032Z",
+      "last_error_utc": "2026-12-17T23:45:10.032Z",
+      "error_count": 1,
+      "first_detail": "ConnectionClosedOK: received 1000 (OK); then sent 1000 (OK)",
+      "recovered_at_utc": "2026-12-17T23:45:11.683Z",
+      "recovery_latency_s": 1.651
+    },
+    {
+      "first_error_utc": "2026-12-18T01:01:51.821Z",
+      "last_error_utc": "2026-12-18T01:01:51.821Z",
+      "error_count": 1,
+      "first_detail": "ConnectionClosedError: no close frame received or sent",
+      "recovered_at_utc": "2026-12-18T01:01:53.337Z",
+      "recovery_latency_s": 1.516
+    },
+    {
+      "first_error_utc": "2026-12-18T03:33:14.791Z",
+      "last_error_utc": "2026-12-18T03:33:14.791Z",
+      "error_count": 1,
+      "first_detail": "ConnectionClosedError: no close frame received or sent",
+      "recovered_at_utc": "2026-12-18T03:33:16.468Z",
+      "recovery_latency_s": 1.677
+    },
+    {
+      "first_error_utc": "2026-12-18T22:31:42.826Z",
+      "last_error_utc": "2026-12-18T22:31:42.826Z",
+      "error_count": 1,
+      "first_detail": "ConnectionClosedError: no close frame received or sent",
+      "recovered_at_utc": "2026-12-18T22:31:44.527Z",
+      "recovery_latency_s": 1.701
+    },
+    {
+      "first_error_utc": "2026-12-19T06:32:03.402Z",
+      "last_error_utc": "2026-12-19T06:32:03.402Z",
+      "error_count": 1,
+      "first_detail": "ConnectionClosedError: sent 1011 (internal error) keepalive ping timeout; no close frame received",
+      "recovered_at_utc": "2026-12-19T06:32:05.232Z",
+      "recovery_latency_s": 1.83
+    },
+    {
+      "first_error_utc": "2026-12-19T12:22:02.728Z",
+      "last_error_utc": "2026-12-19T12:22:12.376Z",
+      "error_count": 4,
+      "first_detail": "ConnectionClosedOK: received 1000 (OK); then sent 1000 (OK)",
+      "recovered_at_utc": "2026-12-19T12:22:20.618Z",
+      "recovery_latency_s": 17.89
+    },
+    {
+      "first_error_utc": "2026-12-19T12:27:13.491Z",
+      "last_error_utc": "2026-12-19T12:44:32.609Z",
+      "error_count": 39,
+      "first_detail": "ConnectionClosedOK: received 1000 (OK); then sent 1000 (OK)",
+      "recovered_at_utc": "2026-12-19T12:45:03.208Z",
+      "recovery_latency_s": 1069.717
+    },
+    {
+      "first_error_utc": "2026-12-19T17:10:48.065Z",
+      "last_error_utc": "2026-12-19T17:10:48.065Z",
+      "error_count": 1,
+      "first_detail": "ConnectionClosedError: no close frame received or sent",
+      "recovered_at_utc": "2026-12-19T17:10:49.784Z",
+      "recovery_latency_s": 1.719
+    }
+  ],
+  "total_reconnect_errors": 82,
+  "unrecovered_bursts": []
+}
