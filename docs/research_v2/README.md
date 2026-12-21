@@ -1,7 +1,7 @@
 # BITDEX Research V2 — Synchronized Status & Evidence Index
 
 - **Branch:** `research/eurusd-recovery-and-audit-20261117`
-- **Latest Checkpoint:** **Command 58** (`2026-12-21T16:18:00Z`) — see `command58/command58_full_platform_readiness_report.md` (full platform readiness audit across Phases 1–9; `38/38` offline safety/risk tests pass; dashboard Strategy Centre wiring, Jev `HTTP_401`, `BLK-01`, `STRAT-01`, & `BLK-04` gate tracked).
+- **Latest Checkpoint:** **Command 59** (`2026-12-21T20:25:00Z`) — see `command59/command59_engineering_remediation_report.md` (`StrategyCentre` wired; Jev `HTTP_401` classified non-blocking; `38/38` baseline + `17/17` failure-sim suite pass; isolated restore drill `PASS`; `MT5` marked deprecated).
 - **Safety Locks (`VERIFIED`):** `REAL_TRADING_PERMANENTLY_LOCKED = True`, `experiment_lock.json` `authorized: false`, frozen A2 v2.0 SHA256 `231e0259c0a0a514537c5efef03139d2b4d5895c07ad8350164c3a04f2b19032` unchanged, `bitdex-spread-recorder.service` `active` (`MainPID=919209`, `1,112,305` quotes as of `2026-12-21T16:13:20.683Z`).
 - **Completed Milestones:**
   - **Command 46:** Canonical `Decimal` multi-currency margin engine (`54/54` matrix, `8/8` edge cases), revised Command 31 guard, and corrected Command 40 async HTTP pool/cache (`4/4` direct async tests).

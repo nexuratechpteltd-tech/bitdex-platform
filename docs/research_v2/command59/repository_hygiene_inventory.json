@@ -1,0 +1,384 @@
+{
+  "generated_at_utc": "2026-12-21T20:19:33Z",
+  "total_dirty_entries": 54,
+  "items": [
+    {
+      "git_status": " M",
+      "path": "backend/app/routes/saas_admin.py",
+      "size_bytes": 104350,
+      "sha256": "9d53484ff910783cf68ead2096d613272ce6610934692c95e8f25ecc4d54467b",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": " M",
+      "path": "backend/app/routes/saas_customer.py",
+      "size_bytes": 312763,
+      "sha256": "dddf59d9f2173aef3a495e2e1ae5a070d64a383ea1f3240f66378119f8d154a9",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": " M",
+      "path": "backend/app/services/auth_manager.py",
+      "size_bytes": 92108,
+      "sha256": "b14341e7daee14f7b0c9840983fec71f79e5fc5a9666bdb53136965f04dc3ff1",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": " M",
+      "path": "backend/app/services/brokers/longterm_structure_engine.py",
+      "size_bytes": 11696,
+      "sha256": "5ad93faa4ed63c8ebafd0b01ce7d13989009593471d72e5605aa1a5834d455e8",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": " M",
+      "path": "backend/app/services/brokers/micro_scalping_engine.py",
+      "size_bytes": 18650,
+      "sha256": "d70d704fd9dc7e8726df5847550c7ddd29c30771b81aef6c77e28ed757333551",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": " M",
+      "path": "backend/app/services/brokers/trading_state_manager.py",
+      "size_bytes": 13206,
+      "sha256": "4b05cb3ed6aeefb6c6611634f455913cc57937b91aef1e0052b1022f9c7622fc",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": " M",
+      "path": "dashboard/src/components/CustomerPortal.tsx",
+      "size_bytes": 120970,
+      "sha256": "70eac422a791dc66d80eb27da10daef26085d77607126c811e40fd1a9f9d3f8b",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": " M",
+      "path": "dashboard/src/components/InstitutionalTradingDashboard.tsx",
+      "size_bytes": 186909,
+      "sha256": "c03d236046fe585694116f83f153dbb57c86020d0e38a8b9e5435d6914844ed6",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": " M",
+      "path": "dashboard/src/components/LongTermStrategyView.tsx",
+      "size_bytes": 49783,
+      "sha256": "c8b53da642d4ef4f7aeb82e29a54bf605b1d2a681cfa4584fe19d920fc382f9d",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": " M",
+      "path": "dashboard/src/components/layout/SidebarNav.tsx",
+      "size_bytes": 15297,
+      "sha256": "0fd160713364a1e004eaba6ff02b03b9f5b1c45a780510f5a99133d1aeaf938a",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": " M",
+      "path": "dashboard/tsconfig.tsbuildinfo",
+      "size_bytes": 111392,
+      "sha256": "da672f7d78aefd2c2d865f05048d89227508c5c92d2fa399c1a50534eeff18d9",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": "??",
+      "path": "backend/app/services/brokers/shared_risk_manager.py.stage4_verified",
+      "size_bytes": 23226,
+      "sha256": "646d83b29ea2e47ad2fd76e751d03e620f5d864d0871a9f0f38a440283d61fb5",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": "??",
+      "path": "backend/app/services/crypto_scalping_engine.py",
+      "size_bytes": 4444,
+      "sha256": "a02ee012ba7f8ec8440f036465ea0debf8bb0182d089e9b23e58ed6a6db245c0",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": "??",
+      "path": "backend/app/services/longterm_crash_watchdog.py",
+      "size_bytes": 29532,
+      "sha256": "fe6b566cd68ec4aa1586255f3ca3cadc9b0eeb0c1f9e352997cbd4324feb2102",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": "??",
+      "path": "backend/app/services/paper_trading_simulator.py",
+      "size_bytes": 15577,
+      "sha256": "14ea13f69341bc10953780a35339b67b8a839c03fd3975fd57c7baf2751d19c5",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": "??",
+      "path": "backend/app/services/strategy_proposal.py",
+      "size_bytes": 3746,
+      "sha256": "3b5d178a6626e648cafefcf92ffe4afb0f494d4a52dbb524b7af90ff015cb8b6",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": "??",
+      "path": "backend/execute_longterm_mission.py",
+      "size_bytes": 8844,
+      "sha256": "004905ddd0d338fb54306b173d3fb557ab7a3a777c97813f3a660e846899baa3",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": "??",
+      "path": "backend/execute_trades_2_and_3.py",
+      "size_bytes": 9183,
+      "sha256": "402325e624b4a802faa3c7ed7e239bc4c73246da844d4fdf5610aa8c4bfc6827",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": "??",
+      "path": "backend/run_autonomous_overnight_daemon.py",
+      "size_bytes": 18957,
+      "sha256": "645a6853bdb63e5e08bdda60e063c2c3bd5d5740f503c92894afee6be7bc972b",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": "??",
+      "path": "backend/run_four_trade_validator.py",
+      "size_bytes": 5250,
+      "sha256": "c86196e582bce0ad228f02bc1dcb646c186bb9fdf47d56be83ecd78c082e33ed",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": "??",
+      "path": "backend/run_longterm_opportunity_daemon.py",
+      "size_bytes": 42684,
+      "sha256": "b71f7b74e7f3bf0a5b61e4d358f605a7e35bdb9ce29067ff0ad2e9c71d720e2d",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": "??",
+      "path": "backend/run_overnight_experiment_8h.py",
+      "size_bytes": 6917,
+      "sha256": "25c631638aabd3050f31c3ad1064b13efc245cb8996d6e0735d75cf532d67316",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": "??",
+      "path": "backend/run_overnight_experiment_supervisor.py",
+      "size_bytes": 21251,
+      "sha256": "f2034578406a98a16d22d07ba79e714e7f3035c8eafd7d4622a8099153923454",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": "??",
+      "path": "backend/run_paper_trading_daemon.py",
+      "size_bytes": 3024,
+      "sha256": "150c3c20faff21b40b50e2340c45f05ef56b5e389eaa26111ab5409a6172bc54",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": "??",
+      "path": "backend/run_pipeline_local.py",
+      "size_bytes": 2817,
+      "sha256": "a6b8f3146b8f64d41f95b561170cebdae5d1b76996028b257f917012a5f920f9",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": "??",
+      "path": "backend/run_three_trade_raw_spread_validator.py",
+      "size_bytes": 10663,
+      "sha256": "69b9beaf0bb9a25c3c890a16759ba5967e9ba707f684b8fa7b89c5ce8f0a124d",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": "??",
+      "path": "backend/run_track1_scalping_daemon.py",
+      "size_bytes": 32375,
+      "sha256": "7b62902d67d45e86af2457cd8d52d47fa96d9d6c2432fe8c0e63fc72bf72d2e7",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": "??",
+      "path": "backend/run_twelve_trade_raw_spread_validator.py",
+      "size_bytes": 15611,
+      "sha256": "82ba5c6bc704438582ed47b9c3e171d5d108877a7d979fc8764aa2adc5cbe61b",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": "??",
+      "path": "backend/run_two_trade_crypto_daemon.py",
+      "size_bytes": 16731,
+      "sha256": "f6a3d124859a9c11da0656cba743b1ebc55e660dcf8e7d14c74f0f4071c2ebd7",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": "??",
+      "path": "backend/run_two_trade_non_gold_daemon.py",
+      "size_bytes": 10971,
+      "sha256": "620bf688287b16216b7f8509a9d71fb5b5756bb2bfa4f3628294077f3d364345",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": "??",
+      "path": "backend/scan_all_28_forex_pairs.py",
+      "size_bytes": 7760,
+      "sha256": "4c7ba276640150191049f3f5f7ab7dc152dc96badb75f4d5af36c9ffe23080ac",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": "??",
+      "path": "backend/scan_longterm_candidates.py",
+      "size_bytes": 2812,
+      "sha256": "2dcb2c646172538d871ed57845b6d6ad910ae0080f49e9237b79ffac1201a489",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": "??",
+      "path": "backend/test_crypto_eval.py",
+      "size_bytes": 1870,
+      "sha256": "64971a8009bc4f86db3a12668d02ecee74108b436d14c25d6c2d95a361d47c3a",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": "??",
+      "path": "backend/tests/test_longterm_crash_watchdog.py",
+      "size_bytes": 17214,
+      "sha256": "7a8ea2b5333fa502fbf230d1605550078bf2e6efadf23b71d63a4d1670f0ae83",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": "??",
+      "path": "backend/tests/test_overnight_supervisor_mock.py",
+      "size_bytes": 6239,
+      "sha256": "2e074a2e34888238d62cdafd01b900436ccafa4f41465b4c4525584eccd3ddc6",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": "??",
+      "path": "backend/tests/test_supervisor_dispatcher.py",
+      "size_bytes": 4570,
+      "sha256": "0812abb50ecd29e08f6bad36d4f799718de502fcc73a6235c976be5c7efda837",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    },
+    {
+      "git_status": "??",
+      "path": "backend/twelve_trade_validation_complete.json",
+      "size_bytes": 7380,
+      "sha256": "d67d96ae0dee619c30bf6568443ca7fc77ff563854e37fac3e7216d19f93b55f",
+      "recommendation": "ARCHIVE_OR_IGNORE"
+    },
+    {
+      "git_status": "??",
+      "path": "dashboard/capture_drawers_and_orders.js",
+      "size_bytes": 4785,
+      "sha256": "c48162bff43d02b079cdff487f08d9a300f4249cb29a36d1affd227ad849c022",
+      "recommendation": "ARCHIVE_OR_IGNORE"
+    },
+    {
+      "git_status": "??",
+      "path": "dashboard/capture_dual_engine_evidence.js",
+      "size_bytes": 2116,
+      "sha256": "9dc7eb0c058de8a6fc7d6eb493b264c7109725940eddd3272b3307d24c4bbdec",
+      "recommendation": "ARCHIVE_OR_IGNORE"
+    },
+    {
+      "git_status": "??",
+      "path": "dashboard/capture_dual_engine_evidence2.js",
+      "size_bytes": 1761,
+      "sha256": "c61ba3246a1762091699fa21b8ac018f4147701e0fc11cbab55f8ea8259a63a0",
+      "recommendation": "ARCHIVE_OR_IGNORE"
+    },
+    {
+      "git_status": "??",
+      "path": "dashboard/capture_dual_engine_evidence3.js",
+      "size_bytes": 1903,
+      "sha256": "b199ec9ece328133432b09ca1dfd1782d94e5cb3b512d0f57df2f35bff4d7b3a",
+      "recommendation": "ARCHIVE_OR_IGNORE"
+    },
+    {
+      "git_status": "??",
+      "path": "dashboard/capture_monitor_evidence.js",
+      "size_bytes": 899,
+      "sha256": "3138b76983f6c6f70041477ef349a71b68b2629692c1219270cec5c994be182a",
+      "recommendation": "ARCHIVE_OR_IGNORE"
+    },
+    {
+      "git_status": "??",
+      "path": "dashboard/generate_token_and_screenshot.js",
+      "size_bytes": 3298,
+      "sha256": "ea88bd7b314d4c1404bc67517fe5d2e92a27c79ca6b54b235beb07c6b2c08c93",
+      "recommendation": "ARCHIVE_OR_IGNORE"
+    },
+    {
+      "git_status": "??",
+      "path": "dashboard/run_focused_capture.js",
+      "size_bytes": 2960,
+      "sha256": "77130c89bfd9b4d012307f928f86e91ea419fa8948d6ae58ca8234018f414262",
+      "recommendation": "ARCHIVE_OR_IGNORE"
+    },
+    {
+      "git_status": "??",
+      "path": "dashboard/screenshot_admin_exchanges.js",
+      "size_bytes": 2724,
+      "sha256": "c3a3b9eacd8b8b0a6518228121c94491484497fe8b5fa7475816e5a696260a9e",
+      "recommendation": "ARCHIVE_OR_IGNORE"
+    },
+    {
+      "git_status": "??",
+      "path": "dashboard/screenshot_longterm_clean.js",
+      "size_bytes": 2749,
+      "sha256": "bb333a7a653050547364db0c67cb32f1244700b7d12339e2325d1fafb22262fc",
+      "recommendation": "ARCHIVE_OR_IGNORE"
+    },
+    {
+      "git_status": "??",
+      "path": "dashboard/src/components/MarketSuitabilityPanel.tsx",
+      "size_bytes": 1104,
+      "sha256": "935451d65b034807c11461e81f89269eec0ab9e1b9cd3b6cd475e33affb06418",
+      "recommendation": "COMMIT_IN_COMMAND59_DASHBOARD_INTEGRATION"
+    },
+    {
+      "git_status": "??",
+      "path": "dashboard/src/components/StrategyCard.tsx",
+      "size_bytes": 2070,
+      "sha256": "8092e6382b58668e73db0baa24eb255669e1109a486c6337b36fc3d71f00f41c",
+      "recommendation": "COMMIT_IN_COMMAND59_DASHBOARD_INTEGRATION"
+    },
+    {
+      "git_status": "??",
+      "path": "dashboard/src/components/StrategyCentre.tsx",
+      "size_bytes": 1336,
+      "sha256": "096da51304679bb49f097a3002f484dd504486b20e06e426264818040008e249",
+      "recommendation": "COMMIT_IN_COMMAND59_DASHBOARD_INTEGRATION"
+    },
+    {
+      "git_status": "??",
+      "path": "dashboard/src/components/StrategyDetail.tsx",
+      "size_bytes": 2271,
+      "sha256": "4d24ab1a18e1b8a9fb51a4505a4dea2a1ae816fcff3bf6e4b712dfed398ee51b",
+      "recommendation": "COMMIT_IN_COMMAND59_DASHBOARD_INTEGRATION"
+    },
+    {
+      "git_status": "??",
+      "path": "dashboard/src/components/StrategyPerformance.tsx",
+      "size_bytes": 2067,
+      "sha256": "ff5971a89859f67b9a4a5ede9af4d17189567c1991a4aab7c72384060e6f0060",
+      "recommendation": "COMMIT_IN_COMMAND59_DASHBOARD_INTEGRATION"
+    },
+    {
+      "git_status": "??",
+      "path": "dashboard/src/components/StrategyStatusBadge.tsx",
+      "size_bytes": 646,
+      "sha256": "b0c899c272f31c7b6af2e04a38bd4df43feced7c531a18e9433f8dba04cf4be5",
+      "recommendation": "COMMIT_IN_COMMAND59_DASHBOARD_INTEGRATION"
+    },
+    {
+      "git_status": "??",
+      "path": "dashboard/verify_gemini_mobile_redesign.js",
+      "size_bytes": 9574,
+      "sha256": "ec6b0fbcbf107ee54ae431ee46fb9ae28177d747a3326a55f883bde324dc6ac1",
+      "recommendation": "ARCHIVE_OR_IGNORE"
+    },
+    {
+      "git_status": "??",
+      "path": "docs/BITDEX_LONGTERM_CRASH_WATCHDOG.md",
+      "size_bytes": 6252,
+      "sha256": "5705432bbe23a939cace33c430cf774abb40e07c43c8cce3ae4b55631c51bef7",
+      "recommendation": "REVIEW_AND_COMMIT_IF_VERIFIED"
+    }
+  ]
+}

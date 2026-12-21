@@ -36,7 +36,9 @@ async def get_health():
             "jev": {
                 "name": jev_status["provider"],
                 "status": jev_status["status"],
-                "model": jev_status["model"]
+                "model": jev_status["model"],
+                "optional_advisory": True,
+                "blocking": False
             }
         },
         "ai_provider": {

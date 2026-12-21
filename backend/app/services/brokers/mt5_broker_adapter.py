@@ -24,6 +24,8 @@ from ..demo_execution_service import (
 EXPECTED_MT5_DEMO_LOGIN = "474861031"
 
 
+DEPRECATED_LEGACY_ADAPTER: bool = True  # Command 59: Legacy MT5 gateway deprecated; Exness Trader API is primary.
+
 class ExnessMT5BrokerAdapter(UniversalBrokerAdapter):
     """
     BITDEX-managed MT5 execution adapter for accounts on MetaTrader 5 servers (`Exness-MT5Trial*`, `Exness-MT5Real*`).

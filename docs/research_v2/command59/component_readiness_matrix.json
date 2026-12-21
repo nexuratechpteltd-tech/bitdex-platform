@@ -1,0 +1,19 @@
+{
+  "generated_at_utc": "2026-12-21T20:25:00Z",
+  "overall_trading_readiness": "NOT_READY",
+  "components": [
+    {"name": "Immutable Safety Locks & A2 Freeze", "status": "PASS"},
+    {"name": "BLK-03 Staged Margin & HTTP Patch", "status": "PASS"},
+    {"name": "Original 38-Test Safety/Risk Baseline", "status": "PASS", "details": "38 passed in 17.21s"},
+    {"name": "Unified 17-Scenario Offline Failure Suite", "status": "PASS", "details": "17 passed in 0.78s"},
+    {"name": "Isolated Backup & Restore Drill", "status": "PASS", "details": "67 tables, PRAGMA quick_check=ok in 0.1805s"},
+    {"name": "Staging Repo Hygiene Inventory", "status": "PASS", "details": "54 entries inventoried"},
+    {"name": "Legacy MT5 Deprecation Indicator", "status": "PASS", "details": "DEPRECATED_LEGACY_ADAPTER=True added"},
+    {"name": "Strategy Hypothesis Pre-Registration Template", "status": "PASS"},
+    {"name": "Dashboard Strategy Centre Integration", "status": "PARTIAL", "details": "Wired & 0 Strategy* TS errors; live browser render NOT_TESTED"},
+    {"name": "Jev AI Provider (HTTP_401)", "status": "NEEDS_FIX", "details": "TYPESAFE_API_KEY rejected; health.py marked optional_advisory=True, blocking=False"},
+    {"name": "BLK-01 Exness Margin Evidence", "status": "BLOCKED"},
+    {"name": "BLK-04 14-Day Spread Recorder", "status": "BLOCKED", "details": "PENDING 2026-12-30T20:05:45Z"},
+    {"name": "BLK-05 Execution Authorization Lock", "status": "BLOCKED", "details": "experiment_lock.json authorized=false"}
+  ]
+}
