@@ -2458,23 +2458,23 @@ class ExnessTraderAPIAdapter(ExnessBaseAdapter):
 
                 b_sym_has, b_sym = _norm_symbol(bp)
                 l_sym_has, l_sym = _norm_symbol(lp)
-                if (b_sym_has and b_sym is None) or (l_sym_has and l_sym is None) or (b_sym_has != l_sym_has):
+                if not b_sym_has or b_sym is None or not l_sym_has or l_sym is None:
                     discrepancy_details.append({"position_id": pid, "type": "MISSING_SYMBOL", "field": "symbol", "local_value": l_sym, "broker_value": b_sym})
-                elif b_sym is not None and l_sym is not None and b_sym != l_sym:
+                elif b_sym != l_sym:
                     discrepancy_details.append({"position_id": pid, "type": "SYMBOL_MISMATCH", "field": "symbol", "local_value": l_sym, "broker_value": b_sym})
 
                 b_side_has, b_side = _norm_side(bp)
                 l_side_has, l_side = _norm_side(lp)
-                if (b_side_has and b_side is None) or (l_side_has and l_side is None) or (b_side_has != l_side_has):
+                if not b_side_has or b_side is None or not l_side_has or l_side is None:
                     discrepancy_details.append({"position_id": pid, "type": "MISSING_OR_INVALID_DIRECTION", "field": "direction", "local_value": l_side, "broker_value": b_side})
-                elif b_side is not None and l_side is not None and b_side != l_side:
+                elif b_side != l_side:
                     discrepancy_details.append({"position_id": pid, "type": "DIRECTION_MISMATCH", "field": "direction", "local_value": l_side, "broker_value": b_side})
 
                 b_px_has, b_px, b_px_raw = _norm_positive_float(bp, ("entry_price", "open_price", "price"))
                 l_px_has, l_px, l_px_raw = _norm_positive_float(lp, ("entry_price", "open_price", "price"))
-                if (b_px_has and b_px is None) or (l_px_has and l_px is None) or (b_px_has != l_px_has):
+                if not b_px_has or b_px is None or not l_px_has or l_px is None:
                     discrepancy_details.append({"position_id": pid, "type": "INVALID_OR_MISSING_ENTRY_PRICE", "field": "entry_price", "local_value": l_px_raw, "broker_value": b_px_raw})
-                elif b_px is not None and l_px is not None and abs(b_px - l_px) > PRICE_TOLERANCE:
+                elif abs(b_px - l_px) > PRICE_TOLERANCE:
                     discrepancy_details.append({"position_id": pid, "type": "ENTRY_PRICE_MISMATCH", "field": "entry_price", "local_value": l_px, "broker_value": b_px})
 
         discrepancies = len(discrepancy_details)
