@@ -1,0 +1,1882 @@
+{
+  "generated_at_utc": "2026-12-21T15:56:15Z",
+  "snapshot_max_ts_utc": "2026-12-21T15:56:15.613Z",
+  "total_raw_quotes": 1106934,
+  "total_rejected_quotes": 0,
+  "instrument_counts": {
+    "AUDUSD": 192378,
+    "EURUSD": 196469,
+    "GBPUSD": 212555,
+    "USDJPY": 207401,
+    "XAUUSD": 298131
+  },
+  "active_gaps_gt_120s_count": 12,
+  "active_gaps_gt_120s": [
+    {
+      "instrument": "XAUUSD",
+      "start_utc": "2026-12-16T21:57:59.067Z",
+      "end_utc": "2026-12-16T23:00:32.382Z",
+      "start_epoch_ms": 1797458279068,
+      "end_epoch_ms": 1797462032382,
+      "gap_seconds": 3753.314,
+      "start_bid": 3657.957,
+      "start_ask": 3658.017,
+      "end_bid": 3658.074,
+      "end_ask": 3658.134,
+      "other_instruments_ticks_during_gap": {
+        "AUDUSD": 957,
+        "EURUSD": 1317,
+        "GBPUSD": 1736,
+        "USDJPY": 1011
+      },
+      "nearby_connection_events": [],
+      "nearby_recorder_log_count": 0,
+      "nearby_recorder_log_sample": [],
+      "day_of_week_utc": "Wednesday"
+    },
+    {
+      "instrument": "GBPUSD",
+      "start_utc": "2026-12-16T21:59:59.913Z",
+      "end_utc": "2026-12-16T22:08:11.286Z",
+      "start_epoch_ms": 1797458399913,
+      "end_epoch_ms": 1797458891287,
+      "gap_seconds": 491.374,
+      "start_bid": 1.27573,
+      "start_ask": 1.2758,
+      "end_bid": 1.27573,
+      "end_ask": 1.2758,
+      "other_instruments_ticks_during_gap": {
+        "AUDUSD": 38,
+        "EURUSD": 69,
+        "USDJPY": 53,
+        "XAUUSD": 0
+      },
+      "nearby_connection_events": [],
+      "nearby_recorder_log_count": 0,
+      "nearby_recorder_log_sample": [],
+      "day_of_week_utc": "Wednesday"
+    },
+    {
+      "instrument": "USDJPY",
+      "start_utc": "2026-12-16T21:59:59.913Z",
+      "end_utc": "2026-12-16T22:05:00.071Z",
+      "start_epoch_ms": 1797458399914,
+      "end_epoch_ms": 1797458700072,
+      "gap_seconds": 300.158,
+      "start_bid": 162.15,
+      "start_ask": 162.21800000000002,
+      "end_bid": 162.147,
+      "end_ask": 162.219,
+      "other_instruments_ticks_during_gap": {
+        "AUDUSD": 11,
+        "EURUSD": 6,
+        "GBPUSD": 0,
+        "XAUUSD": 0
+      },
+      "nearby_connection_events": [],
+      "nearby_recorder_log_count": 0,
+      "nearby_recorder_log_sample": [],
+      "day_of_week_utc": "Wednesday"
+    },
+    {
+      "instrument": "EURUSD",
+      "start_utc": "2026-12-16T22:01:45.686Z",
+      "end_utc": "2026-12-16T22:03:45.686Z",
+      "start_epoch_ms": 1797458505686,
+      "end_epoch_ms": 1797458625687,
+      "gap_seconds": 120.001,
+      "start_bid": 1.0667200000000001,
+      "start_ask": 1.06678,
+      "end_bid": 1.0667300000000002,
+      "end_ask": 1.0667900000000001,
+      "other_instruments_ticks_during_gap": {
+        "AUDUSD": 5,
+        "GBPUSD": 0,
+        "USDJPY": 0,
+        "XAUUSD": 0
+      },
+      "nearby_connection_events": [],
+      "nearby_recorder_log_count": 0,
+      "nearby_recorder_log_sample": [],
+      "day_of_week_utc": "Wednesday"
+    },
+    {
+      "instrument": "USDJPY",
+      "start_utc": "2026-12-17T19:22:54.217Z",
+      "end_utc": "2026-12-17T19:33:43.551Z",
+      "start_epoch_ms": 1797535374217,
+      "end_epoch_ms": 1797536023551,
+      "gap_seconds": 649.334,
+      "start_bid": 161.461,
+      "start_ask": 161.461,
+      "end_bid": 161.463,
+      "end_ask": 161.463,
+      "other_instruments_ticks_during_gap": {
+        "AUDUSD": 2,
+        "EURUSD": 2,
+        "GBPUSD": 1,
+        "XAUUSD": 2
+      },
+      "nearby_connection_events": [
+        {
+          "id": 18,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "ConnectionClosedOK: received 1000 (OK); then sent 1000 (OK)",
+          "recorded_at_utc": "2026-12-17T19:22:56.017Z"
+        },
+        {
+          "id": 19,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:22:58.535Z"
+        },
+        {
+          "id": 20,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:23:02.104Z"
+        },
+        {
+          "id": 21,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:23:07.625Z"
+        },
+        {
+          "id": 22,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:23:17.155Z"
+        },
+        {
+          "id": 23,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:23:33.632Z"
+        },
+        {
+          "id": 24,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:24:04.743Z"
+        },
+        {
+          "id": 25,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:24:35.253Z"
+        },
+        {
+          "id": 26,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:25:05.931Z"
+        },
+        {
+          "id": 27,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:25:36.416Z"
+        },
+        {
+          "id": 28,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:26:06.697Z"
+        },
+        {
+          "id": 29,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:26:37.212Z"
+        },
+        {
+          "id": 30,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:27:07.531Z"
+        },
+        {
+          "id": 31,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:27:38.078Z"
+        },
+        {
+          "id": 32,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:28:08.540Z"
+        },
+        {
+          "id": 33,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:28:39.035Z"
+        },
+        {
+          "id": 34,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:29:09.254Z"
+        },
+        {
+          "id": 35,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:29:39.731Z"
+        },
+        {
+          "id": 36,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:30:10.265Z"
+        },
+        {
+          "id": 37,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:30:40.757Z"
+        },
+        {
+          "id": 38,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:31:10.980Z"
+        },
+        {
+          "id": 39,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:31:41.484Z"
+        },
+        {
+          "id": 40,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:32:11.756Z"
+        },
+        {
+          "id": 41,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:32:42.021Z"
+        },
+        {
+          "id": 42,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:33:12.305Z"
+        },
+        {
+          "id": 43,
+          "event_type": "CONNECTED",
+          "detail": "Connected to wss://ap-58ee8e27.exness.com/v1/server-events/accounts/17000694512/ws/ticks",
+          "recorded_at_utc": "2026-12-17T19:33:42.813Z"
+        }
+      ],
+      "nearby_recorder_log_count": 0,
+      "nearby_recorder_log_sample": [],
+      "day_of_week_utc": "Thursday"
+    },
+    {
+      "instrument": "XAUUSD",
+      "start_utc": "2026-12-17T19:22:54.768Z",
+      "end_utc": "2026-12-17T19:33:43.205Z",
+      "start_epoch_ms": 1797535374769,
+      "end_epoch_ms": 1797536023205,
+      "gap_seconds": 648.436,
+      "start_bid": 3710.4,
+      "start_ask": 3710.46,
+      "end_bid": 3707.533,
+      "end_ask": 3707.593,
+      "other_instruments_ticks_during_gap": {
+        "AUDUSD": 2,
+        "EURUSD": 2,
+        "GBPUSD": 1,
+        "USDJPY": 0
+      },
+      "nearby_connection_events": [
+        {
+          "id": 18,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "ConnectionClosedOK: received 1000 (OK); then sent 1000 (OK)",
+          "recorded_at_utc": "2026-12-17T19:22:56.017Z"
+        },
+        {
+          "id": 19,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:22:58.535Z"
+        },
+        {
+          "id": 20,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:23:02.104Z"
+        },
+        {
+          "id": 21,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:23:07.625Z"
+        },
+        {
+          "id": 22,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:23:17.155Z"
+        },
+        {
+          "id": 23,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:23:33.632Z"
+        },
+        {
+          "id": 24,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:24:04.743Z"
+        },
+        {
+          "id": 25,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:24:35.253Z"
+        },
+        {
+          "id": 26,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:25:05.931Z"
+        },
+        {
+          "id": 27,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:25:36.416Z"
+        },
+        {
+          "id": 28,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:26:06.697Z"
+        },
+        {
+          "id": 29,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:26:37.212Z"
+        },
+        {
+          "id": 30,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:27:07.531Z"
+        },
+        {
+          "id": 31,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:27:38.078Z"
+        },
+        {
+          "id": 32,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:28:08.540Z"
+        },
+        {
+          "id": 33,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:28:39.035Z"
+        },
+        {
+          "id": 34,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:29:09.254Z"
+        },
+        {
+          "id": 35,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:29:39.731Z"
+        },
+        {
+          "id": 36,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:30:10.265Z"
+        },
+        {
+          "id": 37,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:30:40.757Z"
+        },
+        {
+          "id": 38,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:31:10.980Z"
+        },
+        {
+          "id": 39,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:31:41.484Z"
+        },
+        {
+          "id": 40,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:32:11.756Z"
+        },
+        {
+          "id": 41,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:32:42.021Z"
+        },
+        {
+          "id": 42,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:33:12.305Z"
+        },
+        {
+          "id": 43,
+          "event_type": "CONNECTED",
+          "detail": "Connected to wss://ap-58ee8e27.exness.com/v1/server-events/accounts/17000694512/ws/ticks",
+          "recorded_at_utc": "2026-12-17T19:33:42.813Z"
+        }
+      ],
+      "nearby_recorder_log_count": 0,
+      "nearby_recorder_log_sample": [],
+      "day_of_week_utc": "Thursday"
+    },
+    {
+      "instrument": "EURUSD",
+      "start_utc": "2026-12-17T19:22:54.803Z",
+      "end_utc": "2026-12-17T19:33:43.100Z",
+      "start_epoch_ms": 1797535374804,
+      "end_epoch_ms": 1797536023101,
+      "gap_seconds": 648.297,
+      "start_bid": 1.0718500000000002,
+      "start_ask": 1.0718500000000002,
+      "end_bid": 1.0717700000000001,
+      "end_ask": 1.0717700000000001,
+      "other_instruments_ticks_during_gap": {
+        "AUDUSD": 2,
+        "GBPUSD": 1,
+        "USDJPY": 0,
+        "XAUUSD": 0
+      },
+      "nearby_connection_events": [
+        {
+          "id": 18,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "ConnectionClosedOK: received 1000 (OK); then sent 1000 (OK)",
+          "recorded_at_utc": "2026-12-17T19:22:56.017Z"
+        },
+        {
+          "id": 19,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:22:58.535Z"
+        },
+        {
+          "id": 20,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:23:02.104Z"
+        },
+        {
+          "id": 21,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:23:07.625Z"
+        },
+        {
+          "id": 22,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:23:17.155Z"
+        },
+        {
+          "id": 23,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:23:33.632Z"
+        },
+        {
+          "id": 24,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:24:04.743Z"
+        },
+        {
+          "id": 25,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:24:35.253Z"
+        },
+        {
+          "id": 26,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:25:05.931Z"
+        },
+        {
+          "id": 27,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:25:36.416Z"
+        },
+        {
+          "id": 28,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:26:06.697Z"
+        },
+        {
+          "id": 29,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:26:37.212Z"
+        },
+        {
+          "id": 30,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:27:07.531Z"
+        },
+        {
+          "id": 31,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:27:38.078Z"
+        },
+        {
+          "id": 32,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:28:08.540Z"
+        },
+        {
+          "id": 33,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:28:39.035Z"
+        },
+        {
+          "id": 34,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:29:09.254Z"
+        },
+        {
+          "id": 35,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:29:39.731Z"
+        },
+        {
+          "id": 36,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:30:10.265Z"
+        },
+        {
+          "id": 37,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:30:40.757Z"
+        },
+        {
+          "id": 38,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:31:10.980Z"
+        },
+        {
+          "id": 39,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:31:41.484Z"
+        },
+        {
+          "id": 40,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:32:11.756Z"
+        },
+        {
+          "id": 41,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:32:42.021Z"
+        },
+        {
+          "id": 42,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:33:12.305Z"
+        },
+        {
+          "id": 43,
+          "event_type": "CONNECTED",
+          "detail": "Connected to wss://ap-58ee8e27.exness.com/v1/server-events/accounts/17000694512/ws/ticks",
+          "recorded_at_utc": "2026-12-17T19:33:42.813Z"
+        }
+      ],
+      "nearby_recorder_log_count": 0,
+      "nearby_recorder_log_sample": [],
+      "day_of_week_utc": "Thursday"
+    },
+    {
+      "instrument": "AUDUSD",
+      "start_utc": "2026-12-17T19:22:55.119Z",
+      "end_utc": "2026-12-17T19:33:43.099Z",
+      "start_epoch_ms": 1797535375119,
+      "end_epoch_ms": 1797536023099,
+      "gap_seconds": 647.98,
+      "start_bid": 0.6445900000000001,
+      "start_ask": 0.6446000000000001,
+      "end_bid": 0.64437,
+      "end_ask": 0.64438,
+      "other_instruments_ticks_during_gap": {
+        "EURUSD": 0,
+        "GBPUSD": 1,
+        "USDJPY": 0,
+        "XAUUSD": 0
+      },
+      "nearby_connection_events": [
+        {
+          "id": 18,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "ConnectionClosedOK: received 1000 (OK); then sent 1000 (OK)",
+          "recorded_at_utc": "2026-12-17T19:22:56.017Z"
+        },
+        {
+          "id": 19,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:22:58.535Z"
+        },
+        {
+          "id": 20,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:23:02.104Z"
+        },
+        {
+          "id": 21,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:23:07.625Z"
+        },
+        {
+          "id": 22,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:23:17.155Z"
+        },
+        {
+          "id": 23,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:23:33.632Z"
+        },
+        {
+          "id": 24,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:24:04.743Z"
+        },
+        {
+          "id": 25,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:24:35.253Z"
+        },
+        {
+          "id": 26,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:25:05.931Z"
+        },
+        {
+          "id": 27,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:25:36.416Z"
+        },
+        {
+          "id": 28,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:26:06.697Z"
+        },
+        {
+          "id": 29,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:26:37.212Z"
+        },
+        {
+          "id": 30,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:27:07.531Z"
+        },
+        {
+          "id": 31,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:27:38.078Z"
+        },
+        {
+          "id": 32,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:28:08.540Z"
+        },
+        {
+          "id": 33,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:28:39.035Z"
+        },
+        {
+          "id": 34,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:29:09.254Z"
+        },
+        {
+          "id": 35,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:29:39.731Z"
+        },
+        {
+          "id": 36,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:30:10.265Z"
+        },
+        {
+          "id": 37,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:30:40.757Z"
+        },
+        {
+          "id": 38,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:31:10.980Z"
+        },
+        {
+          "id": 39,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:31:41.484Z"
+        },
+        {
+          "id": 40,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:32:11.756Z"
+        },
+        {
+          "id": 41,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:32:42.021Z"
+        },
+        {
+          "id": 42,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:33:12.305Z"
+        },
+        {
+          "id": 43,
+          "event_type": "CONNECTED",
+          "detail": "Connected to wss://ap-58ee8e27.exness.com/v1/server-events/accounts/17000694512/ws/ticks",
+          "recorded_at_utc": "2026-12-17T19:33:42.813Z"
+        }
+      ],
+      "nearby_recorder_log_count": 0,
+      "nearby_recorder_log_sample": [],
+      "day_of_week_utc": "Thursday"
+    },
+    {
+      "instrument": "GBPUSD",
+      "start_utc": "2026-12-17T19:22:55.203Z",
+      "end_utc": "2026-12-17T19:33:43.571Z",
+      "start_epoch_ms": 1797535375203,
+      "end_epoch_ms": 1797536023572,
+      "gap_seconds": 648.369,
+      "start_bid": 1.2781900000000002,
+      "start_ask": 1.2781900000000002,
+      "end_bid": 1.27814,
+      "end_ask": 1.27814,
+      "other_instruments_ticks_during_gap": {
+        "AUDUSD": 1,
+        "EURUSD": 1,
+        "USDJPY": 1,
+        "XAUUSD": 1
+      },
+      "nearby_connection_events": [
+        {
+          "id": 18,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "ConnectionClosedOK: received 1000 (OK); then sent 1000 (OK)",
+          "recorded_at_utc": "2026-12-17T19:22:56.017Z"
+        },
+        {
+          "id": 19,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:22:58.535Z"
+        },
+        {
+          "id": 20,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:23:02.104Z"
+        },
+        {
+          "id": 21,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:23:07.625Z"
+        },
+        {
+          "id": 22,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:23:17.155Z"
+        },
+        {
+          "id": 23,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:23:33.632Z"
+        },
+        {
+          "id": 24,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:24:04.743Z"
+        },
+        {
+          "id": 25,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:24:35.253Z"
+        },
+        {
+          "id": 26,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:25:05.931Z"
+        },
+        {
+          "id": 27,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:25:36.416Z"
+        },
+        {
+          "id": 28,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:26:06.697Z"
+        },
+        {
+          "id": 29,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:26:37.212Z"
+        },
+        {
+          "id": 30,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:27:07.531Z"
+        },
+        {
+          "id": 31,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:27:38.078Z"
+        },
+        {
+          "id": 32,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:28:08.540Z"
+        },
+        {
+          "id": 33,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:28:39.035Z"
+        },
+        {
+          "id": 34,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:29:09.254Z"
+        },
+        {
+          "id": 35,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:29:39.731Z"
+        },
+        {
+          "id": 36,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:30:10.265Z"
+        },
+        {
+          "id": 37,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:30:40.757Z"
+        },
+        {
+          "id": 38,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:31:10.980Z"
+        },
+        {
+          "id": 39,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:31:41.484Z"
+        },
+        {
+          "id": 40,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:32:11.756Z"
+        },
+        {
+          "id": 41,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:32:42.021Z"
+        },
+        {
+          "id": 42,
+          "event_type": "RECONNECT_ERROR",
+          "detail": "InvalidStatus: server rejected WebSocket connection: HTTP 503",
+          "recorded_at_utc": "2026-12-17T19:33:12.305Z"
+        },
+        {
+          "id": 43,
+          "event_type": "CONNECTED",
+          "detail": "Connected to wss://ap-58ee8e27.exness.com/v1/server-events/accounts/17000694512/ws/ticks",
+          "recorded_at_utc": "2026-12-17T19:33:42.813Z"
+        }
+      ],
+      "nearby_recorder_log_count": 0,
+      "nearby_recorder_log_sample": [],
+      "day_of_week_utc": "Thursday"
+    },
+    {
+      "instrument": "XAUUSD",
+      "start_utc": "2026-12-17T21:57:59.864Z",
+      "end_utc": "2026-12-17T23:00:30.240Z",
+      "start_epoch_ms": 1797544679865,
+      "end_epoch_ms": 1797548430241,
+      "gap_seconds": 3750.376,
+      "start_bid": 3694.654,
+      "start_ask": 3694.714,
+      "end_bid": 3697.937,
+      "end_ask": 3698.007,
+      "other_instruments_ticks_during_gap": {
+        "AUDUSD": 1464,
+        "EURUSD": 1061,
+        "GBPUSD": 1169,
+        "USDJPY": 1159
+      },
+      "nearby_connection_events": [],
+      "nearby_recorder_log_count": 0,
+      "nearby_recorder_log_sample": [],
+      "day_of_week_utc": "Thursday"
+    },
+    {
+      "instrument": "GBPUSD",
+      "start_utc": "2026-12-17T21:59:57.742Z",
+      "end_utc": "2026-12-17T22:15:11.065Z",
+      "start_epoch_ms": 1797544797742,
+      "end_epoch_ms": 1797545711065,
+      "gap_seconds": 913.323,
+      "start_bid": 1.2789700000000002,
+      "start_ask": 1.2790400000000002,
+      "end_bid": 1.27896,
+      "end_ask": 1.2790300000000001,
+      "other_instruments_ticks_during_gap": {
+        "AUDUSD": 178,
+        "EURUSD": 183,
+        "USDJPY": 69,
+        "XAUUSD": 0
+      },
+      "nearby_connection_events": [],
+      "nearby_recorder_log_count": 0,
+      "nearby_recorder_log_sample": [],
+      "day_of_week_utc": "Thursday"
+    },
+    {
+      "instrument": "USDJPY",
+      "start_utc": "2026-12-17T21:59:57.742Z",
+      "end_utc": "2026-12-17T22:05:00.072Z",
+      "start_epoch_ms": 1797544797742,
+      "end_epoch_ms": 1797545100073,
+      "gap_seconds": 302.331,
+      "start_bid": 161.513,
+      "start_ask": 161.525,
+      "end_bid": 161.513,
+      "end_ask": 161.525,
+      "other_instruments_ticks_during_gap": {
+        "AUDUSD": 13,
+        "EURUSD": 73,
+        "GBPUSD": 0,
+        "XAUUSD": 0
+      },
+      "nearby_connection_events": [],
+      "nearby_recorder_log_count": 0,
+      "nearby_recorder_log_sample": [],
+      "day_of_week_utc": "Thursday"
+    }
+  ],
+  "weekend_gaps_ge_6h": [
+    {
+      "instrument": "AUDUSD",
+      "start_utc": "2026-12-18T21:57:59.946Z",
+      "end_utc": "2026-12-20T22:05:24.733Z",
+      "gap_seconds": 173244.787
+    },
+    {
+      "instrument": "EURUSD",
+      "start_utc": "2026-12-18T21:58:59.682Z",
+      "end_utc": "2026-12-20T22:05:10.647Z",
+      "gap_seconds": 173170.964
+    },
+    {
+      "instrument": "GBPUSD",
+      "start_utc": "2026-12-18T21:58:58.787Z",
+      "end_utc": "2026-12-20T22:05:54.825Z",
+      "gap_seconds": 173216.039
+    },
+    {
+      "instrument": "USDJPY",
+      "start_utc": "2026-12-18T21:58:57.926Z",
+      "end_utc": "2026-12-20T22:05:07.057Z",
+      "gap_seconds": 173169.131
+    },
+    {
+      "instrument": "XAUUSD",
+      "start_utc": "2026-12-18T21:57:55.970Z",
+      "end_utc": "2026-12-20T23:01:30.545Z",
+      "gap_seconds": 176614.575
+    }
+  ],
+  "total_reconnect_errors": 82,
+  "reconnect_bursts_count": 17,
+  "reconnect_bursts": [
+    {
+      "burst_id": 1,
+      "first_error_utc": "2026-12-17T03:34:33.939Z",
+      "last_error_utc": "2026-12-17T03:34:33.939Z",
+      "error_count": 1,
+      "first_detail": "ConnectionClosedOK: received 1000 (OK); then sent 1000 (OK)",
+      "details": [
+        "ConnectionClosedOK: received 1000 (OK); then sent 1000 (OK)"
+      ],
+      "recovered_at_utc": "2026-12-17T03:34:35.702Z",
+      "recovery_latency_s": 1.763,
+      "per_instrument_recovery": {
+        "AUDUSD": {
+          "last_quote_before_error_utc": "2026-12-17T03:34:31.612Z",
+          "first_quote_after_connected_utc": "2026-12-17T03:34:36.285Z",
+          "delay_after_connected_s": 0.583,
+          "instrument_gap_s": 4.673
+        },
+        "EURUSD": {
+          "last_quote_before_error_utc": "2026-12-17T03:34:31.432Z",
+          "first_quote_after_connected_utc": "2026-12-17T03:34:36.023Z",
+          "delay_after_connected_s": 0.322,
+          "instrument_gap_s": 4.592
+        },
+        "GBPUSD": {
+          "last_quote_before_error_utc": "2026-12-17T03:34:31.664Z",
+          "first_quote_after_connected_utc": "2026-12-17T03:34:36.219Z",
+          "delay_after_connected_s": 0.518,
+          "instrument_gap_s": 4.556
+        },
+        "USDJPY": {
+          "last_quote_before_error_utc": "2026-12-17T03:34:32.285Z",
+          "first_quote_after_connected_utc": "2026-12-17T03:34:37.769Z",
+          "delay_after_connected_s": 2.068,
+          "instrument_gap_s": 5.484
+        },
+        "XAUUSD": {
+          "last_quote_before_error_utc": "2026-12-17T03:34:32.607Z",
+          "first_quote_after_connected_utc": "2026-12-17T03:34:36.230Z",
+          "delay_after_connected_s": 0.528,
+          "instrument_gap_s": 3.622
+        }
+      }
+    },
+    {
+      "burst_id": 2,
+      "first_error_utc": "2026-12-17T03:57:02.464Z",
+      "last_error_utc": "2026-12-17T03:57:02.464Z",
+      "error_count": 1,
+      "first_detail": "ConnectionClosedOK: received 1001 (going away) CloudFlare WebSocket proxy restarting; then sent 1001 (going away) CloudFlare WebSocket proxy restarting",
+      "details": [
+        "ConnectionClosedOK: received 1001 (going away) CloudFlare WebSocket proxy restarting; then sent 1001 (going away) CloudFlare WebSocket proxy restarting"
+      ],
+      "recovered_at_utc": "2026-12-17T03:57:04.397Z",
+      "recovery_latency_s": 1.933,
+      "per_instrument_recovery": {
+        "AUDUSD": {
+          "last_quote_before_error_utc": "2026-12-17T03:56:59.290Z",
+          "first_quote_after_connected_utc": "2026-12-17T03:57:04.997Z",
+          "delay_after_connected_s": 0.601,
+          "instrument_gap_s": 5.707
+        },
+        "EURUSD": {
+          "last_quote_before_error_utc": "2026-12-17T03:56:59.270Z",
+          "first_quote_after_connected_utc": "2026-12-17T03:57:04.799Z",
+          "delay_after_connected_s": 0.402,
+          "instrument_gap_s": 5.529
+        },
+        "GBPUSD": {
+          "last_quote_before_error_utc": "2026-12-17T03:56:58.966Z",
+          "first_quote_after_connected_utc": "2026-12-17T03:57:05.054Z",
+          "delay_after_connected_s": 0.657,
+          "instrument_gap_s": 6.087
+        },
+        "USDJPY": {
+          "last_quote_before_error_utc": "2026-12-17T03:57:00.466Z",
+          "first_quote_after_connected_utc": "2026-12-17T03:57:04.627Z",
+          "delay_after_connected_s": 0.23,
+          "instrument_gap_s": 4.161
+        },
+        "XAUUSD": {
+          "last_quote_before_error_utc": "2026-12-17T03:56:59.693Z",
+          "first_quote_after_connected_utc": "2026-12-17T03:57:05.103Z",
+          "delay_after_connected_s": 0.706,
+          "instrument_gap_s": 5.409
+        }
+      }
+    },
+    {
+      "burst_id": 3,
+      "first_error_utc": "2026-12-17T05:01:36.634Z",
+      "last_error_utc": "2026-12-17T05:01:36.634Z",
+      "error_count": 1,
+      "first_detail": "ConnectionClosedError: no close frame received or sent",
+      "details": [
+        "ConnectionClosedError: no close frame received or sent"
+      ],
+      "recovered_at_utc": "2026-12-17T05:01:38.518Z",
+      "recovery_latency_s": 1.884,
+      "per_instrument_recovery": {
+        "AUDUSD": {
+          "last_quote_before_error_utc": "2026-12-17T05:01:35.131Z",
+          "first_quote_after_connected_utc": "2026-12-17T05:01:38.756Z",
+          "delay_after_connected_s": 0.238,
+          "instrument_gap_s": 3.624
+        },
+        "EURUSD": {
+          "last_quote_before_error_utc": "2026-12-17T05:01:35.136Z",
+          "first_quote_after_connected_utc": "2026-12-17T05:01:38.759Z",
+          "delay_after_connected_s": 0.242,
+          "instrument_gap_s": 3.623
+        },
+        "GBPUSD": {
+          "last_quote_before_error_utc": "2026-12-17T05:01:36.210Z",
+          "first_quote_after_connected_utc": "2026-12-17T05:01:38.687Z",
+          "delay_after_connected_s": 0.17,
+          "instrument_gap_s": 2.477
+        },
+        "USDJPY": {
+          "last_quote_before_error_utc": "2026-12-17T05:01:35.956Z",
+          "first_quote_after_connected_utc": "2026-12-17T05:01:39.203Z",
+          "delay_after_connected_s": 0.686,
+          "instrument_gap_s": 3.248
+        },
+        "XAUUSD": {
+          "last_quote_before_error_utc": "2026-12-17T05:01:35.823Z",
+          "first_quote_after_connected_utc": "2026-12-17T05:01:38.571Z",
+          "delay_after_connected_s": 0.054,
+          "instrument_gap_s": 2.749
+        }
+      }
+    },
+    {
+      "burst_id": 4,
+      "first_error_utc": "2026-12-17T06:49:27.305Z",
+      "last_error_utc": "2026-12-17T06:49:27.305Z",
+      "error_count": 1,
+      "first_detail": "ConnectionClosedError: no close frame received or sent",
+      "details": [
+        "ConnectionClosedError: no close frame received or sent"
+      ],
+      "recovered_at_utc": "2026-12-17T06:49:28.877Z",
+      "recovery_latency_s": 1.572,
+      "per_instrument_recovery": {
+        "AUDUSD": {
+          "last_quote_before_error_utc": "2026-12-17T06:49:25.342Z",
+          "first_quote_after_connected_utc": "2026-12-17T06:49:28.889Z",
+          "delay_after_connected_s": 0.012,
+          "instrument_gap_s": 3.546
+        },
+        "EURUSD": {
+          "last_quote_before_error_utc": "2026-12-17T06:49:25.723Z",
+          "first_quote_after_connected_utc": "2026-12-17T06:49:30.278Z",
+          "delay_after_connected_s": 1.401,
+          "instrument_gap_s": 4.555
+        },
+        "GBPUSD": {
+          "last_quote_before_error_utc": "2026-12-17T06:49:25.108Z",
+          "first_quote_after_connected_utc": "2026-12-17T06:49:29.662Z",
+          "delay_after_connected_s": 0.785,
+          "instrument_gap_s": 4.553
+        },
+        "USDJPY": {
+          "last_quote_before_error_utc": "2026-12-17T06:49:25.672Z",
+          "first_quote_after_connected_utc": "2026-12-17T06:49:30.280Z",
+          "delay_after_connected_s": 1.403,
+          "instrument_gap_s": 4.608
+        },
+        "XAUUSD": {
+          "last_quote_before_error_utc": "2026-12-17T06:49:26.163Z",
+          "first_quote_after_connected_utc": "2026-12-17T06:49:28.937Z",
+          "delay_after_connected_s": 0.061,
+          "instrument_gap_s": 2.774
+        }
+      }
+    },
+    {
+      "burst_id": 5,
+      "first_error_utc": "2026-12-17T10:59:50.157Z",
+      "last_error_utc": "2026-12-17T10:59:50.157Z",
+      "error_count": 1,
+      "first_detail": "ConnectionClosedError: no close frame received or sent",
+      "details": [
+        "ConnectionClosedError: no close frame received or sent"
+      ],
+      "recovered_at_utc": "2026-12-17T10:59:52.150Z",
+      "recovery_latency_s": 1.993,
+      "per_instrument_recovery": {
+        "AUDUSD": {
+          "last_quote_before_error_utc": "2026-12-17T10:59:48.967Z",
+          "first_quote_after_connected_utc": "2026-12-17T10:59:52.638Z",
+          "delay_after_connected_s": 0.488,
+          "instrument_gap_s": 3.67
+        },
+        "EURUSD": {
+          "last_quote_before_error_utc": "2026-12-17T10:59:47.719Z",
+          "first_quote_after_connected_utc": "2026-12-17T10:59:52.451Z",
+          "delay_after_connected_s": 0.301,
+          "instrument_gap_s": 4.732
+        },
+        "GBPUSD": {
+          "last_quote_before_error_utc": "2026-12-17T10:59:48.653Z",
+          "first_quote_after_connected_utc": "2026-12-17T10:59:53.268Z",
+          "delay_after_connected_s": 1.118,
+          "instrument_gap_s": 4.614
+        },
+        "USDJPY": {
+          "last_quote_before_error_utc": "2026-12-17T10:59:48.543Z",
+          "first_quote_after_connected_utc": "2026-12-17T10:59:52.237Z",
+          "delay_after_connected_s": 0.088,
+          "instrument_gap_s": 3.694
+        },
+        "XAUUSD": {
+          "last_quote_before_error_utc": "2026-12-17T10:59:48.727Z",
+          "first_quote_after_connected_utc": "2026-12-17T10:59:52.838Z",
+          "delay_after_connected_s": 0.688,
+          "instrument_gap_s": 4.11
+        }
+      }
+    },
+    {
+      "burst_id": 6,
+      "first_error_utc": "2026-12-17T11:45:53.801Z",
+      "last_error_utc": "2026-12-17T11:45:53.801Z",
+      "error_count": 1,
+      "first_detail": "ConnectionClosedOK: received 1000 (OK); then sent 1000 (OK)",
+      "details": [
+        "ConnectionClosedOK: received 1000 (OK); then sent 1000 (OK)"
+      ],
+      "recovered_at_utc": "2026-12-17T11:45:55.358Z",
+      "recovery_latency_s": 1.557,
+      "per_instrument_recovery": {
+        "AUDUSD": {
+          "last_quote_before_error_utc": "2026-12-17T11:45:50.919Z",
+          "first_quote_after_connected_utc": "2026-12-17T11:45:56.066Z",
+          "delay_after_connected_s": 0.709,
+          "instrument_gap_s": 5.147
+        },
+        "EURUSD": {
+          "last_quote_before_error_utc": "2026-12-17T11:45:51.375Z",
+          "first_quote_after_connected_utc": "2026-12-17T11:45:55.717Z",
+          "delay_after_connected_s": 0.36,
+          "instrument_gap_s": 4.342
+        },
+        "GBPUSD": {
+          "last_quote_before_error_utc": "2026-12-17T11:45:50.560Z",
+          "first_quote_after_connected_utc": "2026-12-17T11:45:55.600Z",
+          "delay_after_connected_s": 0.242,
+          "instrument_gap_s": 5.039
+        },
+        "USDJPY": {
+          "last_quote_before_error_utc": "2026-12-17T11:45:51.299Z",
+          "first_quote_after_connected_utc": "2026-12-17T11:45:56.531Z",
+          "delay_after_connected_s": 1.174,
+          "instrument_gap_s": 5.232
+        },
+        "XAUUSD": {
+          "last_quote_before_error_utc": "2026-12-17T11:45:52.012Z",
+          "first_quote_after_connected_utc": "2026-12-17T11:45:55.677Z",
+          "delay_after_connected_s": 0.32,
+          "instrument_gap_s": 3.665
+        }
+      }
+    },
+    {
+      "burst_id": 7,
+      "first_error_utc": "2026-12-17T15:08:35.505Z",
+      "last_error_utc": "2026-12-17T15:08:35.505Z",
+      "error_count": 1,
+      "first_detail": "ConnectionClosedError: no close frame received or sent",
+      "details": [
+        "ConnectionClosedError: no close frame received or sent"
+      ],
+      "recovered_at_utc": "2026-12-17T15:08:37.028Z",
+      "recovery_latency_s": 1.523,
+      "per_instrument_recovery": {
+        "AUDUSD": {
+          "last_quote_before_error_utc": "2026-12-17T15:08:34.917Z",
+          "first_quote_after_connected_utc": "2026-12-17T15:08:37.868Z",
+          "delay_after_connected_s": 0.841,
+          "instrument_gap_s": 2.951
+        },
+        "EURUSD": {
+          "last_quote_before_error_utc": "2026-12-17T15:08:35.189Z",
+          "first_quote_after_connected_utc": "2026-12-17T15:08:37.798Z",
+          "delay_after_connected_s": 0.771,
+          "instrument_gap_s": 2.609
+        },
+        "GBPUSD": {
+          "last_quote_before_error_utc": "2026-12-17T15:08:35.101Z",
+          "first_quote_after_connected_utc": "2026-12-17T15:08:37.625Z",
+          "delay_after_connected_s": 0.597,
+          "instrument_gap_s": 2.524
+        },
+        "USDJPY": {
+          "last_quote_before_error_utc": "2026-12-17T15:08:34.958Z",
+          "first_quote_after_connected_utc": "2026-12-17T15:08:38.050Z",
+          "delay_after_connected_s": 1.022,
+          "instrument_gap_s": 3.092
+        },
+        "XAUUSD": {
+          "last_quote_before_error_utc": "2026-12-17T15:08:35.202Z",
+          "first_quote_after_connected_utc": "2026-12-17T15:08:37.119Z",
+          "delay_after_connected_s": 0.092,
+          "instrument_gap_s": 1.917
+        }
+      }
+    },
+    {
+      "burst_id": 8,
+      "first_error_utc": "2026-12-17T16:25:52.704Z",
+      "last_error_utc": "2026-12-17T16:25:52.704Z",
+      "error_count": 1,
+      "first_detail": "ConnectionClosedError: no close frame received or sent",
+      "details": [
+        "ConnectionClosedError: no close frame received or sent"
+      ],
+      "recovered_at_utc": "2026-12-17T16:25:54.215Z",
+      "recovery_latency_s": 1.511,
+      "per_instrument_recovery": {
+        "AUDUSD": {
+          "last_quote_before_error_utc": "2026-12-17T16:25:51.244Z",
+          "first_quote_after_connected_utc": "2026-12-17T16:25:54.406Z",
+          "delay_after_connected_s": 0.191,
+          "instrument_gap_s": 3.162
+        },
+        "EURUSD": {
+          "last_quote_before_error_utc": "2026-12-17T16:25:51.529Z",
+          "first_quote_after_connected_utc": "2026-12-17T16:25:54.276Z",
+          "delay_after_connected_s": 0.062,
+          "instrument_gap_s": 2.747
+        },
+        "GBPUSD": {
+          "last_quote_before_error_utc": "2026-12-17T16:25:51.549Z",
+          "first_quote_after_connected_utc": "2026-12-17T16:25:54.418Z",
+          "delay_after_connected_s": 0.204,
+          "instrument_gap_s": 2.87
+        },
+        "USDJPY": {
+          "last_quote_before_error_utc": "2026-12-17T16:25:51.063Z",
+          "first_quote_after_connected_utc": "2026-12-17T16:25:55.276Z",
+          "delay_after_connected_s": 1.062,
+          "instrument_gap_s": 4.214
+        },
+        "XAUUSD": {
+          "last_quote_before_error_utc": "2026-12-17T16:25:50.915Z",
+          "first_quote_after_connected_utc": "2026-12-17T16:25:54.716Z",
+          "delay_after_connected_s": 0.502,
+          "instrument_gap_s": 3.802
+        }
+      }
+    },
+    {
+      "burst_id": 9,
+      "first_error_utc": "2026-12-17T19:22:56.017Z",
+      "last_error_utc": "2026-12-17T19:33:12.305Z",
+      "error_count": 25,
+      "first_detail": "ConnectionClosedOK: received 1000 (OK); then sent 1000 (OK)",
+      "details": [
+        "ConnectionClosedOK: received 1000 (OK); then sent 1000 (OK)",
+        "InvalidStatus: server rejected WebSocket connection: HTTP 503"
+      ],
+      "recovered_at_utc": "2026-12-17T19:33:42.813Z",
+      "recovery_latency_s": 646.796,
+      "per_instrument_recovery": {
+        "AUDUSD": {
+          "last_quote_before_error_utc": "2026-12-17T19:22:55.119Z",
+          "first_quote_after_connected_utc": "2026-12-17T19:33:43.099Z",
+          "delay_after_connected_s": 0.286,
+          "instrument_gap_s": 647.98
+        },
+        "EURUSD": {
+          "last_quote_before_error_utc": "2026-12-17T19:22:54.803Z",
+          "first_quote_after_connected_utc": "2026-12-17T19:33:43.100Z",
+          "delay_after_connected_s": 0.288,
+          "instrument_gap_s": 648.297
+        },
+        "GBPUSD": {
+          "last_quote_before_error_utc": "2026-12-17T19:22:55.203Z",
+          "first_quote_after_connected_utc": "2026-12-17T19:33:43.571Z",
+          "delay_after_connected_s": 0.759,
+          "instrument_gap_s": 648.369
+        },
+        "USDJPY": {
+          "last_quote_before_error_utc": "2026-12-17T19:22:54.217Z",
+          "first_quote_after_connected_utc": "2026-12-17T19:33:43.551Z",
+          "delay_after_connected_s": 0.738,
+          "instrument_gap_s": 649.334
+        },
+        "XAUUSD": {
+          "last_quote_before_error_utc": "2026-12-17T19:22:54.768Z",
+          "first_quote_after_connected_utc": "2026-12-17T19:33:43.205Z",
+          "delay_after_connected_s": 0.392,
+          "instrument_gap_s": 648.436
+        }
+      }
+    },
+    {
+      "burst_id": 10,
+      "first_error_utc": "2026-12-17T23:45:10.032Z",
+      "last_error_utc": "2026-12-17T23:45:10.032Z",
+      "error_count": 1,
+      "first_detail": "ConnectionClosedOK: received 1000 (OK); then sent 1000 (OK)",
+      "details": [
+        "ConnectionClosedOK: received 1000 (OK); then sent 1000 (OK)"
+      ],
+      "recovered_at_utc": "2026-12-17T23:45:11.683Z",
+      "recovery_latency_s": 1.651,
+      "per_instrument_recovery": {
+        "AUDUSD": {
+          "last_quote_before_error_utc": "2026-12-17T23:45:07.116Z",
+          "first_quote_after_connected_utc": "2026-12-17T23:45:12.839Z",
+          "delay_after_connected_s": 1.157,
+          "instrument_gap_s": 5.724
+        },
+        "EURUSD": {
+          "last_quote_before_error_utc": "2026-12-17T23:45:08.652Z",
+          "first_quote_after_connected_utc": "2026-12-17T23:45:12.110Z",
+          "delay_after_connected_s": 0.427,
+          "instrument_gap_s": 3.458
+        },
+        "GBPUSD": {
+          "last_quote_before_error_utc": "2026-12-17T23:45:08.529Z",
+          "first_quote_after_connected_utc": "2026-12-17T23:45:11.750Z",
+          "delay_after_connected_s": 0.067,
+          "instrument_gap_s": 3.221
+        },
+        "USDJPY": {
+          "last_quote_before_error_utc": "2026-12-17T23:45:08.117Z",
+          "first_quote_after_connected_utc": "2026-12-17T23:45:12.112Z",
+          "delay_after_connected_s": 0.429,
+          "instrument_gap_s": 3.994
+        },
+        "XAUUSD": {
+          "last_quote_before_error_utc": "2026-12-17T23:45:07.939Z",
+          "first_quote_after_connected_utc": "2026-12-17T23:45:11.957Z",
+          "delay_after_connected_s": 0.275,
+          "instrument_gap_s": 4.018
+        }
+      }
+    },
+    {
+      "burst_id": 11,
+      "first_error_utc": "2026-12-18T01:01:51.821Z",
+      "last_error_utc": "2026-12-18T01:01:51.821Z",
+      "error_count": 1,
+      "first_detail": "ConnectionClosedError: no close frame received or sent",
+      "details": [
+        "ConnectionClosedError: no close frame received or sent"
+      ],
+      "recovered_at_utc": "2026-12-18T01:01:53.337Z",
+      "recovery_latency_s": 1.516,
+      "per_instrument_recovery": {
+        "AUDUSD": {
+          "last_quote_before_error_utc": "2026-12-18T01:01:51.691Z",
+          "first_quote_after_connected_utc": "2026-12-18T01:01:54.729Z",
+          "delay_after_connected_s": 1.392,
+          "instrument_gap_s": 3.037
+        },
+        "EURUSD": {
+          "last_quote_before_error_utc": "2026-12-18T01:01:50.665Z",
+          "first_quote_after_connected_utc": "2026-12-18T01:01:54.858Z",
+          "delay_after_connected_s": 1.521,
+          "instrument_gap_s": 4.193
+        },
+        "GBPUSD": {
+          "last_quote_before_error_utc": "2026-12-18T01:01:50.867Z",
+          "first_quote_after_connected_utc": "2026-12-18T01:01:54.137Z",
+          "delay_after_connected_s": 0.8,
+          "instrument_gap_s": 3.27
+        },
+        "USDJPY": {
+          "last_quote_before_error_utc": "2026-12-18T01:01:51.725Z",
+          "first_quote_after_connected_utc": "2026-12-18T01:01:53.768Z",
+          "delay_after_connected_s": 0.432,
+          "instrument_gap_s": 2.044
+        },
+        "XAUUSD": {
+          "last_quote_before_error_utc": "2026-12-18T01:01:51.726Z",
+          "first_quote_after_connected_utc": "2026-12-18T01:01:53.707Z",
+          "delay_after_connected_s": 0.371,
+          "instrument_gap_s": 1.981
+        }
+      }
+    },
+    {
+      "burst_id": 12,
+      "first_error_utc": "2026-12-18T03:33:14.791Z",
+      "last_error_utc": "2026-12-18T03:33:14.791Z",
+      "error_count": 1,
+      "first_detail": "ConnectionClosedError: no close frame received or sent",
+      "details": [
+        "ConnectionClosedError: no close frame received or sent"
+      ],
+      "recovered_at_utc": "2026-12-18T03:33:16.468Z",
+      "recovery_latency_s": 1.677,
+      "per_instrument_recovery": {
+        "AUDUSD": {
+          "last_quote_before_error_utc": "2026-12-18T03:33:13.749Z",
+          "first_quote_after_connected_utc": "2026-12-18T03:33:16.616Z",
+          "delay_after_connected_s": 0.148,
+          "instrument_gap_s": 2.867
+        },
+        "EURUSD": {
+          "last_quote_before_error_utc": "2026-12-18T03:33:13.857Z",
+          "first_quote_after_connected_utc": "2026-12-18T03:33:16.973Z",
+          "delay_after_connected_s": 0.505,
+          "instrument_gap_s": 3.115
+        },
+        "GBPUSD": {
+          "last_quote_before_error_utc": "2026-12-18T03:33:13.792Z",
+          "first_quote_after_connected_utc": "2026-12-18T03:33:17.143Z",
+          "delay_after_connected_s": 0.676,
+          "instrument_gap_s": 3.351
+        },
+        "USDJPY": {
+          "last_quote_before_error_utc": "2026-12-18T03:33:14.016Z",
+          "first_quote_after_connected_utc": "2026-12-18T03:33:16.574Z",
+          "delay_after_connected_s": 0.106,
+          "instrument_gap_s": 2.557
+        },
+        "XAUUSD": {
+          "last_quote_before_error_utc": "2026-12-18T03:33:13.275Z",
+          "first_quote_after_connected_utc": "2026-12-18T03:33:17.511Z",
+          "delay_after_connected_s": 1.044,
+          "instrument_gap_s": 4.236
+        }
+      }
+    },
+    {
+      "burst_id": 13,
+      "first_error_utc": "2026-12-18T22:31:42.826Z",
+      "last_error_utc": "2026-12-18T22:31:42.826Z",
+      "error_count": 1,
+      "first_detail": "ConnectionClosedError: no close frame received or sent",
+      "details": [
+        "ConnectionClosedError: no close frame received or sent"
+      ],
+      "recovered_at_utc": "2026-12-18T22:31:44.527Z",
+      "recovery_latency_s": 1.701,
+      "per_instrument_recovery": {
+        "AUDUSD": {
+          "last_quote_before_error_utc": "2026-12-18T21:57:59.946Z",
+          "first_quote_after_connected_utc": "2026-12-20T22:05:24.733Z",
+          "delay_after_connected_s": 171220.207,
+          "instrument_gap_s": 173244.787
+        },
+        "EURUSD": {
+          "last_quote_before_error_utc": "2026-12-18T21:58:59.682Z",
+          "first_quote_after_connected_utc": "2026-12-20T22:05:10.647Z",
+          "delay_after_connected_s": 171206.12,
+          "instrument_gap_s": 173170.964
+        },
+        "GBPUSD": {
+          "last_quote_before_error_utc": "2026-12-18T21:58:58.787Z",
+          "first_quote_after_connected_utc": "2026-12-20T22:05:54.825Z",
+          "delay_after_connected_s": 171250.299,
+          "instrument_gap_s": 173216.039
+        },
+        "USDJPY": {
+          "last_quote_before_error_utc": "2026-12-18T21:58:57.926Z",
+          "first_quote_after_connected_utc": "2026-12-20T22:05:07.057Z",
+          "delay_after_connected_s": 171202.531,
+          "instrument_gap_s": 173169.131
+        },
+        "XAUUSD": {
+          "last_quote_before_error_utc": "2026-12-18T21:57:55.970Z",
+          "first_quote_after_connected_utc": "2026-12-20T23:01:30.545Z",
+          "delay_after_connected_s": 174586.018,
+          "instrument_gap_s": 176614.575
+        }
+      }
+    },
+    {
+      "burst_id": 14,
+      "first_error_utc": "2026-12-19T06:32:03.402Z",
+      "last_error_utc": "2026-12-19T06:32:03.402Z",
+      "error_count": 1,
+      "first_detail": "ConnectionClosedError: sent 1011 (internal error) keepalive ping timeout; no close frame received",
+      "details": [
+        "ConnectionClosedError: sent 1011 (internal error) keepalive ping timeout; no close frame received"
+      ],
+      "recovered_at_utc": "2026-12-19T06:32:05.232Z",
+      "recovery_latency_s": 1.83,
+      "per_instrument_recovery": {
+        "AUDUSD": {
+          "last_quote_before_error_utc": "2026-12-18T21:57:59.946Z",
+          "first_quote_after_connected_utc": "2026-12-20T22:05:24.733Z",
+          "delay_after_connected_s": 142399.502,
+          "instrument_gap_s": 173244.787
+        },
+        "EURUSD": {
+          "last_quote_before_error_utc": "2026-12-18T21:58:59.682Z",
+          "first_quote_after_connected_utc": "2026-12-20T22:05:10.647Z",
+          "delay_after_connected_s": 142385.415,
+          "instrument_gap_s": 173170.964
+        },
+        "GBPUSD": {
+          "last_quote_before_error_utc": "2026-12-18T21:58:58.787Z",
+          "first_quote_after_connected_utc": "2026-12-20T22:05:54.825Z",
+          "delay_after_connected_s": 142429.594,
+          "instrument_gap_s": 173216.039
+        },
+        "USDJPY": {
+          "last_quote_before_error_utc": "2026-12-18T21:58:57.926Z",
+          "first_quote_after_connected_utc": "2026-12-20T22:05:07.057Z",
+          "delay_after_connected_s": 142381.826,
+          "instrument_gap_s": 173169.131
+        },
+        "XAUUSD": {
+          "last_quote_before_error_utc": "2026-12-18T21:57:55.970Z",
+          "first_quote_after_connected_utc": "2026-12-20T23:01:30.545Z",
+          "delay_after_connected_s": 145765.313,
+          "instrument_gap_s": 176614.575
+        }
+      }
+    },
+    {
+      "burst_id": 15,
+      "first_error_utc": "2026-12-19T12:22:02.728Z",
+      "last_error_utc": "2026-12-19T12:22:12.376Z",
+      "error_count": 4,
+      "first_detail": "ConnectionClosedOK: received 1000 (OK); then sent 1000 (OK)",
+      "details": [
+        "ConnectionClosedOK: received 1000 (OK); then sent 1000 (OK)",
+        "InvalidStatus: server rejected WebSocket connection: HTTP 503"
+      ],
+      "recovered_at_utc": "2026-12-19T12:22:20.618Z",
+      "recovery_latency_s": 17.89,
+      "per_instrument_recovery": {
+        "AUDUSD": {
+          "last_quote_before_error_utc": "2026-12-18T21:57:59.946Z",
+          "first_quote_after_connected_utc": "2026-12-20T22:05:24.733Z",
+          "delay_after_connected_s": 121384.116,
+          "instrument_gap_s": 173244.787
+        },
+        "EURUSD": {
+          "last_quote_before_error_utc": "2026-12-18T21:58:59.682Z",
+          "first_quote_after_connected_utc": "2026-12-20T22:05:10.647Z",
+          "delay_after_connected_s": 121370.029,
+          "instrument_gap_s": 173170.964
+        },
+        "GBPUSD": {
+          "last_quote_before_error_utc": "2026-12-18T21:58:58.787Z",
+          "first_quote_after_connected_utc": "2026-12-20T22:05:54.825Z",
+          "delay_after_connected_s": 121414.208,
+          "instrument_gap_s": 173216.039
+        },
+        "USDJPY": {
+          "last_quote_before_error_utc": "2026-12-18T21:58:57.926Z",
+          "first_quote_after_connected_utc": "2026-12-20T22:05:07.057Z",
+          "delay_after_connected_s": 121366.44,
+          "instrument_gap_s": 173169.131
+        },
+        "XAUUSD": {
+          "last_quote_before_error_utc": "2026-12-18T21:57:55.970Z",
+          "first_quote_after_connected_utc": "2026-12-20T23:01:30.545Z",
+          "delay_after_connected_s": 124749.927,
+          "instrument_gap_s": 176614.575
+        }
+      }
+    },
+    {
+      "burst_id": 16,
+      "first_error_utc": "2026-12-19T12:27:13.491Z",
+      "last_error_utc": "2026-12-19T12:44:32.609Z",
+      "error_count": 39,
+      "first_detail": "ConnectionClosedOK: received 1000 (OK); then sent 1000 (OK)",
+      "details": [
+        "ConnectionClosedOK: received 1000 (OK); then sent 1000 (OK)",
+        "InvalidStatus: server rejected WebSocket connection: HTTP 503"
+      ],
+      "recovered_at_utc": "2026-12-19T12:45:03.208Z",
+      "recovery_latency_s": 1069.717,
+      "per_instrument_recovery": {
+        "AUDUSD": {
+          "last_quote_before_error_utc": "2026-12-18T21:57:59.946Z",
+          "first_quote_after_connected_utc": "2026-12-20T22:05:24.733Z",
+          "delay_after_connected_s": 120021.526,
+          "instrument_gap_s": 173244.787
+        },
+        "EURUSD": {
+          "last_quote_before_error_utc": "2026-12-18T21:58:59.682Z",
+          "first_quote_after_connected_utc": "2026-12-20T22:05:10.647Z",
+          "delay_after_connected_s": 120007.439,
+          "instrument_gap_s": 173170.964
+        },
+        "GBPUSD": {
+          "last_quote_before_error_utc": "2026-12-18T21:58:58.787Z",
+          "first_quote_after_connected_utc": "2026-12-20T22:05:54.825Z",
+          "delay_after_connected_s": 120051.618,
+          "instrument_gap_s": 173216.039
+        },
+        "USDJPY": {
+          "last_quote_before_error_utc": "2026-12-18T21:58:57.926Z",
+          "first_quote_after_connected_utc": "2026-12-20T22:05:07.057Z",
+          "delay_after_connected_s": 120003.85,
+          "instrument_gap_s": 173169.131
+        },
+        "XAUUSD": {
+          "last_quote_before_error_utc": "2026-12-18T21:57:55.970Z",
+          "first_quote_after_connected_utc": "2026-12-20T23:01:30.545Z",
+          "delay_after_connected_s": 123387.337,
+          "instrument_gap_s": 176614.575
+        }
+      }
+    },
+    {
+      "burst_id": 17,
+      "first_error_utc": "2026-12-19T17:10:48.065Z",
+      "last_error_utc": "2026-12-19T17:10:48.065Z",
+      "error_count": 1,
+      "first_detail": "ConnectionClosedError: no close frame received or sent",
+      "details": [
+        "ConnectionClosedError: no close frame received or sent"
+      ],
+      "recovered_at_utc": "2026-12-19T17:10:49.784Z",
+      "recovery_latency_s": 1.719,
+      "per_instrument_recovery": {
+        "AUDUSD": {
+          "last_quote_before_error_utc": "2026-12-18T21:57:59.946Z",
+          "first_quote_after_connected_utc": "2026-12-20T22:05:24.733Z",
+          "delay_after_connected_s": 104074.95,
+          "instrument_gap_s": 173244.787
+        },
+        "EURUSD": {
+          "last_quote_before_error_utc": "2026-12-18T21:58:59.682Z",
+          "first_quote_after_connected_utc": "2026-12-20T22:05:10.647Z",
+          "delay_after_connected_s": 104060.863,
+          "instrument_gap_s": 173170.964
+        },
+        "GBPUSD": {
+          "last_quote_before_error_utc": "2026-12-18T21:58:58.787Z",
+          "first_quote_after_connected_utc": "2026-12-20T22:05:54.825Z",
+          "delay_after_connected_s": 104105.042,
+          "instrument_gap_s": 173216.039
+        },
+        "USDJPY": {
+          "last_quote_before_error_utc": "2026-12-18T21:58:57.926Z",
+          "first_quote_after_connected_utc": "2026-12-20T22:05:07.057Z",
+          "delay_after_connected_s": 104057.274,
+          "instrument_gap_s": 173169.131
+        },
+        "XAUUSD": {
+          "last_quote_before_error_utc": "2026-12-18T21:57:55.970Z",
+          "first_quote_after_connected_utc": "2026-12-20T23:01:30.545Z",
+          "delay_after_connected_s": 107440.761,
+          "instrument_gap_s": 176614.575
+        }
+      }
+    }
+  ],
+  "other_connection_events": [
+    {
+      "id": 50,
+      "event_type": "STOPPED",
+      "detail": "Recorder stopped cleanly",
+      "recorded_at_utc": "2026-12-18T05:19:15.122Z"
+    }
+  ],
+  "service_status": {
+    "ActiveState": "active",
+    "MainPID": "919209",
+    "NRestarts": "0",
+    "ExecMainStartTimestamp": "Fri 2026-12-18 06:19:17 CET"
+  },
+  "experiment_lock": {
+    "authorized": false,
+    "activated_at_utc": "2026-11-15T18:52:03Z",
+    "expires_at_utc": "2026-11-18T18:52:03Z",
+    "account_id": "17000694512",
+    "server": "dx.2.trial.raw",
+    "authorized_strategies": [
+      "LT_STRUCTURE_EURUSD"
+    ],
+    "max_aggregate_loss_usd": 50.0,
+    "max_risk_per_trade_usd": 10.0,
+    "max_concurrent_positions": 1,
+    "reason": "Deactivated prior to controlled PM2 #16 reload for Stage 4"
+  },
+  "frozen_a2_sha256": "231e0259c0a0a514537c5efef03139d2b4d5895c07ad8350164c3a04f2b19032",
+  "trading_schedules_loaded": []
+}

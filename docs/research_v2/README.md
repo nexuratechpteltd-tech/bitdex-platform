@@ -1,7 +1,7 @@
 # BITDEX Research V2 — Synchronized Status & Evidence Index
 
 - **Branch:** `research/eurusd-recovery-and-audit-20261117`
-- **Latest Checkpoint:** **Command 51** (`2026-12-21`) — see `command51/command51_provenance_and_gap_audit.md` (provenance gap documented; all 5 max gaps & `17/17` reconnect bursts 100% reconciled).
+- **Latest Checkpoint:** **Command 52** (`2026-12-21`) — see `command52/command52_gap_reconciliation_and_blk04_review.md` (all `12/12` active gaps > 120s & `82` reconnect errors across `17` bursts reconciled per instrument; `BLK-01`/`BLK-04`/`BLK-05` readiness reviewed).
 - **Safety Locks (`VERIFIED`):** `REAL_TRADING_PERMANENTLY_LOCKED = True`, `experiment_lock.json` `authorized: false`, frozen A2 v2.0 SHA256 `231e0259c0a0a514537c5efef03139d2b4d5895c07ad8350164c3a04f2b19032` unchanged, `bitdex-spread-recorder.service` `active` (`MainPID=919209`, `1,100,022` quotes as of `2026-12-21T15:34:06Z`).
 - **Completed Milestones:**
   - **Command 46:** Canonical `Decimal` multi-currency margin engine (`54/54` matrix, `8/8` edge cases), revised Command 31 guard, and corrected Command 40 async HTTP pool/cache (`4/4` direct async tests).
