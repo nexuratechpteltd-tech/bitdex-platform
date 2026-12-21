@@ -65,7 +65,7 @@ async def test_both_entry_prices_missing_discrepancy(monkeypatch):
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("bad_symbol", ["", "   "])
+@pytest.mark.parametrize("bad_symbol", [None, "", "   "])
 async def test_both_symbols_empty_or_whitespace_discrepancy(monkeypatch, bad_symbol):
     adapter = _make_adapter(
         monkeypatch,
@@ -79,7 +79,7 @@ async def test_both_symbols_empty_or_whitespace_discrepancy(monkeypatch, bad_sym
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("bad_dir", ["HOLD", 2, True])
+@pytest.mark.parametrize("bad_dir", [None, "HOLD", 2, True])
 async def test_both_directions_invalid_discrepancy(monkeypatch, bad_dir):
     adapter = _make_adapter(
         monkeypatch,
@@ -93,7 +93,7 @@ async def test_both_directions_invalid_discrepancy(monkeypatch, bad_dir):
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("bad_px", [float("nan"), float("inf"), float("-inf")])
+@pytest.mark.parametrize("bad_px", [None, "abc", float("nan"), float("inf"), float("-inf")])
 async def test_both_entry_prices_nan_or_infinite_discrepancy(monkeypatch, bad_px):
     adapter = _make_adapter(
         monkeypatch,

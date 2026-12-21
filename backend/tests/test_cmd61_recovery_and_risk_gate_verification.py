@@ -192,8 +192,8 @@ async def test_d_reconcile_account_all_cases(monkeypatch):
     monkeypatch.setattr(adapter, "get_trade_history", AsyncMock(return_value=[{"profit": {"amount": 2.5}, "commission": {"amount": -0.5}}]))
 
     # 1. Matching
-    monkeypatch.setattr(adapter, "get_trading_snapshot", AsyncMock(return_value={"positions": [{"position_id": "P1", "volume": 0.01}], "orders": []}))
-    r1 = await adapter.reconcile_account(local_positions=[{"position_id": "P1", "volume": 0.01}])
+    monkeypatch.setattr(adapter, "get_trading_snapshot", AsyncMock(return_value={"positions": [{"position_id": "P1", "symbol": "EURUSD", "direction": "BUY", "volume": 0.01, "entry_price": 1.07000}], "orders": []}))
+    r1 = await adapter.reconcile_account(local_positions=[{"position_id": "P1", "symbol": "EURUSD", "direction": "BUY", "volume": 0.01, "entry_price": 1.07000}])
     assert r1["discrepancies"] == 0 and r1["broker_open_positions"] == 1
 
     # 2. Broker position missing locally
@@ -202,18 +202,18 @@ async def test_d_reconcile_account_all_cases(monkeypatch):
 
     # 3. Local position missing at broker
     monkeypatch.setattr(adapter, "get_trading_snapshot", AsyncMock(return_value={"positions": [], "orders": []}))
-    r3 = await adapter.reconcile_account(local_positions=[{"position_id": "P1", "volume": 0.01}])
+    r3 = await adapter.reconcile_account(local_positions=[{"position_id": "P1", "symbol": "EURUSD", "direction": "BUY", "volume": 0.01, "entry_price": 1.07000}])
     assert r3["discrepancies"] == 1 and r3["broker_open_positions"] == 0
 
     # 4. Changed volume on same position_id (Command 62 corrected contract: detects material volume change)
-    monkeypatch.setattr(adapter, "get_trading_snapshot", AsyncMock(return_value={"positions": [{"position_id": "P1", "volume": 0.05}], "orders": []}))
-    r4 = await adapter.reconcile_account(local_positions=[{"position_id": "P1", "volume": 0.01}])
+    monkeypatch.setattr(adapter, "get_trading_snapshot", AsyncMock(return_value={"positions": [{"position_id": "P1", "symbol": "EURUSD", "direction": "BUY", "volume": 0.05, "entry_price": 1.07000}], "orders": []}))
+    r4 = await adapter.reconcile_account(local_positions=[{"position_id": "P1", "symbol": "EURUSD", "direction": "BUY", "volume": 0.01, "entry_price": 1.07000}])
     assert r4["discrepancies"] == 1
     assert r4["discrepancy_details"][0]["type"] == "VOLUME_MISMATCH"
     assert r4["discrepancy_details"][0]["field"] == "volume"
 
     # 5. Changed position_id
-    r5 = await adapter.reconcile_account(local_positions=[{"position_id": "P2", "volume": 0.01}])
+    r5 = await adapter.reconcile_account(local_positions=[{"position_id": "P2", "symbol": "EURUSD", "direction": "BUY", "volume": 0.01, "entry_price": 1.07000}])
     assert r5["discrepancies"] == 2
 
     # 6. Empty broker response

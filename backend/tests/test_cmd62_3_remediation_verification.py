@@ -125,16 +125,16 @@ async def test_ws_a_duplicate_ids_broker_and_local_and_missing_ids(monkeypatch):
     adapter = _make_adapter(
         monkeypatch,
         [
-            {"position_id": "P_DUP", "symbol": "EURUSD", "direction": "BUY", "volume": 0.01},
-            {"position_id": "P_DUP", "symbol": "EURUSD", "direction": "BUY", "volume": 0.02},
-            {"symbol": "EURUSD", "direction": "BUY", "volume": 0.01},
+            {"position_id": "P_DUP", "symbol": "EURUSD", "direction": "BUY", "volume": 0.01, "entry_price": 1.07000},
+            {"position_id": "P_DUP", "symbol": "EURUSD", "direction": "BUY", "volume": 0.02, "entry_price": 1.07000},
+            {"symbol": "EURUSD", "direction": "BUY", "volume": 0.01, "entry_price": 1.07000},
         ],
     )
     res = await adapter.reconcile_account(
         local_positions=[
-            {"position_id": "P_DUP", "symbol": "EURUSD", "direction": "BUY", "volume": 0.01},
-            {"position_id": "P_DUP", "symbol": "EURUSD", "direction": "BUY", "volume": 0.01},
-            {"symbol": "EURUSD", "direction": "BUY", "volume": 0.01},
+            {"position_id": "P_DUP", "symbol": "EURUSD", "direction": "BUY", "volume": 0.01, "entry_price": 1.07000},
+            {"position_id": "P_DUP", "symbol": "EURUSD", "direction": "BUY", "volume": 0.01, "entry_price": 1.07000},
+            {"symbol": "EURUSD", "direction": "BUY", "volume": 0.01, "entry_price": 1.07000},
         ]
     )
     types = [d["type"] for d in res["discrepancy_details"]]
