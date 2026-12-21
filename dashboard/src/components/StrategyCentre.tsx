@@ -16,7 +16,7 @@ export function StrategyCentre({ strategies: initialStrategies = [], token }: { 
     if (!token) return;
     let cancelled = false;
     setLoading(true);
-    fetch("/api/v1/customer/strategies", {
+    fetch("/api/v1/saas/customer/strategies", {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then(async (res) => {

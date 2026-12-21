@@ -2335,16 +2335,90 @@ class ExnessTraderAPIAdapter(ExnessBaseAdapter):
 
     async def reconcile_account(self, local_positions: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
         """Reconciles broker snapshot positions, open orders, and deal history."""
+        VOLUME_TOLERANCE = 1e-6
+        PRICE_TOLERANCE = 1e-5
         snap, deals = await asyncio.gather(
             self.get_trading_snapshot(force_refresh=True),
             self.get_trade_history(limit=100),
         )
         broker_positions = snap.get("positions") or []
         broker_orders = snap.get("orders") or []
-        local_list = local_positions or []
-        broker_ids = {str(p.get("position_id") or p.get("id")) for p in broker_positions}
-        local_ids = {str(p.get("position_id") or p.get("ticket")) for p in local_list}
-        discrepancies = len(broker_ids.symmetric_difference(local_ids)) if local_positions is not None else 0
+        discrepancy_details: List[Dict[str, Any]] = []
+
+        if local_positions is not None:
+            def _norm_side(pos: Dict[str, Any]) -> Optional[str]:
+                raw = pos.get("direction") or pos.get("side") or pos.get("type")
+                if raw is None:
+                    return None
+                s = str(raw).strip().upper()
+                if s in ("0", "BUY", "LONG"):
+                    return "BUY"
+                if s in ("1", "SELL", "SHORT"):
+                    return "SELL"
+                return s or None
+
+            def _norm_vol(pos: Dict[str, Any]) -> Optional[float]:
+                for k in ("volume", "lots", "size"):
+                    if pos.get(k) is not None:
+                        try:
+                            return float(pos[k])
+                        except (TypeError, ValueError):
+                            return None
+                return None
+
+            def _norm_price(pos: Dict[str, Any]) -> Optional[float]:
+                for k in ("entry_price", "open_price", "price"):
+                    if pos.get(k) is not None:
+                        try:
+                            return float(pos[k])
+                        except (TypeError, ValueError):
+                            return None
+                return None
+
+            broker_by_id: Dict[str, Dict[str, Any]] = {}
+            for idx, bp in enumerate(broker_positions):
+                pid = str(bp.get("position_id") or bp.get("id") or "").strip()
+                if not pid:
+                    discrepancy_details.append({"position_id": f"broker_idx_{idx}", "type": "INVALID_BROKER_POSITION", "field": "position_id", "local_value": None, "broker_value": bp})
+                else:
+                    broker_by_id[pid] = bp
+
+            local_by_id: Dict[str, Dict[str, Any]] = {}
+            for idx, lp in enumerate(local_positions):
+                pid = str(lp.get("position_id") or lp.get("ticket") or lp.get("id") or "").strip()
+                if not pid:
+                    discrepancy_details.append({"position_id": f"local_idx_{idx}", "type": "INVALID_LOCAL_POSITION", "field": "position_id", "local_value": lp, "broker_value": None})
+                else:
+                    local_by_id[pid] = lp
+
+            for pid in sorted(set(broker_by_id.keys()) | set(local_by_id.keys())):
+                bp = broker_by_id.get(pid)
+                lp = local_by_id.get(pid)
+                if bp is None:
+                    discrepancy_details.append({"position_id": pid, "type": "MISSING_AT_BROKER", "field": "position_id", "local_value": pid, "broker_value": None})
+                    continue
+                if lp is None:
+                    discrepancy_details.append({"position_id": pid, "type": "UNEXPECTED_AT_BROKER", "field": "position_id", "local_value": None, "broker_value": pid})
+                    continue
+
+                b_vol, l_vol = _norm_vol(bp), _norm_vol(lp)
+                if (b_vol is None) != (l_vol is None) or (b_vol is not None and l_vol is not None and abs(b_vol - l_vol) > VOLUME_TOLERANCE):
+                    discrepancy_details.append({"position_id": pid, "type": "VOLUME_MISMATCH", "field": "volume", "local_value": l_vol, "broker_value": b_vol})
+
+                b_sym = str(bp.get("symbol") or "").strip().upper() or None
+                l_sym = str(lp.get("symbol") or "").strip().upper() or None
+                if b_sym and l_sym and b_sym != l_sym:
+                    discrepancy_details.append({"position_id": pid, "type": "SYMBOL_MISMATCH", "field": "symbol", "local_value": l_sym, "broker_value": b_sym})
+
+                b_side, l_side = _norm_side(bp), _norm_side(lp)
+                if b_side and l_side and b_side != l_side:
+                    discrepancy_details.append({"position_id": pid, "type": "DIRECTION_MISMATCH", "field": "direction", "local_value": l_side, "broker_value": b_side})
+
+                b_px, l_px = _norm_price(bp), _norm_price(lp)
+                if b_px is not None and l_px is not None and abs(b_px - l_px) > PRICE_TOLERANCE:
+                    discrepancy_details.append({"position_id": pid, "type": "ENTRY_PRICE_MISMATCH", "field": "entry_price", "local_value": l_px, "broker_value": b_px})
+
+        discrepancies = len(discrepancy_details)
 
         realized_pnl = 0.0
         total_commission = 0.0
@@ -2371,6 +2445,7 @@ class ExnessTraderAPIAdapter(ExnessBaseAdapter):
             "realized_pnl_7d": round(realized_pnl, 2),
             "total_commission_7d": round(total_commission, 2),
             "discrepancies": discrepancies,
+            "discrepancy_details": discrepancy_details,
             "reconciled_at": datetime.now(timezone.utc).isoformat(),
         }
 

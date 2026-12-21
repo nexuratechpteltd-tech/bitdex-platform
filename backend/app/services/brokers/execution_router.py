@@ -20,6 +20,8 @@ When a customer selects an account:
 
 import asyncio
 import json
+import hashlib
+import json
 import sqlite3
 import time
 from dataclasses import dataclass, field
@@ -414,22 +416,80 @@ class CentralExecutionRouter:
             raise PermissionError("REAL_TRADING_PERMANENTLY_LOCKED: Real-account execution is permanently locked.")
 
         async with ctx.execution_lock:
-            if idempotency_key and idempotency_key in ctx.seen_idempotency_keys:
-                cached_order = dict(ctx.seen_idempotency_keys[idempotency_key])
-                cached_order["idempotent_replay"] = True
-                return cached_order
-
-            res = await adapter.place_market_order(
-                symbol=symbol,
-                side=side,
-                volume=volume,
-                sl=sl,
-                tp=tp,
-                comment=comment,
-                idempotency_key=idempotency_key,
-                dry_run=dry_run,
-            )
+            payload_hash = None
+            now_iso = datetime.now(timezone.utc).isoformat()
             if idempotency_key:
+                payload_hash = hashlib.sha256(
+                    json.dumps(
+                        {"symbol": symbol, "side": side, "volume": volume, "sl": sl, "tp": tp, "comment": comment, "dry_run": dry_run},
+                        sort_keys=True,
+                    ).encode("utf-8")
+                ).hexdigest()
+                with conn:
+                    conn.execute(
+                        """
+                        CREATE TABLE IF NOT EXISTS router_idempotency_keys (
+                            user_id TEXT NOT NULL,
+                            account_id TEXT NOT NULL,
+                            idempotency_key TEXT NOT NULL,
+                            payload_hash TEXT NOT NULL,
+                            status TEXT NOT NULL,
+                            response_json TEXT,
+                            created_at TEXT NOT NULL,
+                            updated_at TEXT NOT NULL,
+                            PRIMARY KEY (user_id, account_id, idempotency_key)
+                        )
+                        """
+                    )
+                    existing_row = conn.execute(
+                        "SELECT payload_hash, status, response_json FROM router_idempotency_keys WHERE user_id = ? AND account_id = ? AND idempotency_key = ?",
+                        (str(user_id), str(adapter.account_id), str(idempotency_key)),
+                    ).fetchone()
+                    if existing_row is not None:
+                        ex_hash, ex_status, ex_resp = existing_row[0], existing_row[1], existing_row[2]
+                        if ex_hash != payload_hash:
+                            raise ValueError("IDEMPOTENCY_KEY_CONFLICT: existing idempotency key used with conflicting payload.")
+                        if ex_status == "COMPLETED" and ex_resp:
+                            cached_order = json.loads(ex_resp)
+                            cached_order["idempotent_replay"] = True
+                            ctx.seen_idempotency_keys[idempotency_key] = cached_order
+                            return cached_order
+                        if ex_status == "IN_FLIGHT":
+                            raise RuntimeError("IDEMPOTENCY_KEY_IN_FLIGHT: concurrent duplicate order request blocked.")
+                        if ex_status == "FAILED":
+                            raise RuntimeError("IDEMPOTENCY_KEY_FAILED: previous attempt failed; generate a new idempotency key.")
+                    else:
+                        conn.execute(
+                            "INSERT INTO router_idempotency_keys (user_id, account_id, idempotency_key, payload_hash, status, response_json, created_at, updated_at) VALUES (?, ?, ?, ?, 'IN_FLIGHT', NULL, ?, ?)",
+                            (str(user_id), str(adapter.account_id), str(idempotency_key), payload_hash, now_iso, now_iso),
+                        )
+
+            try:
+                res = await adapter.place_market_order(
+                    symbol=symbol,
+                    side=side,
+                    volume=volume,
+                    sl=sl,
+                    tp=tp,
+                    comment=comment,
+                    idempotency_key=idempotency_key,
+                    dry_run=dry_run,
+                )
+            except Exception as exc:
+                if idempotency_key:
+                    with conn:
+                        conn.execute(
+                            "UPDATE router_idempotency_keys SET status = 'FAILED', response_json = ?, updated_at = ? WHERE user_id = ? AND account_id = ? AND idempotency_key = ?",
+                            (json.dumps({"error": str(exc)}), datetime.now(timezone.utc).isoformat(), str(user_id), str(adapter.account_id), str(idempotency_key)),
+                        )
+                raise
+
+            if idempotency_key:
+                with conn:
+                    conn.execute(
+                        "UPDATE router_idempotency_keys SET status = 'COMPLETED', response_json = ?, updated_at = ? WHERE user_id = ? AND account_id = ? AND idempotency_key = ?",
+                        (json.dumps(res), datetime.now(timezone.utc).isoformat(), str(user_id), str(adapter.account_id), str(idempotency_key)),
+                    )
                 ctx.seen_idempotency_keys[idempotency_key] = res
             ctx.record_event("ORDER_PLACEMENT_ROUTED", {"symbol": symbol, "side": side, "dry_run": dry_run, "status": res.get("status")})
             return res
