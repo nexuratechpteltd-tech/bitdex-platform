@@ -27,6 +27,7 @@ import socket
 import urllib.parse
 import time
 import json
+import math
 import base64
 import hashlib
 import asyncio
@@ -2346,48 +2347,93 @@ class ExnessTraderAPIAdapter(ExnessBaseAdapter):
         discrepancy_details: List[Dict[str, Any]] = []
 
         if local_positions is not None:
-            def _norm_side(pos: Dict[str, Any]) -> Optional[str]:
-                raw = pos.get("direction") or pos.get("side") or pos.get("type")
-                if raw is None:
-                    return None
+            def _extract_pid(pos: Dict[str, Any], keys: Tuple[str, ...]) -> Optional[str]:
+                for k in keys:
+                    if k in pos and pos[k] is not None and not isinstance(pos[k], bool):
+                        s = str(pos[k]).strip()
+                        if s:
+                            return s
+                return None
+
+            def _norm_side(pos: Dict[str, Any]) -> Tuple[bool, Optional[str]]:
+                has_key = False
+                raw = None
+                found_non_none = False
+                for k in ("direction", "side", "type"):
+                    if k in pos:
+                        has_key = True
+                        if pos[k] is not None:
+                            raw = pos[k]
+                            found_non_none = True
+                            break
+                if not has_key:
+                    return False, None
+                if not found_non_none or isinstance(raw, bool):
+                    return True, None
+                if isinstance(raw, (int, float)):
+                    if not math.isfinite(raw):
+                        return True, None
+                    if raw == 0:
+                        return True, "BUY"
+                    if raw == 1:
+                        return True, "SELL"
+                    return True, None
                 s = str(raw).strip().upper()
                 if s in ("0", "BUY", "LONG"):
-                    return "BUY"
+                    return True, "BUY"
                 if s in ("1", "SELL", "SHORT"):
-                    return "SELL"
-                return s or None
+                    return True, "SELL"
+                return True, None
 
-            def _norm_vol(pos: Dict[str, Any]) -> Optional[float]:
-                for k in ("volume", "lots", "size"):
-                    if pos.get(k) is not None:
-                        try:
-                            return float(pos[k])
-                        except (TypeError, ValueError):
-                            return None
-                return None
+            def _norm_positive_float(pos: Dict[str, Any], keys: Tuple[str, ...]) -> Tuple[bool, Optional[float], Any]:
+                has_key = False
+                raw = None
+                found_non_none = False
+                for k in keys:
+                    if k in pos:
+                        has_key = True
+                        if pos[k] is not None:
+                            raw = pos[k]
+                            found_non_none = True
+                            break
+                if not has_key:
+                    return False, None, None
+                if not found_non_none or isinstance(raw, bool):
+                    return True, None, raw
+                try:
+                    val = float(raw)
+                except (TypeError, ValueError):
+                    return True, None, raw
+                if not math.isfinite(val) or val <= 0:
+                    return True, None, raw
+                return True, val, raw
 
-            def _norm_price(pos: Dict[str, Any]) -> Optional[float]:
-                for k in ("entry_price", "open_price", "price"):
-                    if pos.get(k) is not None:
-                        try:
-                            return float(pos[k])
-                        except (TypeError, ValueError):
-                            return None
-                return None
+            def _norm_symbol(pos: Dict[str, Any]) -> Tuple[bool, Optional[str]]:
+                if "symbol" not in pos:
+                    return False, None
+                raw = pos["symbol"]
+                if raw is None or isinstance(raw, bool):
+                    return True, None
+                s = str(raw).strip().upper()
+                return True, (s if s else None)
 
             broker_by_id: Dict[str, Dict[str, Any]] = {}
             for idx, bp in enumerate(broker_positions):
-                pid = str(bp.get("position_id") or bp.get("id") or "").strip()
+                pid = _extract_pid(bp, ("position_id", "id"))
                 if not pid:
                     discrepancy_details.append({"position_id": f"broker_idx_{idx}", "type": "INVALID_BROKER_POSITION", "field": "position_id", "local_value": None, "broker_value": bp})
+                elif pid in broker_by_id:
+                    discrepancy_details.append({"position_id": pid, "type": "DUPLICATE_BROKER_POSITION_ID", "field": "position_id", "local_value": None, "broker_value": bp})
                 else:
                     broker_by_id[pid] = bp
 
             local_by_id: Dict[str, Dict[str, Any]] = {}
             for idx, lp in enumerate(local_positions):
-                pid = str(lp.get("position_id") or lp.get("ticket") or lp.get("id") or "").strip()
+                pid = _extract_pid(lp, ("position_id", "ticket", "id"))
                 if not pid:
                     discrepancy_details.append({"position_id": f"local_idx_{idx}", "type": "INVALID_LOCAL_POSITION", "field": "position_id", "local_value": lp, "broker_value": None})
+                elif pid in local_by_id:
+                    discrepancy_details.append({"position_id": pid, "type": "DUPLICATE_LOCAL_POSITION_ID", "field": "position_id", "local_value": lp, "broker_value": None})
                 else:
                     local_by_id[pid] = lp
 
@@ -2401,21 +2447,34 @@ class ExnessTraderAPIAdapter(ExnessBaseAdapter):
                     discrepancy_details.append({"position_id": pid, "type": "UNEXPECTED_AT_BROKER", "field": "position_id", "local_value": None, "broker_value": pid})
                     continue
 
-                b_vol, l_vol = _norm_vol(bp), _norm_vol(lp)
-                if (b_vol is None) != (l_vol is None) or (b_vol is not None and l_vol is not None and abs(b_vol - l_vol) > VOLUME_TOLERANCE):
+                b_vol_has, b_vol, b_vol_raw = _norm_positive_float(bp, ("volume", "lots", "size"))
+                l_vol_has, l_vol, l_vol_raw = _norm_positive_float(lp, ("volume", "lots", "size"))
+                if not b_vol_has or b_vol is None:
+                    discrepancy_details.append({"position_id": pid, "type": "INVALID_BROKER_VOLUME", "field": "volume", "local_value": l_vol_raw, "broker_value": b_vol_raw})
+                if not l_vol_has or l_vol is None:
+                    discrepancy_details.append({"position_id": pid, "type": "INVALID_LOCAL_VOLUME", "field": "volume", "local_value": l_vol_raw, "broker_value": b_vol_raw})
+                if b_vol is not None and l_vol is not None and abs(b_vol - l_vol) > VOLUME_TOLERANCE:
                     discrepancy_details.append({"position_id": pid, "type": "VOLUME_MISMATCH", "field": "volume", "local_value": l_vol, "broker_value": b_vol})
 
-                b_sym = str(bp.get("symbol") or "").strip().upper() or None
-                l_sym = str(lp.get("symbol") or "").strip().upper() or None
-                if b_sym and l_sym and b_sym != l_sym:
+                b_sym_has, b_sym = _norm_symbol(bp)
+                l_sym_has, l_sym = _norm_symbol(lp)
+                if (b_sym_has and b_sym is None) or (l_sym_has and l_sym is None) or (b_sym_has != l_sym_has):
+                    discrepancy_details.append({"position_id": pid, "type": "MISSING_SYMBOL", "field": "symbol", "local_value": l_sym, "broker_value": b_sym})
+                elif b_sym is not None and l_sym is not None and b_sym != l_sym:
                     discrepancy_details.append({"position_id": pid, "type": "SYMBOL_MISMATCH", "field": "symbol", "local_value": l_sym, "broker_value": b_sym})
 
-                b_side, l_side = _norm_side(bp), _norm_side(lp)
-                if b_side and l_side and b_side != l_side:
+                b_side_has, b_side = _norm_side(bp)
+                l_side_has, l_side = _norm_side(lp)
+                if (b_side_has and b_side is None) or (l_side_has and l_side is None) or (b_side_has != l_side_has):
+                    discrepancy_details.append({"position_id": pid, "type": "MISSING_OR_INVALID_DIRECTION", "field": "direction", "local_value": l_side, "broker_value": b_side})
+                elif b_side is not None and l_side is not None and b_side != l_side:
                     discrepancy_details.append({"position_id": pid, "type": "DIRECTION_MISMATCH", "field": "direction", "local_value": l_side, "broker_value": b_side})
 
-                b_px, l_px = _norm_price(bp), _norm_price(lp)
-                if b_px is not None and l_px is not None and abs(b_px - l_px) > PRICE_TOLERANCE:
+                b_px_has, b_px, b_px_raw = _norm_positive_float(bp, ("entry_price", "open_price", "price"))
+                l_px_has, l_px, l_px_raw = _norm_positive_float(lp, ("entry_price", "open_price", "price"))
+                if (b_px_has and b_px is None) or (l_px_has and l_px is None) or (b_px_has != l_px_has):
+                    discrepancy_details.append({"position_id": pid, "type": "INVALID_OR_MISSING_ENTRY_PRICE", "field": "entry_price", "local_value": l_px_raw, "broker_value": b_px_raw})
+                elif b_px is not None and l_px is not None and abs(b_px - l_px) > PRICE_TOLERANCE:
                     discrepancy_details.append({"position_id": pid, "type": "ENTRY_PRICE_MISMATCH", "field": "entry_price", "local_value": l_px, "broker_value": b_px})
 
         discrepancies = len(discrepancy_details)
