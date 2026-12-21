@@ -1,0 +1,142 @@
+{
+  "verified_at_utc": "2026-12-21T15:45:55Z",
+  "pragma_quick_check": "ok",
+  "sqlite_duplicate_groups": 0,
+  "all_finalized_partitions_passed": true,
+  "finalized_partitions": {
+    "2026-12-16": {
+      "status": "FINALIZED",
+      "sqlite_count": 44929,
+      "jsonl_count": 44929,
+      "delta": 0,
+      "expected_sha256": "4a89c22c3c2db18b38085c0c27625cf216c17c9a5335bb3371794564eccdcb0e",
+      "actual_sha256": "4a89c22c3c2db18b38085c0c27625cf216c17c9a5335bb3371794564eccdcb0e",
+      "sha256_match": true,
+      "jsonl_duplicates": 0,
+      "jsonl_invalid": 0,
+      "jsonl_non_monotonic": 0,
+      "passed": true
+    },
+    "2026-12-17": {
+      "status": "FINALIZED",
+      "sqlite_count": 398968,
+      "jsonl_count": 398968,
+      "delta": 0,
+      "expected_sha256": "e25406d90f5dfa31830db26025d9f9df18c2eba70acb242ee9b300f615d566b1",
+      "actual_sha256": "e25406d90f5dfa31830db26025d9f9df18c2eba70acb242ee9b300f615d566b1",
+      "sha256_match": true,
+      "jsonl_duplicates": 0,
+      "jsonl_invalid": 0,
+      "jsonl_non_monotonic": 0,
+      "passed": true
+    },
+    "2026-12-18": {
+      "status": "FINALIZED",
+      "sqlite_count": 372926,
+      "jsonl_count": 372926,
+      "delta": 0,
+      "expected_sha256": "4a3ae249517f985e5cfe96867d7b6f44d329bd686625cffe97331cfa67c6a841",
+      "actual_sha256": "4a3ae249517f985e5cfe96867d7b6f44d329bd686625cffe97331cfa67c6a841",
+      "sha256_match": true,
+      "jsonl_duplicates": 0,
+      "jsonl_invalid": 0,
+      "jsonl_non_monotonic": 0,
+      "passed": true
+    },
+    "2026-12-19": {
+      "status": "FINALIZED",
+      "note": "Weekend/no-tick partition",
+      "sqlite_count": 0,
+      "jsonl_count": 0,
+      "sha256_match": true,
+      "passed": true
+    },
+    "2026-12-20": {
+      "status": "FINALIZED",
+      "sqlite_count": 17593,
+      "jsonl_count": 17593,
+      "delta": 0,
+      "expected_sha256": "0d1d823185912d953724c2dcf32d528a3923b6fd1fcb36990fad2b60d05d2f62",
+      "actual_sha256": "0d1d823185912d953724c2dcf32d528a3923b6fd1fcb36990fad2b60d05d2f62",
+      "sha256_match": true,
+      "jsonl_duplicates": 0,
+      "jsonl_invalid": 0,
+      "jsonl_non_monotonic": 0,
+      "passed": true
+    }
+  },
+  "open_partitions": {
+    "2026-12-21": {
+      "status": "OPEN",
+      "sqlite_snapshot_count": 269129,
+      "note": "SKIPPED_OPEN_CONCURRENT_APPENDS (actively written by live recorder; not finalized)"
+    }
+  },
+  "per_instrument_summary": [
+    {
+      "instrument": "AUDUSD",
+      "cnt": 191801,
+      "min_ts": "2026-12-16T20:05:46.699Z",
+      "max_ts": "2026-12-21T15:45:53.846Z",
+      "zero_spread_cnt": 0,
+      "pos_spread_cnt": 191801,
+      "invalid_cnt": 0
+    },
+    {
+      "instrument": "EURUSD",
+      "cnt": 195856,
+      "min_ts": "2026-12-16T20:05:46.856Z",
+      "max_ts": "2026-12-21T15:45:54.629Z",
+      "zero_spread_cnt": 190541,
+      "pos_spread_cnt": 5315,
+      "invalid_cnt": 0
+    },
+    {
+      "instrument": "GBPUSD",
+      "cnt": 211863,
+      "min_ts": "2026-12-16T20:05:46.135Z",
+      "max_ts": "2026-12-21T15:45:54.024Z",
+      "zero_spread_cnt": 205442,
+      "pos_spread_cnt": 6421,
+      "invalid_cnt": 0
+    },
+    {
+      "instrument": "USDJPY",
+      "cnt": 206794,
+      "min_ts": "2026-12-16T20:05:46.717Z",
+      "max_ts": "2026-12-21T15:45:54.608Z",
+      "zero_spread_cnt": 195495,
+      "pos_spread_cnt": 11299,
+      "invalid_cnt": 0
+    },
+    {
+      "instrument": "XAUUSD",
+      "cnt": 297231,
+      "min_ts": "2026-12-16T20:05:45.626Z",
+      "max_ts": "2026-12-21T15:45:54.331Z",
+      "zero_spread_cnt": 0,
+      "pos_spread_cnt": 297231,
+      "invalid_cnt": 0
+    }
+  ],
+  "connection_events": [
+    {
+      "event_type": "RECONNECT_ERROR",
+      "cnt": 82,
+      "first_ts": "2026-12-17T03:34:33.939Z",
+      "last_ts": "2026-12-19T17:10:48.065Z"
+    },
+    {
+      "event_type": "CONNECTED",
+      "cnt": 19,
+      "first_ts": "2026-12-16T20:05:45.340Z",
+      "last_ts": "2026-12-19T17:10:49.784Z"
+    },
+    {
+      "event_type": "STOPPED",
+      "cnt": 1,
+      "first_ts": "2026-12-18T05:19:15.122Z",
+      "last_ts": "2026-12-18T05:19:15.122Z"
+    }
+  ]
+}
