@@ -1,0 +1,16 @@
+{
+  "verified_at_utc": "2026-12-21T20:33:00Z",
+  "REAL_TRADING_PERMANENTLY_LOCKED": true,
+  "experiment_lock_authorized": false,
+  "frozen_a2_sha256": "231e0259c0a0a514537c5efef03139d2b4d5895c07ad8350164c3a04f2b19032",
+  "recorder_service": {
+    "name": "bitdex-spread-recorder.service",
+    "active_state": "active",
+    "main_pid": 919209,
+    "n_restarts": 0
+  },
+  "production_pm2": {
+    "pm2_0_tauric_backend": "online",
+    "pm2_1_tauric_dashboard": "online"
+  }
+}
