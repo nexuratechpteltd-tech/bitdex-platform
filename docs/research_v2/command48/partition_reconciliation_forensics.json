@@ -1,0 +1,45 @@
+{
+  "snapshot_utc": "2026-12-21T15:39:38.962443Z",
+  "after_jsonl_scan_utc": "2026-12-21T15:39:40.866858Z",
+  "sqlite_total": 1101637,
+  "sqlite_max_ts_utc": "2026-12-21T15:39:38.182Z",
+  "jsonl_total": 1101648,
+  "total_delta_jsonl_minus_sqlite": 11,
+  "per_day": {
+    "2026-12-16": {
+      "manifest_status": "FINALIZED",
+      "sqlite_count": 44929,
+      "jsonl_count": 44929,
+      "delta_jsonl_minus_sqlite": 0,
+      "exact_match": true
+    },
+    "2026-12-17": {
+      "manifest_status": "FINALIZED",
+      "sqlite_count": 398968,
+      "jsonl_count": 398968,
+      "delta_jsonl_minus_sqlite": 0,
+      "exact_match": true
+    },
+    "2026-12-18": {
+      "manifest_status": "FINALIZED",
+      "sqlite_count": 372926,
+      "jsonl_count": 372926,
+      "delta_jsonl_minus_sqlite": 0,
+      "exact_match": true
+    },
+    "2026-12-20": {
+      "manifest_status": "FINALIZED",
+      "sqlite_count": 17593,
+      "jsonl_count": 17593,
+      "delta_jsonl_minus_sqlite": 0,
+      "exact_match": true
+    },
+    "2026-12-21": {
+      "manifest_status": "OPEN",
+      "sqlite_count": 267221,
+      "jsonl_count": 267232,
+      "delta_jsonl_minus_sqlite": 11,
+      "exact_match": false
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "decision": "NOT_ACCEPTED",
+  "evaluated_at_utc": "2026-12-21T15:39:31Z",
+  "failures": [
+    "MATURITY_TIMESTAMP_NOT_REACHED",
+    "INSUFFICIENT_TRADING_DAYS",
+    "SQLITE_JSONL_RECONCILIATION_FAILED"
+  ],
+  "checks": {
+    "maturity_and_14_days": {
+      "now_utc": "2026-12-21T15:39:31Z",
+      "maturity_utc": "2026-12-30T20:05:45Z",
+      "elapsed_days": 4.8151,
+      "passed": false
+    },
+    "five_instrument_coverage": {
+      "expected": [
+        "AUDUSD",
+        "EURUSD",
+        "GBPUSD",
+        "USDJPY",
+        "XAUUSD"
+      ],
+      "observed": [
+        "AUDUSD",
+        "EURUSD",
+        "GBPUSD",
+        "USDJPY",
+        "XAUUSD"
+      ],
+      "passed": true
+    },
+    "daily_data_continuity": {
+      "days_with_quotes": [
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-20",
+        "2026-12-21"
+      ],
+      "day_count": 5,
+      "passed": false
+    },
+    "manifest_and_sha256_integrity": {
+      "past_days_checked": 5,
+      "failures": [],
+      "passed": true
+    },
+    "sqlite_jsonl_consistency": {
+      "pragma_quick_check": "ok",
+      "sqlite_total_raw": 1101602,
+      "jsonl_total": 1101637,
+      "day_mismatch": {
+        "2026-12-21": {
+          "sqlite": 267186,
+          "jsonl": 267221
+        }
+      },
+      "passed": false
+    },
+    "bid_ask_validity": {
+      "invalid_rows": 0,
+      "passed": true
+    },
+    "timestamp_monotonicity": {
+      "non_monotonic_count": 0,
+      "passed": true
+    },
+    "rejected_quote_rate": {
+      "total_valid": 1101602,
+      "total_rejected": 0,
+      "rejected_rate": 0.0,
+      "threshold": 0.001,
+      "passed": true
+    },
+    "reconnection_recovery": {
+      "connection_events": {
+        "CONNECTED": 19,
+        "RECONNECT_ERROR": 82,
+        "STOPPED": 1
+      },
+      "passed": true
+    },
+    "spread_distributions": [
+      {
+        "instrument": "AUDUSD",
+        "cnt": 191468,
+        "min_ts": "2026-12-16T20:05:46.699Z",
+        "max_ts": "2026-12-21T15:39:31.009Z",
+        "zero_spread_cnt": 0,
+        "pos_spread_cnt": 191468,
+        "min_pips": 0.0999999999995449,
+        "max_pips": 5.600000000000049,
+        "mean_pips": 0.1343305408732232
+      },
+      {
+        "instrument": "EURUSD",
+        "cnt": 195496,
+        "min_ts": "2026-12-16T20:05:46.856Z",
+        "max_ts": "2026-12-21T15:39:31.036Z",
+        "zero_spread_cnt": 190181,
+        "pos_spread_cnt": 5315,
+        "min_pips": 0.0,
+        "max_pips": 5.299999999999194,
+        "mean_pips": 0.04248731431844524
+      },
+      {
+        "instrument": "GBPUSD",
+        "cnt": 211485,
+        "min_ts": "2026-12-16T20:05:46.135Z",
+        "max_ts": "2026-12-21T15:39:31.497Z",
+        "zero_spread_cnt": 205064,
+        "pos_spread_cnt": 6421,
+        "min_pips": 0.0,
+        "max_pips": 14.400000000001079,
+        "mean_pips": 0.10958791403646094
+      },
+      {
+        "instrument": "USDJPY",
+        "cnt": 206470,
+        "min_ts": "2026-12-16T20:05:46.717Z",
+        "max_ts": "2026-12-21T15:39:31.635Z",
+        "zero_spread_cnt": 195171,
+        "pos_spread_cnt": 11299,
+        "min_pips": 0.0,
+        "max_pips": 34.99999999999943,
+        "mean_pips": 0.0863854312975594
+      },
+      {
+        "instrument": "XAUUSD",
+        "cnt": 296683,
+        "min_ts": "2026-12-16T20:05:45.626Z",
+        "max_ts": "2026-12-21T15:39:31.683Z",
+        "zero_spread_cnt": 0,
+        "pos_spread_cnt": 296683,
+        "min_pips": 5.999999999994543,
+        "max_pips": 7.000000000016371,
+        "mean_pips": 6.0005157019390545
+      }
+    ]
+  }
+}

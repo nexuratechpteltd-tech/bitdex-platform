@@ -1,7 +1,7 @@
 # BITDEX Research V2 — Synchronized Status & Evidence Index
 
 - **Branch:** `research/eurusd-recovery-and-audit-20261117`
-- **Latest Checkpoint:** **Command 47** (`2026-12-21T15:35:00Z`) — see `command47/command47_operational_readiness_report.md`.
+- **Latest Checkpoint:** **Command 48** (`2026-12-21T15:40:30Z`) — see `command48/command48_reconciliation_investigation.md` (proves `SQLITE_JSONL_RECONCILIATION_FAILED` was a live-append concurrency race on `2026-12-21` `OPEN` partition; all 4 finalized partitions match `0` delta).
 - **Safety Locks (`VERIFIED`):** `REAL_TRADING_PERMANENTLY_LOCKED = True`, `experiment_lock.json` `authorized: false`, frozen A2 v2.0 SHA256 `231e0259c0a0a514537c5efef03139d2b4d5895c07ad8350164c3a04f2b19032` unchanged, `bitdex-spread-recorder.service` `active` (`MainPID=919209`, `1,100,022` quotes as of `2026-12-21T15:34:06Z`).
 - **Completed Milestones:**
   - **Command 46:** Canonical `Decimal` multi-currency margin engine (`54/54` matrix, `8/8` edge cases), revised Command 31 guard, and corrected Command 40 async HTTP pool/cache (`4/4` direct async tests).

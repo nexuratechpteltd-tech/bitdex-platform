@@ -4,7 +4,7 @@ Generated UTC: `2026-12-21T15:35:00Z`
 ## Phase 0 — GitHub Reconciliation (`VERIFIED`)
 - **Repository:** `git@github.com:nexuratechpteltd-tech/bitdex-platform.git`
 - **Branch:** `research/eurusd-recovery-and-audit-20261117`
-- **Local HEAD == Remote HEAD:** `8aa88ca6ff2a91c75dd829da12fec014661543a0` (confirmed via `git ls-remote`).
+- **Pre-Command-47 Checkpoint (Local HEAD == Remote HEAD at Phase 0):** `8aa88ca6ff2a91c75dd829da12fec014661543a0` (`8aa88ca`); **Command 47 Documentation Commit:** `21f769145e071df03ca10bd115e2beba2d3278a3` (`21f7691`).
 - **Command 36 Fresh-Validation Checksum:** `fresh_validation_results.json: OK` (`f3cff317ac052d2cff0e40c8ff50f269b492e03ac984d8dbd0e4e0c8b36d49bb`).
 
 ## Phase 1 — BLK-01: Exness Margin Policy Evidence (`UNKNOWN / BLOCKED_BY_EXTERNAL_EVIDENCE`)
