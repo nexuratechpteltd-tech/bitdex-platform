@@ -1,0 +1,32 @@
+{
+  "generated_at_utc": "2026-12-21T16:18:00Z",
+  "starting_commit": "2338322cafa5006a4d2aa9e0819d2b97552b1be0",
+  "categories": {
+    "A_READY": [
+      {"component": "Immutable Safety Locks", "status": "READY", "can_complete_before_dec30": true, "requires_owner_approval": false},
+      {"component": "Frozen A2 v2.0 Preservation", "status": "READY", "can_complete_before_dec30": true, "requires_owner_approval": false},
+      {"component": "BLK-03 Staged Margin & HTTP Patch", "status": "READY", "can_complete_before_dec30": true, "requires_owner_approval": false},
+      {"component": "Staging Backend & SQLite Integrity", "status": "READY", "can_complete_before_dec30": true, "requires_owner_approval": false},
+      {"component": "Offline Safety & Risk Pytest Suite (38/38)", "status": "READY", "can_complete_before_dec30": true, "requires_owner_approval": false}
+    ],
+    "B_READY_AFTER_DOCUMENTATION": [
+      {"component": "Backup, Restore & Rollback Drill", "status": "READY_AFTER_DOCUMENTATION", "can_complete_before_dec30": true, "requires_owner_approval": false},
+      {"component": "17-Scenario Failure Simulation Suite", "status": "READY_AFTER_DOCUMENTATION", "can_complete_before_dec30": true, "requires_owner_approval": true}
+    ],
+    "C_NEEDS_FIX": [
+      {"component": "Dashboard Strategy Centre Wiring", "status": "NEEDS_FIX", "can_complete_before_dec30": true, "requires_owner_approval": true},
+      {"component": "Jev AI Provider HTTP_401", "status": "NEEDS_FIX", "can_complete_before_dec30": true, "requires_owner_approval": true},
+      {"component": "Staging Git Working-Tree & .bak Hygiene", "status": "NEEDS_FIX", "can_complete_before_dec30": true, "requires_owner_approval": true},
+      {"component": "Validated Trading Strategy Edge (Post-Cmd36 Fail)", "status": "NEEDS_FIX", "can_complete_before_dec30": true, "requires_owner_approval": true},
+      {"component": "Legacy MT5 Gateway Deprecation", "status": "NEEDS_FIX", "can_complete_before_dec30": true, "requires_owner_approval": true}
+    ],
+    "D_BLOCKED": [
+      {"component": "BLK-01 Exness Margin Precedence & Hedging", "status": "BLOCKED", "can_complete_before_dec30": true, "requires_owner_approval": true},
+      {"component": "BLK-05 Execution Authorization Lock", "status": "BLOCKED", "can_complete_before_dec30": false, "requires_owner_approval": true}
+    ],
+    "E_BLK04_WAITING": [
+      {"component": "BLK-04 14-Day Spread Recorder", "status": "WAITING", "gate_utc": "2026-12-30T20:05:45Z", "requires_owner_approval": true},
+      {"component": "2027-Q1 Normal-Market Calibration Window", "status": "WAITING", "requires_owner_approval": true}
+    ]
+  }
+}

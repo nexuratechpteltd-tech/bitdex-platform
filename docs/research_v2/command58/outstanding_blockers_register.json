@@ -1,0 +1,48 @@
+{
+  "generated_at_utc": "2026-12-21T16:18:00Z",
+  "safety_locks": {
+    "REAL_TRADING_PERMANENTLY_LOCKED": true,
+    "experiment_lock_authorized": false,
+    "frozen_a2_sha256": "231e0259c0a0a514537c5efef03139d2b4d5895c07ad8350164c3a04f2b19032",
+    "recorder_service_active": true,
+    "recorder_main_pid": 919209,
+    "recorder_n_restarts": 0
+  },
+  "blockers": [
+    {
+      "id": "BLK-01",
+      "title": "Exness Account-Specific Margin Precedence & Hedged Margin",
+      "status": "BLOCKED",
+      "can_resolve_before_dec30": true,
+      "requires_owner_action": true,
+      "missing_evidence": "Written Exness confirmation for 17000694512 (dx.2.trial.raw) on 1:2000 vs margin_percent=1 and 0% hedged margin",
+      "next_action": "Owner reviews and submits docs/research_v2/command53/exness_support_request_draft_v2.md"
+    },
+    {
+      "id": "BLK-04",
+      "title": "14-Day Multi-Instrument Spread Recorder Acceptance Gate",
+      "status": "WAITING",
+      "can_resolve_before_dec30": false,
+      "requires_owner_action": false,
+      "maturity_gate_utc": "2026-12-30T20:05:45Z",
+      "next_action": "Keep bitdex-spread-recorder.service uninterrupted; run december30_acceptance_test_suite.py after gate"
+    },
+    {
+      "id": "BLK-05",
+      "title": "Execution Authorization Lock (experiment_lock.json)",
+      "status": "LOCKED",
+      "can_resolve_before_dec30": false,
+      "requires_owner_action": true,
+      "next_action": "Keep authorized=false until BLK-01, BLK-04, and an independent validated strategy pass"
+    },
+    {
+      "id": "STRAT-01",
+      "title": "No Validated Strategy Edge (Command 36 Fresh-Data Validation FAIL)",
+      "status": "NEEDS_FIX",
+      "can_resolve_before_dec30": true,
+      "requires_owner_action": true,
+      "evidence": "REGIME_FILTERED_ER020_ADX20 scored -0.3641R (n=10, PF=0.46) on 2025 holdout; RESEARCH_ONLY / DO_NOT_ACTIVATE",
+      "next_action": "Design and pre-register a genuinely independent strategy hypothesis after BLK-04/calibration"
+    }
+  ]
+}
