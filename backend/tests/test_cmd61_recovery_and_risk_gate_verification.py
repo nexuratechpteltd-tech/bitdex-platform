@@ -205,10 +205,12 @@ async def test_d_reconcile_account_all_cases(monkeypatch):
     r3 = await adapter.reconcile_account(local_positions=[{"position_id": "P1", "volume": 0.01}])
     assert r3["discrepancies"] == 1 and r3["broker_open_positions"] == 0
 
-    # 4. Changed volume on same position_id (documents actual behavior: ID-set check gives discrepancies=0)
+    # 4. Changed volume on same position_id (Command 62 corrected contract: detects material volume change)
     monkeypatch.setattr(adapter, "get_trading_snapshot", AsyncMock(return_value={"positions": [{"position_id": "P1", "volume": 0.05}], "orders": []}))
     r4 = await adapter.reconcile_account(local_positions=[{"position_id": "P1", "volume": 0.01}])
-    assert r4["discrepancies"] == 0
+    assert r4["discrepancies"] == 1
+    assert r4["discrepancy_details"][0]["type"] == "VOLUME_MISMATCH"
+    assert r4["discrepancy_details"][0]["field"] == "volume"
 
     # 5. Changed position_id
     r5 = await adapter.reconcile_account(local_positions=[{"position_id": "P2", "volume": 0.01}])
