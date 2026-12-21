@@ -1,0 +1,99 @@
+{
+  "generated_at_utc": "2026-12-21T16:00:00Z",
+  "blocker_id": "BLK-01",
+  "status": "BLOCKED",
+  "account": {
+    "account_id": "17000694512",
+    "server": "dx.2.trial.raw",
+    "account_name": "RawSpread",
+    "account_type": "DEMO",
+    "currency": "USD"
+  },
+  "api_exposure_audit": {
+    "source_file": "/opt/bitdex-research-v2/data/financing/source_evidence.json",
+    "retrieved_at_utc": "2026-12-16T20:13:51Z",
+    "account_info_exposes": [
+      "account_id=17000694512",
+      "currency=USD",
+      "leverage=2000",
+      "stream_id=dx.2.trial.raw",
+      "account_name=RawSpread",
+      "account_type=DEMO"
+    ],
+    "conditions_endpoint": "/v1/configuration/accounts/17000694512/conditions",
+    "conditions_fields_observed": {
+      "EURUSD": {"calc_mode": "forex", "margin_percent": "1", "contract_size": "100000", "margin_currency": "EUR"},
+      "GBPUSD": {"calc_mode": "forex", "margin_percent": "1", "contract_size": "100000", "margin_currency": "GBP"},
+      "USDJPY": {"calc_mode": "forex", "margin_percent": "1", "contract_size": "100000", "margin_currency": "USD"},
+      "AUDUSD": {"calc_mode": "forex", "margin_percent": "1", "contract_size": "100000", "margin_currency": "AUD"},
+      "XAUUSD": {"calc_mode": "forex", "margin_percent": "1", "contract_size": "100", "margin_currency": "XAU"}
+    },
+    "omitted_by_api": [
+      "ACCOUNT_MARGIN_MODE (HEDGING vs NETTING)",
+      "margin_precedence (1:2000 dynamic vs margin_percent=1.0% fixed vs 1.0x multiplier)",
+      "hedged_position_margin_percent (e.g. 0% vs 50% vs 100%)",
+      "higher_margin_requirements_schedule (HMR)"
+    ]
+  },
+  "evidence_gap_matrix": [
+    {
+      "property": "Account Currency & Type",
+      "value": "USD, RawSpread DEMO (dx.2.trial.raw)",
+      "classification": "VERIFIED",
+      "source": "Exness Trader API account_info + support transcript"
+    },
+    {
+      "property": "Account Leverage Setting",
+      "value": "1:2000",
+      "classification": "VERIFIED (API) / REPORTED (Support)",
+      "source": "Exness Trader API leverage=2000 + support live chat"
+    },
+    {
+      "property": "API margin_percent Field",
+      "value": "\"1\" across EURUSD, GBPUSD, USDJPY, AUDUSD, XAUUSD",
+      "classification": "VERIFIED",
+      "source": "/v1/configuration/accounts/17000694512/conditions (source_evidence.json)"
+    },
+    {
+      "property": "DEMO Overnight Swap & Admin Fees",
+      "value": "$0.00 deducted on DEMO",
+      "classification": "REPORTED",
+      "source": "Exness live-chat support transcript (Command 43)"
+    },
+    {
+      "property": "Account Margin Mode (HEDGING vs NETTING)",
+      "value": "Hedging reported by support; not exposed by Trader API; MT5 gateway offline",
+      "classification": "REPORTED (Unverified in API/MT5)",
+      "source": "Exness live-chat support; API omits ACCOUNT_MARGIN_MODE"
+    },
+    {
+      "property": "Precedence: 1:2000 (0.05%) vs margin_percent=1 (1.0%)",
+      "value": "20x discrepancy unresolved (e.g. EURUSD 0.01 lot: $0.5333 vs $10.6669)",
+      "classification": "UNKNOWN",
+      "source": "Conflicting API fields; unauthenticated public calculator insufficient"
+    },
+    {
+      "property": "Hedged-Position Margin Treatment (0% vs non-zero)",
+      "value": "Generic Raw Spread docs state 0% fully hedged; unconfirmed for 17000694512 on dx.2.trial.raw",
+      "classification": "UNKNOWN",
+      "source": "Generic public docs only; not account-specific proof"
+    },
+    {
+      "property": "Applicable Formula & Exceptions (Dynamic vs Fixed / HMR) Across All 5 Instruments",
+      "value": "General HMR/market-condition dependency stated by support; exact per-instrument formula on dx.2.trial.raw unconfirmed",
+      "classification": "UNKNOWN",
+      "source": "Support directed to public calculator; no written account-specific confirmation"
+    }
+  ],
+  "safety_and_recorder_snapshot": {
+    "recorder_service": "bitdex-spread-recorder.service",
+    "active_state": "active",
+    "main_pid": 919209,
+    "n_restarts": 0,
+    "total_raw_quotes": 1108021,
+    "max_ts_utc": "2026-12-21T15:59:29.466Z",
+    "experiment_lock_authorized": false,
+    "real_trading_permanently_locked": true,
+    "frozen_a2_sha256": "231e0259c0a0a514537c5efef03139d2b4d5895c07ad8350164c3a04f2b19032"
+  }
+}
