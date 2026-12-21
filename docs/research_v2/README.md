@@ -1,8 +1,8 @@
 # BITDEX Research V2 — Synchronized Status & Evidence Index
 
 - **Branch:** `research/eurusd-recovery-and-audit-20261117`
-- **Latest Checkpoint:** **Command 60** (`2026-12-21T20:33:00Z`) — see `command60/command60_application_safety_validation_report.md` (Command 59 test forensic review; hardened `17/17` app-level failure suite + `38/38` baseline pass; Strategy Centre API verified; MT5 dependency map & Jev `401` documented).
-- **Safety Locks (`VERIFIED`):** `REAL_TRADING_PERMANENTLY_LOCKED = True`, `experiment_lock.json` `authorized: false`, frozen A2 v2.0 SHA256 `231e0259c0a0a514537c5efef03139d2b4d5895c07ad8350164c3a04f2b19032` unchanged, `bitdex-spread-recorder.service` `active` (`MainPID=919209`, `1,112,305` quotes as of `2026-12-21T16:13:20.683Z`).
+- **Latest Checkpoint:** **Command 61** (`2026-12-21T20:39:00Z`) — see `command61/command61_recovery_and_risk_gate_report.md` (`38/38` baseline + `17/17` Cmd60 + `13/13` Cmd61 exact risk-gate/recovery pass; `StrategyCentre.tsx` `/api/v1/saas/customer/strategies` URL mismatch & `reconcile_account` ID-only check documented).
+- **Safety Locks (`VERIFIED`):** `REAL_TRADING_PERMANENTLY_LOCKED = True`, `experiment_lock.json` `authorized: false`, frozen A2 v2.0 SHA256 `231e0259c0a0a514537c5efef03139d2b4d5895c07ad8350164c3a04f2b19032` unchanged, `bitdex-spread-recorder.service` `active` (`MainPID=919209`, `1,180,334` quotes as of `2026-12-21T20:35:58.693Z`).
 - **Completed Milestones:**
   - **Command 46:** Canonical `Decimal` multi-currency margin engine (`54/54` matrix, `8/8` edge cases), revised Command 31 guard, and corrected Command 40 async HTTP pool/cache (`4/4` direct async tests).
   - **BLK-03 (Staging Patch — `PASS`):** All 5 staged files verified `OK` against `patched_files_sha256.txt`; `py_compile` OK, `18/18` watchdog, `7/7` pytest safety/mock.
