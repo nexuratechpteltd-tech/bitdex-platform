@@ -1,0 +1,16 @@
+{
+  "generated_at_utc": "2026-12-21T16:13:21Z",
+  "december_22_utc_started": false,
+  "december_22_qualified": false,
+  "qualifying_day_count": 5,
+  "required_qualifying_days": 10,
+  "partitions": [
+    {"date_utc": "2026-12-16", "status": "FINALIZED", "qualifies_in_c35_suite": true, "sqlite_count": 44929, "jsonl_count": 44929, "reconciled": true},
+    {"date_utc": "2026-12-17", "status": "FINALIZED", "qualifies_in_c35_suite": true, "sqlite_count": 398968, "jsonl_count": 398968, "reconciled": true},
+    {"date_utc": "2026-12-18", "status": "FINALIZED", "qualifies_in_c35_suite": true, "sqlite_count": 372926, "jsonl_count": 372926, "reconciled": true},
+    {"date_utc": "2026-12-19", "status": "FINALIZED", "qualifies_in_c35_suite": false, "sqlite_count": 0, "jsonl_count": 0, "reconciled": true, "sentinel": "FILE_NOT_PRESENT"},
+    {"date_utc": "2026-12-20", "status": "FINALIZED", "qualifies_in_c35_suite": true, "sqlite_count": 17593, "jsonl_count": 17593, "reconciled": true},
+    {"date_utc": "2026-12-21", "status": "OPEN", "qualifies_in_c35_suite": true, "sqlite_count_snapshot": 277889, "jsonl_count_live_scan": 277946, "live_append_delta": 57},
+    {"date_utc": "2026-12-22", "status": "NOT_STARTED", "qualifies_in_c35_suite": false, "sqlite_count": 0, "jsonl_count": 0}
+  ]
+}
