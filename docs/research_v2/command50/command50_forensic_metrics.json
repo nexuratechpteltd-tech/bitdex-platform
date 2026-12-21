@@ -1,0 +1,381 @@
+{
+  "generated_at_utc": "2026-12-21T15:47:50Z",
+  "samples": {
+    "AUDUSD": [
+      {
+        "ts_utc": "2026-12-21T15:47:39.644Z",
+        "bid": 0.6485500000000001,
+        "ask": 0.64856,
+        "spread_abs": 9.99999999995449e-06,
+        "spread_pips": 0.0999999999995449,
+        "quality_flags": "OK"
+      },
+      {
+        "ts_utc": "2026-12-21T15:47:37.989Z",
+        "bid": 0.6485500000000001,
+        "ask": 0.64856,
+        "spread_abs": 9.99999999995449e-06,
+        "spread_pips": 0.0999999999995449,
+        "quality_flags": "OK"
+      },
+      {
+        "ts_utc": "2026-12-21T15:47:36.925Z",
+        "bid": 0.6485500000000001,
+        "ask": 0.64856,
+        "spread_abs": 9.99999999995449e-06,
+        "spread_pips": 0.0999999999995449,
+        "quality_flags": "OK"
+      }
+    ],
+    "EURUSD": [
+      {
+        "ts_utc": "2026-12-21T15:47:38.701Z",
+        "bid": 1.0707300000000002,
+        "ask": 1.0707300000000002,
+        "spread_abs": 0.0,
+        "spread_pips": 0.0,
+        "quality_flags": "ZERO_SPREAD_OBSERVED"
+      },
+      {
+        "ts_utc": "2026-12-21T15:47:37.577Z",
+        "bid": 1.0707200000000001,
+        "ask": 1.0707200000000001,
+        "spread_abs": 0.0,
+        "spread_pips": 0.0,
+        "quality_flags": "ZERO_SPREAD_OBSERVED"
+      },
+      {
+        "ts_utc": "2026-12-21T15:47:36.332Z",
+        "bid": 1.0707300000000002,
+        "ask": 1.0707300000000002,
+        "spread_abs": 0.0,
+        "spread_pips": 0.0,
+        "quality_flags": "ZERO_SPREAD_OBSERVED"
+      }
+    ],
+    "EURUSD_positive_sample": [
+      {
+        "ts_utc": "2026-12-20T23:31:21.412Z",
+        "bid": 1.0674700000000001,
+        "ask": 1.0675400000000002,
+        "spread_abs": 7.00000000000145e-05,
+        "spread_pips": 0.700000000000145,
+        "quality_flags": "OK"
+      },
+      {
+        "ts_utc": "2026-12-20T23:31:19.408Z",
+        "bid": 1.06748,
+        "ask": 1.06755,
+        "spread_abs": 7.00000000000145e-05,
+        "spread_pips": 0.700000000000145,
+        "quality_flags": "OK"
+      },
+      {
+        "ts_utc": "2026-12-20T23:31:17.588Z",
+        "bid": 1.06749,
+        "ask": 1.06756,
+        "spread_abs": 7.00000000000145e-05,
+        "spread_pips": 0.700000000000145,
+        "quality_flags": "OK"
+      }
+    ],
+    "GBPUSD": [
+      {
+        "ts_utc": "2026-12-21T15:47:39.476Z",
+        "bid": 1.27749,
+        "ask": 1.27749,
+        "spread_abs": 0.0,
+        "spread_pips": 0.0,
+        "quality_flags": "ZERO_SPREAD_OBSERVED"
+      },
+      {
+        "ts_utc": "2026-12-21T15:47:38.283Z",
+        "bid": 1.27749,
+        "ask": 1.27749,
+        "spread_abs": 0.0,
+        "spread_pips": 0.0,
+        "quality_flags": "ZERO_SPREAD_OBSERVED"
+      },
+      {
+        "ts_utc": "2026-12-21T15:47:37.261Z",
+        "bid": 1.27749,
+        "ask": 1.27749,
+        "spread_abs": 0.0,
+        "spread_pips": 0.0,
+        "quality_flags": "ZERO_SPREAD_OBSERVED"
+      }
+    ],
+    "USDJPY": [
+      {
+        "ts_utc": "2026-12-21T15:47:38.562Z",
+        "bid": 161.647,
+        "ask": 161.647,
+        "spread_abs": 0.0,
+        "spread_pips": 0.0,
+        "quality_flags": "ZERO_SPREAD_OBSERVED"
+      },
+      {
+        "ts_utc": "2026-12-21T15:47:37.149Z",
+        "bid": 161.647,
+        "ask": 161.647,
+        "spread_abs": 0.0,
+        "spread_pips": 0.0,
+        "quality_flags": "ZERO_SPREAD_OBSERVED"
+      },
+      {
+        "ts_utc": "2026-12-21T15:47:35.500Z",
+        "bid": 161.647,
+        "ask": 161.647,
+        "spread_abs": 0.0,
+        "spread_pips": 0.0,
+        "quality_flags": "ZERO_SPREAD_OBSERVED"
+      }
+    ],
+    "XAUUSD": [
+      {
+        "ts_utc": "2026-12-21T15:47:38.913Z",
+        "bid": 3623.4700000000003,
+        "ask": 3623.53,
+        "spread_abs": 0.05999999999994543,
+        "spread_pips": 5.999999999994543,
+        "quality_flags": "OK"
+      },
+      {
+        "ts_utc": "2026-12-21T15:47:38.589Z",
+        "bid": 3623.523,
+        "ask": 3623.583,
+        "spread_abs": 0.05999999999994543,
+        "spread_pips": 5.999999999994543,
+        "quality_flags": "OK"
+      },
+      {
+        "ts_utc": "2026-12-21T15:47:37.556Z",
+        "bid": 3623.338,
+        "ask": 3623.398,
+        "spread_abs": 0.05999999999994543,
+        "spread_pips": 5.999999999994543,
+        "quality_flags": "OK"
+      }
+    ]
+  },
+  "xauusd_distinct_spreads": [
+    {
+      "spread_abs": 0.06,
+      "spread_pips": 6.0,
+      "cnt": 297218
+    },
+    {
+      "spread_abs": 0.07,
+      "spread_pips": 7.0,
+      "cnt": 153
+    }
+  ],
+  "eurusd_by_utc_hour": [
+    {
+      "utc_hr": "00",
+      "total": 8278,
+      "zero_cnt": 8278
+    },
+    {
+      "utc_hr": "01",
+      "total": 8871,
+      "zero_cnt": 8871
+    },
+    {
+      "utc_hr": "02",
+      "total": 8767,
+      "zero_cnt": 8767
+    },
+    {
+      "utc_hr": "03",
+      "total": 7962,
+      "zero_cnt": 7962
+    },
+    {
+      "utc_hr": "04",
+      "total": 7386,
+      "zero_cnt": 7386
+    },
+    {
+      "utc_hr": "05",
+      "total": 7793,
+      "zero_cnt": 7793
+    },
+    {
+      "utc_hr": "06",
+      "total": 8541,
+      "zero_cnt": 8541
+    },
+    {
+      "utc_hr": "07",
+      "total": 9685,
+      "zero_cnt": 9685
+    },
+    {
+      "utc_hr": "08",
+      "total": 10176,
+      "zero_cnt": 10176
+    },
+    {
+      "utc_hr": "09",
+      "total": 9838,
+      "zero_cnt": 9838
+    },
+    {
+      "utc_hr": "10",
+      "total": 9354,
+      "zero_cnt": 9354
+    },
+    {
+      "utc_hr": "11",
+      "total": 8807,
+      "zero_cnt": 8807
+    },
+    {
+      "utc_hr": "12",
+      "total": 9810,
+      "zero_cnt": 9810
+    },
+    {
+      "utc_hr": "13",
+      "total": 10807,
+      "zero_cnt": 10807
+    },
+    {
+      "utc_hr": "14",
+      "total": 11236,
+      "zero_cnt": 11236
+    },
+    {
+      "utc_hr": "15",
+      "total": 10312,
+      "zero_cnt": 10312
+    },
+    {
+      "utc_hr": "16",
+      "total": 6863,
+      "zero_cnt": 6863
+    },
+    {
+      "utc_hr": "17",
+      "total": 6303,
+      "zero_cnt": 6303
+    },
+    {
+      "utc_hr": "18",
+      "total": 5696,
+      "zero_cnt": 5696
+    },
+    {
+      "utc_hr": "19",
+      "total": 5021,
+      "zero_cnt": 5021
+    },
+    {
+      "utc_hr": "20",
+      "total": 8135,
+      "zero_cnt": 7904
+    },
+    {
+      "utc_hr": "21",
+      "total": 6582,
+      "zero_cnt": 4655
+    },
+    {
+      "utc_hr": "22",
+      "total": 3014,
+      "zero_cnt": 2
+    },
+    {
+      "utc_hr": "23",
+      "total": 6714,
+      "zero_cnt": 6569
+    }
+  ],
+  "reconnect_error_summary": {
+    "ConnectionClosedOK: received 1000 (OK); then sent 1000 (OK)": 6,
+    "ConnectionClosedOK: received 1001 (going away) CloudFlare WebSocket proxy restarting; then": 1,
+    "ConnectionClosedError: no close frame received or sent": 9,
+    "InvalidStatus: server rejected WebSocket connection: HTTP 503": 65,
+    "ConnectionClosedError: sent 1011 (internal error) keepalive ping timeout; no close frame r": 1
+  },
+  "stopped_events": [
+    {
+      "event_type": "STOPPED",
+      "detail": "Recorder stopped cleanly",
+      "recorded_at_utc": "2026-12-18T05:19:15.122Z"
+    }
+  ],
+  "instrument_matrix": {
+    "AUDUSD": {
+      "count": 191894,
+      "positive_spread": 191894,
+      "zero_spread": 0,
+      "zero_spread_pct": 0.0,
+      "p50_pips": 0.1,
+      "p90_pips": 0.1,
+      "p95_pips": 0.1,
+      "p99_pips": 1.9,
+      "max_pips": 5.6,
+      "non_monotonic": 0,
+      "max_active_gap_s": 647.98,
+      "stale_identical_runs_ge_60": 2
+    },
+    "EURUSD": {
+      "count": 195951,
+      "positive_spread": 5315,
+      "zero_spread": 190636,
+      "zero_spread_pct": 97.29,
+      "p50_pips": 0.0,
+      "p90_pips": 0.0,
+      "p95_pips": 0.0,
+      "p99_pips": 2.0,
+      "max_pips": 5.3,
+      "non_monotonic": 0,
+      "max_active_gap_s": 648.297,
+      "stale_identical_runs_ge_60": 3
+    },
+    "GBPUSD": {
+      "count": 211968,
+      "positive_spread": 6421,
+      "zero_spread": 205547,
+      "zero_spread_pct": 96.97,
+      "p50_pips": 0.0,
+      "p90_pips": 0.0,
+      "p95_pips": 0.0,
+      "p99_pips": 5.1,
+      "max_pips": 14.4,
+      "non_monotonic": 0,
+      "max_active_gap_s": 913.323,
+      "stale_identical_runs_ge_60": 1
+    },
+    "USDJPY": {
+      "count": 206887,
+      "positive_spread": 11299,
+      "zero_spread": 195588,
+      "zero_spread_pct": 94.54,
+      "p50_pips": 0.0,
+      "p90_pips": 0.0,
+      "p95_pips": 0.2,
+      "p99_pips": 2.4,
+      "max_pips": 35.0,
+      "non_monotonic": 0,
+      "max_active_gap_s": 649.334,
+      "stale_identical_runs_ge_60": 0
+    },
+    "XAUUSD": {
+      "count": 297371,
+      "positive_spread": 297371,
+      "zero_spread": 0,
+      "zero_spread_pct": 0.0,
+      "p50_pips": 6.0,
+      "p90_pips": 6.0,
+      "p95_pips": 6.0,
+      "p99_pips": 6.0,
+      "max_pips": 7.0,
+      "non_monotonic": 0,
+      "max_active_gap_s": 3753.314,
+      "stale_identical_runs_ge_60": 0
+    }
+  }
+}
