@@ -1,8 +1,8 @@
 # BITDEX Research V2 — Synchronized Status & Evidence Index
 
 - **Branch:** `research/eurusd-recovery-and-audit-20261117`
-- **Latest Checkpoint:** **Command 54** (`2026-12-21`) — see `command54/command54_blk04_interim_audit.md` (`BLK-04` interim audit: `4.8331` days elapsed, `5/5` finalized partitions reconciled, `0` new gaps/reconnects; gate remains `2026-12-30T20:05:45Z`).
-- **Safety Locks (`VERIFIED`):** `REAL_TRADING_PERMANENTLY_LOCKED = True`, `experiment_lock.json` `authorized: false`, frozen A2 v2.0 SHA256 `231e0259c0a0a514537c5efef03139d2b4d5895c07ad8350164c3a04f2b19032` unchanged, `bitdex-spread-recorder.service` `active` (`MainPID=919209`, `1,109,946` quotes as of `2026-12-21T16:05:28.212Z`).
+- **Latest Checkpoint:** **Command 55** (`2026-12-21`) — see `command55/command55_blk04_feasibility_audit.md` (`BLK-04` 10-day gate `FEASIBLE BY EXISTING GATE`: `5` recorded + `5–8` remaining active dates = `10–13` by `2026-12-30T20:05:45Z`).
+- **Safety Locks (`VERIFIED`):** `REAL_TRADING_PERMANENTLY_LOCKED = True`, `experiment_lock.json` `authorized: false`, frozen A2 v2.0 SHA256 `231e0259c0a0a514537c5efef03139d2b4d5895c07ad8350164c3a04f2b19032` unchanged, `bitdex-spread-recorder.service` `active` (`MainPID=919209`, `1,110,942` quotes as of `2026-12-21T16:08:49.285Z`).
 - **Completed Milestones:**
   - **Command 46:** Canonical `Decimal` multi-currency margin engine (`54/54` matrix, `8/8` edge cases), revised Command 31 guard, and corrected Command 40 async HTTP pool/cache (`4/4` direct async tests).
   - **BLK-03 (Staging Patch — `PASS`):** All 5 staged files verified `OK` against `patched_files_sha256.txt`; `py_compile` OK, `18/18` watchdog, `7/7` pytest safety/mock.
