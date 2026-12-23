@@ -104,7 +104,7 @@ class Shadow:
         self.hist = defaultdict(list)       # instrument -> closed bars (in memory; the feed re-supplies them on restart)
         self.last_t = {}                    # instrument -> open time of the last processed bar
         self.book = {"positions": {}, "pending": {}, "realised_r": 0.0, "peak_r": 0.0, "day": None,
-                     "day_start_r": 0.0, "trades": [], "n_cycles": 0}
+                     "day_start_r": 0.0, "trades": [], "n_cycles": 0, "prev_atr": {}}
         self.cycle_done_t = None
         self._restore()
 
@@ -231,9 +231,10 @@ class Shadow:
         gap_inst = set()
         for b in accepted:
             last = self.last_t.get(b.instrument)
-            if last is not None and b.t != self.cal(b.instrument, last):
+            exp = self.cal(b.instrument, last) if last is not None else None
+            if exp is not None and b.t != exp:
                 events.append({"event": "BAR_MISSING", "instrument": b.instrument,
-                               "expected_t": self.cal(b.instrument, last), "got_t": b.t})
+                               "expected_t": exp, "got_t": b.t})
                 self._alert("BAR_MISSING", b.instrument)
                 gap_inst.add(b.instrument)
         trades, fills, decisions = [], [], []
@@ -250,8 +251,9 @@ class Shadow:
                 continue
             if pend["kind"] == "EXIT" and inst in self.book["positions"]:
                 p = OpenPosition.from_dict(self.book["positions"][inst])
-                px = self._fill_price(p.direction, b, p.atr, entering=False)
-                fills.append({"instrument": inst, "kind": "EXIT", "t": b.t, "price": px, "side_atr": p.atr})
+                xa = pend.get("atr") or p.atr
+                px = self._fill_price(p.direction, b, xa, entering=False)
+                fills.append({"instrument": inst, "kind": "EXIT", "t": b.t, "price": px, "side_atr": xa})
                 self._close(p, px, b.t, pend["reason"], trades)
             elif pend["kind"] == "ENTER" and inst not in self.book["positions"] and inst not in gap_inst:
                 px = self._fill_price(pend["direction"], b, pend["atr"], entering=True)
@@ -267,13 +269,16 @@ class Shadow:
             if d is None:
                 continue
             p = OpenPosition.from_dict(d)
+            # slippage ATR on a stop fill: the previous bar's ATR when the strategy supplies it, else the entry ATR
+            sa = self.book.get("prev_atr", {}).get(b.instrument) or p.atr
+            sh_high = b.ask_h if b.ask_h is not None else b.h      # a short stop is hit by the ASK high when known
             if p.direction == "LONG" and b.l <= p.stop_price:
-                px = min(b.o, p.stop_price) - self.slip * p.atr
-            elif p.direction == "SHORT" and b.h >= p.stop_price:
-                px = max(b.ask_o, p.stop_price) + self.slip * p.atr
+                px = min(b.o, p.stop_price) - self.slip * sa
+            elif p.direction == "SHORT" and sh_high >= p.stop_price:
+                px = max(b.ask_o, p.stop_price) + self.slip * sa
             else:
                 continue
-            fills.append({"instrument": b.instrument, "kind": "STOP", "t": b.t, "price": px, "side_atr": p.atr})
+            fills.append({"instrument": b.instrument, "kind": "STOP", "t": b.t, "price": px, "side_atr": sa})
             self._close(p, px, b.t, "STOP", trades)
         equity = self.book["realised_r"] + self._unrealised(closes)
         day = time.strftime("%Y-%m-%d", time.gmtime(tc))
@@ -286,6 +291,11 @@ class Shadow:
             inst = b.instrument
             view = ClosedView(self.hist[inst], len(self.hist[inst]))
             cur = OpenPosition.from_dict(self.book["positions"][inst]) if inst in self.book["positions"] else None
+            atr_fn = getattr(self.strat, "atr_of", None)
+            if atr_fn is not None:
+                av = atr_fn(view)
+                if av is not None and math.isfinite(av) and av > 0:
+                    self.book.setdefault("prev_atr", {})[inst] = av
             if inst in self.book["pending"]:
                 continue
             try:
@@ -295,7 +305,7 @@ class Shadow:
                 self._append("halt", {"reason": "LOOKAHEAD", "instrument": inst, "t_sim": self.clock.t})
                 raise Halt(self.halt_reason)
             if isinstance(act, Exit) and cur is not None:
-                self.book["pending"][inst] = {"kind": "EXIT", "reason": act.reason}
+                self.book["pending"][inst] = {"kind": "EXIT", "reason": act.reason, "atr": act.atr}
                 decisions.append({"instrument": inst, "action": "EXIT", "risk": None})
             elif isinstance(act, Enter) and cur is None:
                 if inst in gap_inst:
