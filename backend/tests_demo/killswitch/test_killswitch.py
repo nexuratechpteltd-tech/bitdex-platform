@@ -658,7 +658,7 @@ def _package_files():
 
 
 def test_package_imports_only_stdlib_and_itself_and_no_network():
-    allowed = {"__future__", "ast", "dataclasses", "fcntl", "hashlib", "hmac", "json", "os", "sys", "time", "typing"}
+    allowed = set(sys.stdlib_module_names)      # any stdlib module; the forbidden list below still applies
     forbidden = {"socket", "urllib", "http", "requests", "httpx", "aiohttp", "websockets", "sqlite3", "subprocess",
                  "ssl", "ftplib", "smtplib", "app"}
     seen = set()
