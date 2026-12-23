@@ -59,7 +59,17 @@ def evaluate(cfg, state, intent, now, kill_tripped, config_ok=True) -> Decision:
     if any(p.instrument == intent.instrument for p in state.positions):
         return reject(Reason.POSITION_EXISTS)
     # RM-2 sizing, exact decimal arithmetic, rounded DOWN to the lot step
-    loss_per_lot = Decimal(repr(float(intent.stop_distance))) * spec.contract_value
+    sd = Decimal(repr(float(intent.stop_distance)))
+    if spec.usd_conversion == "divide_by_stop_price":
+        # USD-base pair: the quote currency is not USD, so USD per price unit is contract size / price. The price used
+        # is the intended stop price (reference -/+ stop distance), as the research harness converts at the stop.
+        ref = Decimal(repr(float(intent.reference_price)))
+        stop_px = ref - sd if intent.direction == "LONG" else ref + sd
+        if stop_px <= 0:
+            return reject(Reason.INTENT_INVALID)
+        loss_per_lot = sd * spec.contract_value / stop_px
+    else:
+        loss_per_lot = sd * spec.contract_value
     raw = cfg.risk_per_trade_usd / loss_per_lot
     lots = (raw / spec.lot_step).to_integral_value(rounding=ROUND_FLOOR) * spec.lot_step
     if lots < spec.min_lot:

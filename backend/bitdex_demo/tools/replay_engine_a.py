@@ -41,13 +41,14 @@ def main():
     if sha256_file(a.strategy_file) != FROZEN_STRATEGY_SHA256:
         raise SystemExit("strategy file is not the frozen Engine A")
     bars = {s: load_bars(os.path.join(a.bars_dir, s + "_D1_dev.csv"), s, Bar) for s in SYMS}
-    # contract value (USD per 1.0 price unit per lot): quote-USD pairs exact; USD-base pairs use 100000/mean close (approximate)
+    # contract value: USD-quoted instruments are exact; USD-base pairs use the contract size with a per-decision conversion
     inst = {}
     for s in SYMS:
         if s in CONTRACT: cv = CONTRACT[s]
-        elif s.endswith("USD"): cv = 100000.0
-        else: cv = 100000.0 / (sum(b.c for b in bars[s]) / len(bars[s]))
+        else: cv = 100000.0
         inst[s] = {"group": GROUP[s], "contract_value": cv, "lot_step": 0.01, "min_lot": 0.10 if s == "ETHUSD" else 0.01}
+        if not s.endswith("USD"):          # USD-base pairs: USD per price unit = contract size / stop price (RM-2, DEV-07)
+            inst[s]["usd_conversion"] = "divide_by_stop_price"
     big = 1e9
     cfg = {"strategies": ["engine_a"], "instruments": inst, "risk_per_trade_usd": 50,
            "portfolio_cap_usd": big, "group_caps_usd": {g: big for g in set(GROUP.values())},

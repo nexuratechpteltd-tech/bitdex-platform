@@ -16,6 +16,9 @@ class InstrumentSpec:
     contract_value: Decimal   # account-currency value of 1.0 price unit per 1.0 lot
     lot_step: Decimal
     min_lot: Decimal
+    usd_conversion: str = "fixed"   # "fixed": contract_value is USD per 1.0 price unit per lot (USD-quoted instruments)
+                                    # "divide_by_stop_price": contract_value is the contract size; USD per price unit is
+                                    # contract_value / stop price (USD-base pairs such as USDJPY, USDCAD, USDCHF)
 
 
 @dataclass(frozen=True)
@@ -68,8 +71,12 @@ def parse_config(raw: bytes) -> RiskConfig:
         raise ConfigError("instruments must be a non-empty object")
     for name, spec in d["instruments"].items():
         try:
+            conv = spec.get("usd_conversion", "fixed")
+            if conv not in ("fixed", "divide_by_stop_price"):
+                raise ConfigError(f"{name}.usd_conversion: must be 'fixed' or 'divide_by_stop_price'")
             insts[name] = InstrumentSpec(str(spec["group"]), _dec(spec["contract_value"], name + ".contract_value"),
-                                         _dec(spec["lot_step"], name + ".lot_step"), _dec(spec["min_lot"], name + ".min_lot"))
+                                         _dec(spec["lot_step"], name + ".lot_step"), _dec(spec["min_lot"], name + ".min_lot"),
+                                         conv)
         except KeyError as e:
             raise ConfigError(f"{name}: missing {e.args[0]}")
     groups = {s.group for s in insts.values()}
