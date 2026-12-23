@@ -12,8 +12,14 @@ class BrokerPort(abc.ABC):
     @abc.abstractmethod
     def server_time(self) -> float: ...
 
+    def preflight(self, instrument: str, side: str, size: str, stop_price: str, client_order_id: str) -> None:
+        """Called by the gateway BEFORE anything is written or sent. Raise OrderRefused to reject an order that this
+        broker could not carry out safely. The default accepts everything (the mock)."""
+        return None
+
     @abc.abstractmethod
-    def submit_order(self, client_order_id: str, instrument: str, side: str, size: str, expected_price: str) -> dict: ...
+    def submit_order(self, client_order_id: str, instrument: str, side: str, size: str, expected_price: str,
+                     stop_price: str = None) -> dict: ...
 
     @abc.abstractmethod
     def find_order(self, client_order_id: str):

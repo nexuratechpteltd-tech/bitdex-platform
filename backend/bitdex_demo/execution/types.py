@@ -11,6 +11,10 @@ class BrokerTimeout(BrokerError):
     pass
 
 
+class OrderRefused(Exception):
+    """The order was rejected locally BEFORE anything was written or sent. It is not a broker error: no state is unknown."""
+
+
 class MismatchClass(str, enum.Enum):
     MISSING_FILL = "MISSING_FILL"
     DUPLICATE_FILL = "DUPLICATE_FILL"

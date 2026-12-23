@@ -13,7 +13,7 @@ from ..killswitch.core import NEVER_ALLOW_ACCOUNTS
 from ..risk import declog
 from .reconcile import reconcile, take_snapshot
 from .redact import redact
-from .types import BrokerError, Mismatch, MismatchClass
+from .types import BrokerError, Mismatch, MismatchClass, OrderRefused
 
 
 class Halted(Exception):
@@ -110,12 +110,18 @@ class ExecutionGateway:
             raise Halted("intent log invalid: " + str(err))
         side = "BUY" if intent.direction == "LONG" else "SELL"
         exp = repr(float(intent.reference_price))
+        sd = Decimal(repr(float(intent.stop_distance)))
+        stop_dec = Decimal(exp) - sd if intent.direction == "LONG" else Decimal(exp) + sd
+        if stop_dec <= 0:
+            raise OrderRefused("stop price is not positive")
+        stop_price = format(stop_dec, "f")                     # every entry carries its stop to the broker
         coid = "BX%06d-%s" % (n, hashlib.sha256(f"{head}|{intent.instrument}|{side}|{decision.size}|{exp}".encode()).hexdigest()[:10])
+        self._b.preflight(intent.instrument, side, decision.size, stop_price, coid)   # OrderRefused: nothing written yet
         rec = {"coid": coid, "strategy_id": intent.strategy_id, "instrument": intent.instrument, "side": side,
-               "size": decision.size, "expected_price": exp, "intent_time": intent.signal_time, "risk_usd": decision.risk_usd}
+               "size": decision.size, "expected_price": exp, "stop_price": stop_price, "intent_time": intent.signal_time, "risk_usd": decision.risk_usd}
         self._w(self._wal, "INTENT", rec)                       # written and fsynced BEFORE the broker call
         try:
-            self._b.submit_order(coid, intent.instrument, side, decision.size, exp)
+            self._b.submit_order(coid, intent.instrument, side, decision.size, exp, stop_price)
         except BrokerError as e:
             self._w(self._wal, "SUBMIT_UNKNOWN", {"coid": coid, "error": type(e).__name__})
             return self._resolve_unknown(coid)

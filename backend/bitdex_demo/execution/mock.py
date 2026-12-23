@@ -9,6 +9,7 @@ class MockBroker(BrokerPort):
     def __init__(self, account="DEMO-0001", clock=lambda: 0.0):
         self._account, self._clock = account, clock
         self.orders, self.trades, self.positions = {}, [], {}
+        self.stop_prices = {}
         self.submit_calls = []          # every submit attempt, to prove no corrective orders were sent
         self.skew = 0.0
         self.slip = Decimal("0")
@@ -25,8 +26,9 @@ class MockBroker(BrokerPort):
             raise BrokerError("time endpoint failed Authorization: Bearer abcdefghijklmnopqrstuvwxyz0123456789")
         return self._clock() + self.skew
 
-    def submit_order(self, client_order_id, instrument, side, size, expected_price):
+    def submit_order(self, client_order_id, instrument, side, size, expected_price, stop_price=None):
         self.submit_calls.append((client_order_id, instrument, side, size))
+        self.stop_prices[client_order_id] = stop_price
         if self.fault.get("timeout_lost"):
             raise BrokerTimeout("timed out; order never reached the broker")
         if client_order_id in self.orders:                     # broker-side idempotency by client id
