@@ -788,7 +788,7 @@ export default function PublicLandingPage({ onLoginSuccess }: PublicLandingPageP
             <div className="p-4 rounded-2xl bg-[#1E2329] border border-[#2B3139] shadow-sm">
               <div className="text-xs text-[#848E9C] font-mono">SUPPORTED ASSETS</div>
               <div className="text-lg font-bold text-purple-300 mt-1">Crypto & Forex</div>
-              <div className="text-[11px] text-[#848E9C] mt-0.5">Binance, Bybit, Bitget, MT5</div>
+              <div className="text-[11px] text-[#848E9C] mt-0.5">Exness Terminal / MT5</div>
             </div>
             <div className="p-4 rounded-2xl bg-[#1E2329] border border-[#2B3139] shadow-sm">
               <div className="text-xs text-[#848E9C] font-mono">AI QUANT ENGINE</div>
@@ -1041,7 +1041,7 @@ export default function PublicLandingPage({ onLoginSuccess }: PublicLandingPageP
                   <span>Zero-Custody Architecture: Withdrawal permissions strictly prohibited in vault.</span>
                 </div>
                 <div className="flex items-center justify-between text-[10px] text-[#848E9C] pt-1">
-                  <span>Feeds: Binance • Bitget • Metals</span>
+                  <span>Feeds: Exness • Metals &amp; FX</span>
                   <span className="text-[#0ECB81] font-bold">● PASS</span>
                 </div>
               </div>

@@ -187,7 +187,7 @@ export default function OrdersHoldingsView({
                         <span>{pos.symbol}</span>
                       </td>
                       <td className="py-3.5 px-3 text-[#94A3B8]">
-                        <span className="text-white font-bold">{pos.exchange || "BINANCE"}</span>
+                        <span className="text-white font-bold">{pos.exchange || "Unknown"}</span>
                         <span className="text-[10px] text-[#64748B] block">{pos.market_type || "FUTURES"} &bull; {pos.status}</span>
                       </td>
                       <td className="py-3.5 px-3">

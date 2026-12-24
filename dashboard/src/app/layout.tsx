@@ -11,13 +11,12 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://bitdex.ltd"),
   title: "BITDEX — Institutional Quantitative AI & Trading Terminal",
-  description: "Non-custodial quantitative AI intelligence, chartless multi-market regime analysis, and risk-guarded execution terminal for Exness and Binance traders.",
+  description: "Non-custodial quantitative AI intelligence, chartless multi-market regime analysis, and risk-guarded execution terminal for Exness traders.",
   keywords: [
     "BITDEX",
     "quantitative trading terminal",
     "institutional AI market analysis",
     "Exness MT5 gateway",
-    "Binance futures scalping",
     "non-custodial trading intelligence",
     "chartless trading terminal"
   ],
@@ -37,7 +36,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "BITDEX — Institutional Quantitative AI & Trading Terminal",
-    description: "Non-custodial quantitative AI intelligence, chartless multi-market regime analysis, and risk-guarded execution terminal for Exness and Binance traders.",
+    description: "Non-custodial quantitative AI intelligence, chartless multi-market regime analysis, and risk-guarded execution terminal for Exness traders.",
     url: "https://bitdex.ltd",
     siteName: "BITDEX",
     images: [
@@ -54,7 +53,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "BITDEX — Institutional Quantitative AI & Trading Terminal",
-    description: "Non-custodial quantitative AI intelligence, chartless multi-market regime analysis, and risk-guarded execution terminal for Exness and Binance traders.",
+    description: "Non-custodial quantitative AI intelligence, chartless multi-market regime analysis, and risk-guarded execution terminal for Exness traders.",
     images: ["https://bitdex.ltd/bitdex-logo.svg"],
   },
   icons: {

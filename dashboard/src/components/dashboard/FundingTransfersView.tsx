@@ -588,7 +588,7 @@ export default function FundingTransfersView({ token, user }: FundingTransfersVi
               </ul>
             </div>
 
-            {/* Crypto & Binance Pay Investigation Panel */}
+            {/* Exness Funding & Transfer Information Panel */}
             <div className="space-y-3 pt-2">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-[#F1F5F9] uppercase text-xs flex items-center gap-2">
@@ -655,33 +655,6 @@ export default function FundingTransfersView({ token, user }: FundingTransfersVi
                   </div>
                 </div>
 
-                {/* Method 3: Binance Pay */}
-                <div className="p-4 rounded-xl bg-[#151C28] border border-[#1E2736] space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-[#F1F5F9]">Binance Pay</span>
-                    <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#F59E0B]/15 text-[#F59E0B] font-bold">
-                      Instant App Pay
-                    </span>
-                  </div>
-                  <div className="space-y-1 text-[11px] text-[#94A3B8]">
-                    <div className="flex justify-between">
-                      <span>Exness Commission:</span>
-                      <strong className="text-[#10B981]">0.00% (No Broker Fee)</strong>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>Binance Internal Fee:</span>
-                      <strong className="text-[#10B981]">0.00%</strong>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>Processing Speed:</span>
-                      <strong className="text-[#10B981]">Instantaneous</strong>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>Eligibility:</span>
-                      <strong className="text-[#38BDF8]">Country Registered (PA)</strong>
-                    </div>
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -786,7 +759,7 @@ export default function FundingTransfersView({ token, user }: FundingTransfersVi
               </p>
               <div className="p-3 rounded-xl bg-[#151C28] border border-[#1E2736] text-[11px] space-y-1">
                 <div>&bull; <strong>Verified URL:</strong> <code className="text-[#38BDF8]">https://my.exness.com/pa/deposit</code></div>
-                <div>&bull; <strong>Supported Methods:</strong> Crypto (USDT, BTC), Binance Pay, Bank Wire, Local Transfer (Region-dependent).</div>
+                <div>&bull; <strong>Supported Methods:</strong> Crypto (USDT, BTC), Bank Wire, Local Transfer (Region-dependent via Exness Personal Area).</div>
                 <div>&bull; <strong>BITDEX Policy:</strong> Zero customer funds or private keys handled.</div>
               </div>
             </div>

@@ -49,7 +49,6 @@ import {
   Sliders,
   Link2,
 } from "lucide-react";
-import BinancePayModal from "./BinancePayModal";
 
 import SidebarNav, { NavDestination } from "./layout/SidebarNav";
 import PairSearchSelector, { PairItem } from "./search/PairSearchSelector";
@@ -65,6 +64,7 @@ import StatusBadge from "./common/StatusBadge";
 
 import InstitutionalOrderLedger from "./InstitutionalOrderLedger";
 import LongTermStrategyView from "./LongTermStrategyView";
+import { StrategyCentre } from "./StrategyCentre";
 
 interface CustomerPortalProps {
   token: string;
@@ -133,6 +133,7 @@ export default function CustomerPortal({ token, user, onSignOut, children, onSwi
       if (h === "#terminal" || h === "#trading") return "TERMINAL";
       if (h === "#long-term" || h === "#signals" || h === "#dashboard") return "LONG_TERM";
       if (h === "#hft" || h === "#scalp") return "HFT";
+      if (h === "#ers" || h === "#equilibrium") return "ERS";
       if (h === "#connections" || h === "#wallets" || h === "#account") return "CONNECTIONS";
       if (h === "#funding" || h === "#transfer" || h === "#deposit") return "FUNDING";
       if (h === "#balances") return "BALANCES";
@@ -305,13 +306,8 @@ export default function CustomerPortal({ token, user, onSignOut, children, onSwi
     onConfirm: () => void;
   } | null>(null);
 
-  // Binance Pay Modal State
-  const [isPayModalOpen, setIsPayModalOpen] = useState(false);
-  const [payModalType, setPayModalType] = useState<"ACTIVATION_FEE" | "PREPAID_TOPUP">("PREPAID_TOPUP");
-  const [payModalAmount, setPayModalAmount] = useState(50);
-
-  // Provider-Neutral Connection Form
-  const [newConnName, setNewConnName] = useState("Binance");
+  // Exness Connection Form
+  const [newConnName, setNewConnName] = useState("Exness");
   const [newConnLabel, setNewConnLabel] = useState("");
   const [newConnEnv, setNewConnEnv] = useState("DEMO");
   const [newConnApiKey, setNewConnApiKey] = useState("");
@@ -372,7 +368,7 @@ export default function CustomerPortal({ token, user, onSignOut, children, onSwi
           symbol: order.symbol,
           client_order_id: order.client_order_id || order.order_id,
           profile_id: order.profile_id || "CONN-DK-BIN-DEMO-MIGRATED",
-          exchange: order.exchange || "BINANCE",
+          exchange: order.exchange || "Unknown",
           environment: order.environment || "DEMO"
         })
       });
@@ -605,14 +601,10 @@ export default function CustomerPortal({ token, user, onSignOut, children, onSwi
         if (e.detail) setActiveTab(e.detail);
       };
       const handleOpenAct = () => {
-        setPayModalType("ACTIVATION_FEE");
-        setPayModalAmount(20.0);
-        setIsPayModalOpen(true);
+        setFeedback({ type: "error", message: "Automated Binance Pay is not supported. Manage funding directly in your Exness Personal Area." });
       };
       const handleOpenTopUp = (e: any) => {
-        setPayModalType("PREPAID_TOPUP");
-        setPayModalAmount(e?.detail?.amount || 50.0);
-        setIsPayModalOpen(true);
+        setFeedback({ type: "error", message: "Automated Binance Pay is not supported. Manage funding directly in your Exness Personal Area." });
       };
       const handleTrade = (e: any) => {
         if (e.detail) {
@@ -997,9 +989,7 @@ export default function CustomerPortal({ token, user, onSignOut, children, onSwi
 
     const handleOpenTopup = (e: any) => {
       const topupAmt = e?.detail?.amount || 20;
-      setPayModalAmount(topupAmt);
-      setPayModalType("PREPAID_TOPUP");
-      setIsPayModalOpen(true);
+      setFeedback({ type: "error", message: "Automated Binance Pay is not supported. Manage funding directly in your Exness Personal Area." });
     };
     window.addEventListener("bitdex_open_topup", handleOpenTopup);
     return () => {
@@ -1763,6 +1753,7 @@ export default function CustomerPortal({ token, user, onSignOut, children, onSwi
           {currentNav === "LONG_TERM" && (
             <div className="space-y-4">
               <LongTermStrategyView token={token} />
+              <StrategyCentre token={token} />
             </div>
           )}
 
@@ -2211,19 +2202,6 @@ export default function CustomerPortal({ token, user, onSignOut, children, onSwi
         </div>
       )}
 
-      {/* ─── BINANCE PAY MODAL ─────────────────────────────────────── */}
-      <BinancePayModal
-        isOpen={isPayModalOpen}
-        onClose={() => setIsPayModalOpen(false)}
-        token={token}
-        type={payModalType}
-        amount={payModalAmount}
-        onSuccess={() => {
-          fetchCustomerData();
-          setIsPayModalOpen(false);
-          setFeedback({ type: "success", message: "Binance Pay transaction initiated or completed successfully!" });
-        }}
-      />
       {/* ─── LIVE AI TELEMETRY MODAL (TAURIC & JEV) ────────────────── */}
       {selectedTelemetryEngine && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#262C36]/80 backdrop-blur-md">
@@ -2345,9 +2323,7 @@ export default function CustomerPortal({ token, user, onSignOut, children, onSwi
                       onChange={(e) => setNewConnName(e.target.value)}
                       className="w-full px-3 py-2.5 rounded-xl bg-[#151921] border border-[#2B3139] text-[#EAECEF] text-xs focus:outline-none focus:border-cyan-500 cursor-pointer"
                     >
-                      <option value="Binance">Binance (Spot & Futures)</option>
-                      <option value="Bitget">Bitget (Spot & Futures)</option>
-                      <option value="Bybit">Bybit</option>
+                      <option value="Exness">Exness (Demo & Terminal)</option>
                       <option value="Coinbase Advanced">Coinbase Advanced</option>
                       <option value="OKX">OKX</option>
                       <option value="Kraken">Kraken</option>
@@ -2395,7 +2371,7 @@ export default function CustomerPortal({ token, user, onSignOut, children, onSwi
                           {newConnEnv === "DEMO" && <CheckCircle2 className="w-4 h-4 text-[#F0B90B]" />}
                         </div>
                         <p className="text-[11px] leading-relaxed text-[#848E9C]">
-                          Testnet and sandbox endpoints (`demo-api.binance.com`). Risk-free testing with zero capital exposure.
+                          Exness Demo sandbox environment. Risk-free testing with zero capital exposure.
                         </p>
                       </div>
                     </div>
