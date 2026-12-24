@@ -868,21 +868,12 @@ export default function CustomerPortal({ token, user, onSignOut, children, onSwi
 
   const handleFeedRefresh = () => {
     setIsFeedRefreshing(true);
-    setTauricTelemetry((prev: any) => ({ ...prev, is_active: true, requests_today: prev.requests_today + 1 }));
-    // JEV client-side telemetry simulation removed (research-only backend)
-    
-    // Dispatch custom event to trigger refresh in UnifiedSignalDashboard if present
+    // Dispatch custom event to request signal refresh; do not simulate engine telemetry or fabricate sync confirmation
     if (typeof window !== "undefined") {
       window.dispatchEvent(new CustomEvent("bitdex_force_refresh_signals"));
     }
-    
-    setTimeout(() => {
-      setIsFeedRefreshing(false);
-      setFeedLastSync(new Date().toLocaleTimeString());
-      setTauricTelemetry((prev: any) => ({ ...prev, is_active: false }));
-      // JEV client-side telemetry simulation removed
-      setFeedback({ type: "success", message: "Indicative feed refresh requested." });
-    }, 1200);
+    setIsFeedRefreshing(false);
+    setFeedback({ type: "info" as any, message: "Refresh requested; completion unconfirmed." });
   };
 
   const fetchConnections = async () => {

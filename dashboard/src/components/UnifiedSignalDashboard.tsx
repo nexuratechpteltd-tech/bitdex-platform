@@ -6513,10 +6513,10 @@ const handleToggleActiveProfile = async (profileId: string, newState: boolean) =
                         <div className="p-5 rounded-2xl bg-[#151921] border border-emerald-500/40 space-y-4 animate-in fade-in">
                           <div className="flex items-center justify-between border-b border-[#2B3139] pb-3">
                             <div className="flex items-center gap-2">
-                              <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+                              <CheckCircle2 className="w-5 h-5 text-[#848E9C]" />
                               <div>
                                 <span className="text-sm font-bold text-[#EAECEF] block">Historical Execution Record</span>
-                                <span className="text-[10px] text-emerald-400/80 font-mono">Historical Demo Execution Engine</span>
+                                <span className="text-[10px] text-[#848E9C] font-mono">Historical Demo Execution Record</span>
                               </div>
                             </div>
                             <span className={`px-2.5 py-1 rounded-full font-bold text-[10px] uppercase tracking-wider border ${
@@ -6534,7 +6534,7 @@ const handleToggleActiveProfile = async (profileId: string, newState: boolean) =
                           <div className="p-3 rounded-xl bg-[#0B0E11] border border-[#2B3139] space-y-2">
                             <div className="flex items-center justify-between">
                               <span className="text-[10px] text-[#848E9C] font-bold block uppercase tracking-wider">Execution Lifecycle:</span>
-                              <span className="text-[9px] font-mono text-cyan-400">Order ID: #{executionReceipt.exchange_order_id || "Awaiting Match"}</span>
+                              <span className="text-[9px] font-mono text-cyan-400">Order ID: #{executionReceipt.exchange_order_id || "Not recorded"}</span>
                             </div>
                             <div className="grid grid-cols-4 gap-1 text-[9px] text-center font-bold">
                               <div className="p-1 rounded bg-[#1E2329] text-[#EAECEF] border border-[#2B3139]">{executionReceipt.status ? `Status: ${executionReceipt.status}` : "Status: Unknown"}</div>
@@ -6565,7 +6565,7 @@ const handleToggleActiveProfile = async (profileId: string, newState: boolean) =
                               <div>
                                 <span className="text-[10px] text-[#848E9C] uppercase tracking-wider block">Broker Order ID</span>
                                 <span className="text-amber-400 font-bold text-sm font-mono tracking-wide">
-                                  {executionReceipt.exchange_order_id || "Awaiting Exchange Match"}
+                                  {executionReceipt.exchange_order_id || "Not recorded"}
                                 </span>
                               </div>
                               <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/40 text-[9px] font-bold">
