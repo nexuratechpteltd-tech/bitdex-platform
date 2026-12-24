@@ -87,6 +87,10 @@ class ExecutionGateway:
     def _live(self):
         return [dict(v, coid=c) for c, v in self._states().items() if v["state"] in ("SUBMITTED", "ADOPTED")]
 
+    def live_orders(self):
+        """Public read of the orders the write-ahead log believes are live (SUBMITTED or ADOPTED)."""
+        return self._live()
+
     def _local_positions(self):
         net = {}
         for i in self._live():
