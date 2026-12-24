@@ -97,7 +97,7 @@ def _read_market_integrity_ro(now_epoch: float) -> Dict[str, Any]:
             else:
                 status = _mi_classify(prov_age, live_max, delayed_max, connected=is_connected)
                 if pname == "yahoo_fx_metals" and market_open is False and status == "LIVE":
-                    status = "STALE"
+                    status = "DELAYED"
 
             sym_entry: Dict[str, Any] = {
                 "symbol": sym,

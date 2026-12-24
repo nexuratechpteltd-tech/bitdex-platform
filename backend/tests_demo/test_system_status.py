@@ -244,4 +244,4 @@ def test_polling_provider_live_and_yahoo_market_closed_not_live(monkeypatch):
     by_sym = {s["symbol"]: s for s in out["symbols"]}
     assert by_sym["BTC"]["status"] == "LIVE"
     assert by_sym["XAUUSD"]["market_open"] is False
-    assert by_sym["XAUUSD"]["status"] != "LIVE"
+    assert by_sym["XAUUSD"]["status"] == "DELAYED"
