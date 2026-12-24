@@ -133,7 +133,6 @@ export default function CustomerPortal({ token, user, onSignOut, children, onSwi
       if (h === "#terminal" || h === "#trading") return "TERMINAL";
       if (h === "#long-term" || h === "#signals" || h === "#dashboard") return "LONG_TERM";
       if (h === "#hft" || h === "#scalp") return "HFT";
-      if (h === "#ers" || h === "#equilibrium") return "ERS";
       if (h === "#connections" || h === "#wallets" || h === "#account") return "CONNECTIONS";
       if (h === "#funding" || h === "#transfer" || h === "#deposit") return "FUNDING";
       if (h === "#balances") return "BALANCES";

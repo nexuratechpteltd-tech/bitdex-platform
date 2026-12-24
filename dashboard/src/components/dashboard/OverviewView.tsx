@@ -153,7 +153,7 @@ export default function OverviewView({
           <div className="flex items-center gap-2">
             <Radio className="w-4 h-4 text-[#38BDF8] animate-pulse" />
             <h2 className="text-sm font-mono font-bold text-[#F1F5F9] uppercase tracking-wider">
-              External Public Market Feeds (Binance Spot &amp; Yahoo Indicative)
+              Public Indicative Market Feeds (Binance Spot &amp; Yahoo FX — Not Exness Broker Quotes)
             </h2>
           </div>
           <div className="flex items-center gap-2 text-[10px] font-mono text-[#64748B]">
@@ -167,7 +167,7 @@ export default function OverviewView({
             const isPos = (item.change_24h ?? 0) >= 0;
             const price = item.price;
             const isForex = String(item.market || "").toUpperCase() === "FOREX" || item.symbol.includes("/");
-            const sourceBadge = isForex ? "Yahoo Indicative" : "Binance Spot";
+            const sourceBadge = isForex ? "Public Indicative (Yahoo FX)" : "Public Indicative (Binance Spot)";
             return (
               <div
                 key={idx}

@@ -245,7 +245,7 @@ export default function InstitutionalOrderLedger({
         setLastSyncTime(new Date().toLocaleTimeString());
         setSyncToast({
           type: "success",
-          message: `Synchronized ${data.synced_orders || 0} orders, ${data.synced_fills || 0} fills, and ${data.synced_assets || 0} asset balances from Binance Demo.`
+          message: `Synchronized ${data.synced_orders || 0} orders, ${data.synced_fills || 0} fills, and ${data.synced_assets || 0} asset balances from broker history.`
         });
         await fetchLedgerData();
       } else {
@@ -276,7 +276,7 @@ export default function InstitutionalOrderLedger({
           symbol: ord.symbol,
           client_order_id: ord.client_order_id,
           profile_id: ord.account_id || "CONN-DK-BIN-DEMO-MIGRATED",
-          exchange: ord.provider || "BINANCE",
+          exchange: ord.provider || "Unknown",
           environment: ord.environment || "DEMO"
         })
       });
@@ -574,7 +574,6 @@ export default function InstitutionalOrderLedger({
               className="px-3 py-1.5 rounded-xl bg-[#151921] border border-[#2B3139] text-xs font-bold text-[#EAECEF] focus:outline-none focus:border-cyan-500 cursor-pointer"
             >
               <option value="ALL">All Exchanges</option>
-              <option value="BINANCE">Binance</option>
               <option value="BITGET">Bitget</option>
             </select>
 
@@ -584,7 +583,6 @@ export default function InstitutionalOrderLedger({
               className="px-3 py-1.5 rounded-xl bg-[#151921] border border-[#2B3139] text-xs font-bold text-[#EAECEF] focus:outline-none focus:border-cyan-500 cursor-pointer max-w-[200px] truncate"
             >
               <option value="ALL">All Accounts</option>
-              <option value="CONN-DK-BIN-DEMO-MIGRATED">Binance Demo (Recovered)</option>
               {connections.map((c: any) => (
                 <option key={c.account_id} value={c.account_id}>
                   {c.label || c.account_id}
@@ -1159,7 +1157,7 @@ export default function InstitutionalOrderLedger({
                     ● EXCHANGE VERIFIED / {selectedDossier?.status || "FILLED"}
                   </span>
                   <span className="px-2 py-0.5 rounded text-[10px] bg-amber-950 text-amber-300 border border-amber-500/40 font-bold">
-                    ◐ BINANCE DEMO
+                    ◐ DEMO
                   </span>
                 </div>
               </div>
@@ -1218,7 +1216,7 @@ export default function InstitutionalOrderLedger({
                     </div>
                     <div>
                       <span className="text-[#848E9C] text-[10px] block">Execution Routing:</span>
-                      <span className="font-bold text-emerald-400">Genuine Binance Demo API (demo-api.binance.com)</span>
+                      <span className="font-bold text-emerald-400">Historical Demo Execution Record</span>
                     </div>
                   </div>
                 </div>
@@ -1359,11 +1357,11 @@ export default function InstitutionalOrderLedger({
                     </div>
                     <div className="flex items-start gap-2">
                       <span className="text-cyan-400">●</span>
-                      <span>Signed POST /api/v3/order dispatched to Binance Mock Trading matching engine</span>
+                      <span>Historical order dispatched to broker execution engine</span>
                     </div>
                     <div className="flex items-start gap-2">
                       <span className="text-emerald-400">●</span>
-                      <span>Binance HTTP 200 ACK: Order #{selectedDossier.exchange_order_id} status={selectedDossier.status}</span>
+                      <span>Broker ACK: Order #{selectedDossier.exchange_order_id} status={selectedDossier.status}</span>
                     </div>
                     <div className="flex items-start gap-2">
                       <span className="text-cyan-400">●</span>

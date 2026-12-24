@@ -6516,7 +6516,7 @@ const handleToggleActiveProfile = async (profileId: string, newState: boolean) =
                               <CheckCircle2 className="w-5 h-5 text-emerald-400" />
                               <div>
                                 <span className="text-sm font-bold text-[#EAECEF] block">Execution Receipt Verified</span>
-                                <span className="text-[10px] text-emerald-400/80 font-mono">Binance Mock Trading Matching Engine</span>
+                                <span className="text-[10px] text-emerald-400/80 font-mono">Historical Demo Execution Engine</span>
                               </div>
                             </div>
                             <span className={`px-2.5 py-1 rounded-full font-bold text-[10px] uppercase tracking-wider border ${
@@ -6526,7 +6526,7 @@ const handleToggleActiveProfile = async (profileId: string, newState: boolean) =
                                 ? "bg-cyan-950 text-cyan-300 border-cyan-500/50"
                                 : "bg-amber-950 text-amber-300 border-amber-500/50"
                             }`}>
-                              {executionReceipt.status === "FILLED" ? "✓ EXCHANGE VERIFIED / FILLED" : (executionReceipt.status === "OPEN" ? "⏳ RESTING ON BINANCE DEMO" : executionReceipt.status)}
+                              {executionReceipt.status === "FILLED" ? "✓ BROKER VERIFIED / FILLED" : (executionReceipt.status === "OPEN" ? "⏳ OPEN / RESTING" : executionReceipt.status)}
                             </span>
                           </div>
 
@@ -6538,7 +6538,7 @@ const handleToggleActiveProfile = async (profileId: string, newState: boolean) =
                             </div>
                             <div className="grid grid-cols-4 gap-1 text-[9px] text-center font-bold">
                               <div className="p-1 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/40">✓ Validated</div>
-                              <div className="p-1 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/40">✓ Sent to Binance</div>
+                              <div className="p-1 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/40">✓ Sent to Broker</div>
                               <div className={`p-1 rounded border ${
                                 executionReceipt.exchange_order_id
                                   ? "bg-emerald-950 text-emerald-300 border-emerald-500/40"
@@ -6563,7 +6563,7 @@ const handleToggleActiveProfile = async (profileId: string, newState: boolean) =
                             {/* Exchange Order ID Hero Box */}
                             <div className="p-2.5 rounded-xl bg-[#0B0E11] border border-[#2B3139] flex items-center justify-between">
                               <div>
-                                <span className="text-[10px] text-[#848E9C] uppercase tracking-wider block">Binance Exchange Order ID</span>
+                                <span className="text-[10px] text-[#848E9C] uppercase tracking-wider block">Broker Order ID</span>
                                 <span className="text-amber-400 font-bold text-sm font-mono tracking-wide">
                                   {executionReceipt.exchange_order_id || "Awaiting Exchange Match"}
                                 </span>
@@ -6607,7 +6607,7 @@ const handleToggleActiveProfile = async (profileId: string, newState: boolean) =
                               <div className="p-2 rounded bg-[#0B0E11] border border-[#2B3139]">
                                 <span className="text-[10px] block">Execution Routing:</span>
                                 <span className="text-emerald-400 font-bold text-[10px] truncate block">
-                                  Genuine Binance Demo API
+                                  Historical Demo Execution
                                 </span>
                               </div>
                             </div>
@@ -6752,7 +6752,7 @@ const handleToggleActiveProfile = async (profileId: string, newState: boolean) =
                               </span>
                             </div>
                             <div className="p-2.5 rounded-lg bg-[#262C36] text-[11px] text-[#848E9C]">
-                              Target: <strong className="text-[#EAECEF]">{selectedConn ? selectedConn.exchange_name || selectedConn.exchange : "BINANCE"} {orderEnvironment}</strong> • <strong className="text-cyan-300">{selectedSignal.symbol}</strong> • <strong className="text-[#EAECEF]">{orderType} {selectedSignal.direction}</strong>
+                              Target: <strong className="text-[#EAECEF]">{selectedConn ? selectedConn.exchange_name || selectedConn.exchange : "Unknown"} {orderEnvironment}</strong> • <strong className="text-cyan-300">{selectedSignal.symbol}</strong> • <strong className="text-[#EAECEF]">{orderType} {selectedSignal.direction}</strong>
                             </div>
 
                             {isLiveAccount && (

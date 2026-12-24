@@ -61,12 +61,12 @@ export default function TradingTerminalView({
   // Genuine Data Feed Attribution
   const rawSource = String(selectedPair?.source || "");
   const sourceName = rawSource.includes("binance")
-    ? "Binance Spot Public API"
+    ? "Public Indicative Feed (Binance Spot)"
     : rawSource.includes("yahoo")
     ? "Yahoo Finance Composite Indicative"
     : market === "FOREX"
     ? "Yahoo Finance Composite Indicative"
-    : "Binance Spot Public API";
+    : "Public Indicative Feed (Binance Spot)";
 
   const lastUpdateStr = selectedPair?.updated_at
     ? new Date(Number(selectedPair.updated_at)).toLocaleTimeString()

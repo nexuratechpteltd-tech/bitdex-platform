@@ -112,7 +112,7 @@ export default function ProtectionCenter({ className = "", token }: ProtectionCe
             {data?.primary_stop_status || "STANDBY (NO OPEN POSITIONS)"}
           </div>
           <div className="text-[10px] text-[#64748B] mt-1">
-            Binance Native STOP_MARKET
+            Broker-Side Stop-Loss Protection
           </div>
         </div>
 
