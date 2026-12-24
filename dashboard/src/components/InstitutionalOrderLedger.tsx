@@ -1154,7 +1154,7 @@ export default function InstitutionalOrderLedger({
                 </div>
                 <div className="flex items-center gap-2 mt-1">
                   <span className="px-2 py-0.5 rounded text-[10px] bg-emerald-950 text-emerald-300 border border-emerald-500/40 font-bold">
-                    ● EXCHANGE VERIFIED / {selectedDossier?.status || "FILLED"}
+                    ● HISTORICAL RECORD / {selectedDossier?.status || "UNKNOWN"}
                   </span>
                   <span className="px-2 py-0.5 rounded text-[10px] bg-amber-950 text-amber-300 border border-amber-500/40 font-bold">
                     ◐ DEMO
@@ -1192,7 +1192,7 @@ export default function InstitutionalOrderLedger({
             {/* Dossier Content */}
             {isDossierLoading || !selectedDossier ? (
               <div className="flex-1 flex items-center justify-center text-xs text-[#848E9C]">
-                Loading verified audit records from permanent ledger...
+                Loading historical order records from ledger...
               </div>
             ) : (
               <div className="flex-1 overflow-y-auto p-5 space-y-6 text-xs divide-y divide-[#2B3139]/50">
@@ -1357,11 +1357,11 @@ export default function InstitutionalOrderLedger({
                     </div>
                     <div className="flex items-start gap-2">
                       <span className="text-cyan-400">●</span>
-                      <span>Historical order dispatched to broker execution engine</span>
+                      <span>Historical order record logged</span>
                     </div>
                     <div className="flex items-start gap-2">
                       <span className="text-emerald-400">●</span>
-                      <span>Broker ACK: Order #{selectedDossier.exchange_order_id} status={selectedDossier.status}</span>
+                      <span>Recorded Order #{selectedDossier.exchange_order_id || "Unavailable"} status={selectedDossier.status || "Unknown"}</span>
                     </div>
                     <div className="flex items-start gap-2">
                       <span className="text-cyan-400">●</span>

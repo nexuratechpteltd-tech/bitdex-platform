@@ -6515,7 +6515,7 @@ const handleToggleActiveProfile = async (profileId: string, newState: boolean) =
                             <div className="flex items-center gap-2">
                               <CheckCircle2 className="w-5 h-5 text-emerald-400" />
                               <div>
-                                <span className="text-sm font-bold text-[#EAECEF] block">Execution Receipt Verified</span>
+                                <span className="text-sm font-bold text-[#EAECEF] block">Historical Execution Record</span>
                                 <span className="text-[10px] text-emerald-400/80 font-mono">Historical Demo Execution Engine</span>
                               </div>
                             </div>
@@ -6526,7 +6526,7 @@ const handleToggleActiveProfile = async (profileId: string, newState: boolean) =
                                 ? "bg-cyan-950 text-cyan-300 border-cyan-500/50"
                                 : "bg-amber-950 text-amber-300 border-amber-500/50"
                             }`}>
-                              {executionReceipt.status === "FILLED" ? "✓ BROKER VERIFIED / FILLED" : (executionReceipt.status === "OPEN" ? "⏳ OPEN / RESTING" : executionReceipt.status)}
+                              {executionReceipt.status === "FILLED" ? "HISTORICAL RECORD / FILLED" : (executionReceipt.status === "OPEN" ? "⏳ OPEN / RESTING" : executionReceipt.status || "UNKNOWN")}
                             </span>
                           </div>
 
@@ -6537,8 +6537,8 @@ const handleToggleActiveProfile = async (profileId: string, newState: boolean) =
                               <span className="text-[9px] font-mono text-cyan-400">Order ID: #{executionReceipt.exchange_order_id || "Awaiting Match"}</span>
                             </div>
                             <div className="grid grid-cols-4 gap-1 text-[9px] text-center font-bold">
-                              <div className="p-1 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/40">✓ Validated</div>
-                              <div className="p-1 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/40">✓ Sent to Broker</div>
+                              <div className="p-1 rounded bg-[#1E2329] text-[#EAECEF] border border-[#2B3139]">{executionReceipt.status ? `Status: ${executionReceipt.status}` : "Status: Unknown"}</div>
+                              <div className="p-1 rounded bg-[#1E2329] text-[#EAECEF] border border-[#2B3139]">{executionReceipt.exchange_order_id ? "Order ID Recorded" : "Order ID: Unavailable"}</div>
                               <div className={`p-1 rounded border ${
                                 executionReceipt.exchange_order_id
                                   ? "bg-emerald-950 text-emerald-300 border-emerald-500/40"
