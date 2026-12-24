@@ -785,7 +785,7 @@ Notice: Live trading locked (Read-Only Analytical Output)`;
                   </div>
                 </div>
                 <div className="pt-3 mt-3 border-t border-[#2B3139] text-[11px] text-[#848E9C] font-mono flex items-center justify-between">
-                  <span>Horizon: {engines?.tauric?.horizon || "1h-4h"}</span>
+                  <span>Horizon: {engines?.tauric?.horizon || "Unavailable"}</span>
                   <span className="text-[#00E5FF] font-bold">Research Engine</span>
                 </div>
               </div>
@@ -823,7 +823,7 @@ Notice: Live trading locked (Read-Only Analytical Output)`;
                   <div>
                     <span className="text-[10px] text-[#848E9C] font-bold uppercase tracking-wider block font-mono">Evidence</span>
                     <p className="text-xs text-[#EAECEF] leading-relaxed mt-0.5">
-                      {engines?.jev?.summary || "Micro-risk orderflow evaluation completed."}
+                      {engines?.jev?.summary || "No result"}
                     </p>
                   </div>
                   <div>
@@ -838,7 +838,7 @@ Notice: Live trading locked (Read-Only Analytical Output)`;
                   </div>
                 </div>
                 <div className="pt-3 mt-3 border-t border-[#2B3139] text-[11px] text-[#848E9C] font-mono flex items-center justify-between">
-                  <span>Risk: {engines?.jev?.risk_notes || "Acceptable"}</span>
+                  <span>Risk: {engines?.jev?.risk_notes || "Unavailable"}</span>
                   <span className="text-[#0ECB81] font-bold">Independent</span>
                 </div>
               </div>
@@ -876,7 +876,7 @@ Notice: Live trading locked (Read-Only Analytical Output)`;
                   <div>
                     <span className="text-[10px] text-[#848E9C] font-bold uppercase tracking-wider block font-mono">Evidence</span>
                     <p className="text-xs text-[#EAECEF] leading-relaxed mt-0.5">
-                      {engines?.cipher?.summary || "CIPHER institutional evaluation complete."}
+                      {engines?.cipher?.summary || "No result"}
                     </p>
                   </div>
                   <div>
@@ -891,7 +891,7 @@ Notice: Live trading locked (Read-Only Analytical Output)`;
                   </div>
                 </div>
                 <div className="pt-3 mt-3 border-t border-[#2B3139] text-[11px] text-[#848E9C] font-mono flex items-center justify-between">
-                  <span>Setup: Grade {engines?.cipher?.setup_grade || "A+"}</span>
+                  <span>Setup: {engines?.cipher?.setup_grade ? `Grade ${engines.cipher.setup_grade}` : "Unavailable"}</span>
                   <span className="text-[#F0B90B] font-bold">SMC Blocks</span>
                 </div>
               </div>

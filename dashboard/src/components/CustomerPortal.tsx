@@ -467,7 +467,7 @@ export default function CustomerPortal({ token, user, onSignOut, children, onSwi
     latency_ms: null
   });
   const [jevTelemetry, setJevTelemetry] = useState<any>({
-    status: "READY",
+    status: "UNAVAILABLE",
     is_active: false,
     model: "Unavailable (Research Only)",
     requests_today: null,
@@ -881,7 +881,7 @@ export default function CustomerPortal({ token, user, onSignOut, children, onSwi
       setFeedLastSync(new Date().toLocaleTimeString());
       setTauricTelemetry((prev: any) => ({ ...prev, is_active: false }));
       // JEV client-side telemetry simulation removed
-      setFeedback({ type: "success", message: "Live quantitative stream synchronized successfully." });
+      setFeedback({ type: "success", message: "Indicative feed refresh requested." });
     }, 1200);
   };
 
