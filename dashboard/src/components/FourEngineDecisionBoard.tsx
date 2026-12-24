@@ -148,7 +148,7 @@ export const FourEngineDecisionBoard: React.FC<FourEngineDecisionBoardProps> = (
   const [selectedTimeframe, setSelectedTimeframe] = useState(contract?.timeframe || "1h");
   const [copied, setCopied] = useState(false);
   const [showTechnicalDetails, setShowTechnicalDetails] = useState(false);
-  const [secondsRemaining, setSecondsRemaining] = useState<number>(3600);
+  const [secondsRemaining, setSecondsRemaining] = useState<number | null>(null);
   const [candleSecondsRemaining, setCandleSecondsRemaining] = useState<number>(300);
 
   useEffect(() => {
@@ -178,18 +178,21 @@ export const FourEngineDecisionBoard: React.FC<FourEngineDecisionBoardProps> = (
   }, [selectedTimeframe]);
 
   useEffect(() => {
-    if (contract?.execution_plan?.validity?.expires_at_utc) {
-      const exp = new Date(contract.execution_plan.validity.expires_at_utc).getTime();
-      const diff = Math.max(0, Math.floor((exp - Date.now()) / 1000));
-      setSecondsRemaining(diff > 0 ? diff : 3600);
-    } else {
-      setSecondsRemaining(3600);
+    const rawExp = contract?.execution_plan?.validity?.expires_at_utc;
+    if (rawExp) {
+      const exp = Date.parse(rawExp);
+      if (!Number.isNaN(exp)) {
+        const diff = Math.floor((exp - Date.now()) / 1000);
+        setSecondsRemaining(diff > 0 ? diff : 0);
+        return;
+      }
     }
+    setSecondsRemaining(null);
   }, [contract]);
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setSecondsRemaining((prev) => Math.max(0, prev - 1));
+      setSecondsRemaining((prev) => (prev === null ? null : Math.max(0, prev - 1)));
     }, 1000);
     return () => clearInterval(timer);
   }, []);
@@ -442,8 +445,8 @@ Notice: Live trading locked (Read-Only Analytical Output)`;
                 <span>
                   {contract.valid_until_utc ? new Date(contract.valid_until_utc).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }) + ' UTC' : 'Next Hour'}
                 </span>
-                <span className="text-xs text-[#848E9C] font-normal font-sans">
-                  · {formatCountdown(secondsRemaining)} left
+                <span className={`text-xs font-normal font-sans ${secondsRemaining === 0 ? "text-rose-400 font-bold" : "text-[#848E9C]"}`}>
+                  · {secondsRemaining === null ? "Unavailable" : secondsRemaining === 0 ? "EXPIRED" : `${formatCountdown(secondsRemaining)} left`}
                 </span>
               </div>
             </div>
@@ -676,7 +679,7 @@ Notice: Live trading locked (Read-Only Analytical Output)`;
                         <span className="text-[11px] text-[#00E5FF]/80 hidden sm:inline">• Pre-Flight Qualified ($0.00 Fees Assessed)</span>
                       </div>
                       <span className="text-[10px] text-[#848E9C]">
-                        Validity: <strong className="text-[#EAECEF]">{formatCountdown(secondsRemaining)}</strong>
+                        Validity: <strong className={secondsRemaining === 0 ? "text-rose-400" : "text-[#EAECEF]"}>{secondsRemaining === null ? "Unavailable" : secondsRemaining === 0 ? "EXPIRED" : formatCountdown(secondsRemaining)}</strong>
                       </span>
                     </div>
                     <button
