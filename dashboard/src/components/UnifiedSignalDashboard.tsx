@@ -4580,7 +4580,7 @@ const handleToggleActiveProfile = async (profileId: string, newState: boolean) =
                   <button
                     id={`execute-btn-${signal.symbol.replace('/', '-')}`}
                     onClick={() => handleInitiateExecution(signal)}
-                    className="py-2 px-2 rounded-lg bg-[#F0B90B] hover:bg-[#FCD535] text-[#0B0E11] font-bold text-xs font-mono transition-all cursor-pointer text-center flex items-center justify-center gap-1.5 shadow-sm"
+                    className="py-2 px-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-[#0B0E11] font-bold text-xs font-mono transition-all cursor-pointer text-center flex items-center justify-center gap-1.5 shadow-sm"
                   >
                     <Zap className="w-3.5 h-3.5" />
                     <span className="truncate">Execute Setup</span>
@@ -4783,7 +4783,7 @@ const handleToggleActiveProfile = async (profileId: string, newState: boolean) =
                   <button
                     id="centerpiece-execute-btn"
                     onClick={() => handleInitiateExecution(centerpiecePair)}
-                    className="px-3 py-1.5 rounded-lg bg-[#F0B90B] hover:bg-[#FCD535] text-[#0B0E11] text-xs font-bold font-mono flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-[#0B0E11] text-xs font-bold font-mono flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
                   >
                     <Zap className="w-3.5 h-3.5" />
                     <span>Execute Setup</span>
@@ -4939,17 +4939,10 @@ const handleToggleActiveProfile = async (profileId: string, newState: boolean) =
 
               return (
                 <div className="space-y-2 pt-1">
-                  <button
-                    onClick={() => {
-                      if (typeof window !== "undefined") {
-                        window.dispatchEvent(new CustomEvent("bitdex_open_activation"));
-                      }
-                    }}
-                    className="w-full py-2.5 px-4 rounded-lg bg-[#F0B90B] hover:bg-[#F0B90B]/90 text-[#0B0E11] font-mono font-bold tabular-nums text-xs flex items-center justify-center gap-2 cursor-pointer shadow-sm transition-all"
-                  >
-                    <AlertTriangle className="w-3.5 h-3.5" />
-                    <span>Activate Account ($20.00)</span>
-                  </button>
+                  <div className="w-full py-2.5 px-4 rounded-lg bg-[#1E2329] border border-[#2B3139] text-[#848E9C] font-mono font-bold text-xs flex items-center justify-center gap-2">
+                    <AlertTriangle className="w-3.5 h-3.5 text-cyan-400" />
+                    <span>Trading Locked — Read-Only Mode</span>
+                  </div>
                 </div>
               );
             })()}
@@ -5154,7 +5147,7 @@ const handleToggleActiveProfile = async (profileId: string, newState: boolean) =
                           <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                           <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
                         </span>
-                        <span>{liveMeterData?.market_data?.freshness_label || "Connecting live feed..."}</span>
+                        <span>{liveMeterData?.market_data?.freshness_label || "Feed status: Unavailable"}</span>
                       </span>
                     )}
                     <button
@@ -5963,27 +5956,15 @@ const handleToggleActiveProfile = async (profileId: string, newState: boolean) =
               </div>
             </div>
             <p className="text-[11px] text-[#848E9C] font-sans">
-              A one-time platform activation fee ($20.00) is required to unlock quantitative execution features across supported exchange venues.
+              Trading execution and activation payments are currently disabled. The platform is operating in read-only analytical mode.
             </p>
             <div className="flex justify-end gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => setExecutionGateModal(null)}
-                className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-[#848E9C] text-xs font-mono cursor-pointer transition-colors"
+                className="px-5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-[#0B0E11] text-xs font-bold font-mono cursor-pointer transition-colors"
               >
-                Cancel
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setExecutionGateModal(null);
-                  if (typeof window !== "undefined") {
-                    window.dispatchEvent(new CustomEvent("bitdex_open_activation"));
-                  }
-                }}
-                className="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold font-mono transition-all cursor-pointer shadow-md shadow-amber-500/20"
-              >
-                Activate Account
+                Close
               </button>
             </div>
           </div>

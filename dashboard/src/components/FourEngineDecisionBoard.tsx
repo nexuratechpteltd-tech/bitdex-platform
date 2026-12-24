@@ -697,22 +697,15 @@ Notice: Live trading locked (Read-Only Analytical Output)`;
               if (!isActivated) {
                 return (
                   <div className="space-y-3 pt-2">
-                    <div className="p-3.5 rounded-lg bg-[#F0B90B]/10 border border-[#F0B90B]/30 flex items-start gap-2.5 text-xs text-[#F0B90B] font-mono">
-                      <AlertTriangle className="w-4 h-4 text-[#F0B90B] shrink-0 mt-0.5" />
+                    <div className="p-3.5 rounded-lg bg-[#1E2329] border border-[#2B3139] flex items-start gap-2.5 text-xs text-[#EAECEF] font-mono">
+                      <AlertTriangle className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
                       <div>
-                        <div className="font-bold">Account Activation Required ($20.00)</div>
-                        <div className="text-[11px] text-[#F0B90B]/80 mt-0.5">
-                          Your account must be activated before submitting orders to demo or testnet sandbox environments.
+                        <div className="font-bold">Trading Controls Locked — Read-Only Mode</div>
+                        <div className="text-[11px] text-[#848E9C] mt-0.5">
+                          Order submission and account activation payments are disabled. Analytical output is read-only.
                         </div>
                       </div>
                     </div>
-                    <button
-                      onClick={onActivateAccount}
-                      className="w-full py-3 px-4 rounded-lg bg-[#F0B90B] hover:bg-[#F0B90B]/90 text-[#0B0E11] font-bold text-xs flex items-center justify-center gap-2 cursor-pointer shadow-sm transition-all"
-                    >
-                      <AlertTriangle className="w-4 h-4" />
-                      <span>Activate Account</span>
-                    </button>
                   </div>
                 );
               }

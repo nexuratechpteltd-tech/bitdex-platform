@@ -863,10 +863,10 @@ export default function PublicLandingPage({ onLoginSuccess }: PublicLandingPageP
             <div className="p-6 rounded-3xl bg-[#1E2329] border border-[#2B3139] shadow-sm space-y-4 flex flex-col justify-between">
               <div className="space-y-2">
                 <span className="text-[11px] font-mono text-purple-400 font-bold uppercase">Account Onboarding</span>
-                <h4 className="text-xl font-black text-[#EAECEF]">Activation Fee</h4>
-                <div className="text-3xl font-black text-[#EAECEF] pt-2">$20.00 <span className="text-xs font-normal text-[#848E9C]">one-time</span></div>
+                <h4 className="text-xl font-black text-[#EAECEF]">Read-Only Access</h4>
+                <div className="text-3xl font-black text-cyan-400 pt-2">Locked <span className="text-xs font-normal text-[#848E9C]">payments disabled</span></div>
                 <p className="text-xs text-[#848E9C] pt-2">
-                  One-time onboarding and account verification fee. Assessed only upon qualifying live account activation.
+                  Account activation payments and live trading are currently disabled. Platform access is strictly read-only.
                 </p>
               </div>
               <ul className="text-xs text-slate-300 space-y-2 pt-4 border-t border-slate-800">

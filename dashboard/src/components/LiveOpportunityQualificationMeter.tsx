@@ -443,7 +443,7 @@ export const LiveOpportunityQualificationMeter: React.FC<LiveOpportunityQualific
 
   // Progression Stages (Section 3)
   const progressionStages = [
-    { num: 1, name: "Market Scanning", desc: "Live feed sync" },
+    { num: 1, name: "Market Scanning", desc: "Indicative feed check" },
     { num: 2, name: "Direction Identification", desc: "Trend bias" },
     { num: 3, name: "Momentum Confirmation", desc: "5m impulse" },
     { num: 4, name: "Volatility Validation", desc: "ATR range" },

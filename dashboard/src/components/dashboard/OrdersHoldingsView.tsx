@@ -228,7 +228,7 @@ export default function OrdersHoldingsView({
                       <td className="py-3.5 px-3 text-[11px] text-[#64748B]">
                         <span className="text-[#94A3B8] block">{(pos as any).origin_label || (pos as any).origin || "Ledger Store"}</span>
                         <span className="text-[9px] text-[#64748B] block truncate" title={pos.open_time || ""}>
-                          Synced: {pos.open_time ? new Date(pos.open_time).toLocaleDateString() : "Live Feed"}
+                          Synced: {pos.open_time ? new Date(pos.open_time).toLocaleDateString() : "Timestamp unavailable"}
                         </span>
                       </td>
                     </tr>

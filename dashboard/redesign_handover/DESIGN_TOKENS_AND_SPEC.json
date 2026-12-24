@@ -1,0 +1,70 @@
+{
+  "project": "BITDEX Website Redesign",
+  "framework": {
+    "next": "14.2.13",
+    "styling": "Tailwind CSS",
+    "font": "Inter"
+  },
+  "palette": {
+    "bg_canvas": "#0B0E11",
+    "bg_surface": "#151921",
+    "bg_card": "#1E2329",
+    "border_default": "#2B3139",
+    "text_primary": "#EAECEF",
+    "text_secondary": "#848E9C",
+    "accent_primary": "#00E5FF",
+    "accent_cta_bg": "bg-cyan-500 hover:bg-cyan-400 text-[#0B0E11]",
+    "status_positive": "#0ECB81",
+    "status_danger": "#F6465D"
+  },
+  "responsive_breakpoints": {
+    "mobile": "<640px",
+    "tablet": "640px-1024px",
+    "desktop": ">=1024px"
+  },
+  "safety_invariants": [
+    "Exness-only customer-facing broker experience",
+    "No Binance Pay / Binance / Bybit connection CTAs",
+    "No Activate Account ($20.00) payment CTAs",
+    "No simulated JEV or Tauric telemetry",
+    "No fabricated LIVE FEED or EXCHANGE VERIFIED labels",
+    "REAL_TRADING_PERMANENTLY_LOCKED = TRUE"
+  ],
+  "source_files_inventory": [
+    "src/app/api/backend/[...slug]/route.ts",
+    "src/app/layout.tsx",
+    "src/app/page.tsx",
+    "src/app/robots.ts",
+    "src/app/sitemap.ts",
+    "src/components/AdminPanel.tsx",
+    "src/components/CustomerPortal.tsx",
+    "src/components/FourEngineDecisionBoard.tsx",
+    "src/components/InstitutionalConsole.tsx",
+    "src/components/InstitutionalOrderLedger.tsx",
+    "src/components/InstitutionalTradingDashboard.tsx",
+    "src/components/LiveOpportunityQualificationMeter.tsx",
+    "src/components/LongTermStrategyView.tsx",
+    "src/components/MarketSuitabilityPanel.tsx",
+    "src/components/ProtectionCenter.tsx",
+    "src/components/PublicLandingPage.tsx",
+    "src/components/StrategyCard.tsx",
+    "src/components/StrategyCentre.tsx",
+    "src/components/StrategyDetail.tsx",
+    "src/components/StrategyPerformance.tsx",
+    "src/components/StrategyStatusBadge.tsx",
+    "src/components/UnifiedSignalDashboard.tsx",
+    "src/components/common/StatusBadge.tsx",
+    "src/components/dashboard/BalancesView.tsx",
+    "src/components/dashboard/CustomerSettingsView.tsx",
+    "src/components/dashboard/ExchangeConnectionsView.tsx",
+    "src/components/dashboard/FundingTransfersView.tsx",
+    "src/components/dashboard/HelpSupportView.tsx",
+    "src/components/dashboard/OrdersHoldingsView.tsx",
+    "src/components/dashboard/OverviewView.tsx",
+    "src/components/dashboard/TradingTerminalView.tsx",
+    "src/components/dashboard/ordersAdapter.ts",
+    "src/components/layout/SidebarNav.tsx",
+    "src/components/search/PairSearchSelector.tsx",
+    "src/components/trading/TradeExecutionModal.tsx"
+  ]
+}
