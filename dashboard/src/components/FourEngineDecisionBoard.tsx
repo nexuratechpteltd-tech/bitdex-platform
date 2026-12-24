@@ -177,18 +177,18 @@ export const FourEngineDecisionBoard: React.FC<FourEngineDecisionBoardProps> = (
     return () => clearInterval(interval);
   }, [selectedTimeframe]);
 
+  const authoritativeExpiryUtc = contract?.execution_plan?.validity?.expires_at_utc || contract?.valid_until_utc || null;
+  const parsedExpiryMs = authoritativeExpiryUtc ? Date.parse(authoritativeExpiryUtc) : NaN;
+  const hasValidExpiry = !Number.isNaN(parsedExpiryMs);
+
   useEffect(() => {
-    const rawExp = contract?.execution_plan?.validity?.expires_at_utc;
-    if (rawExp) {
-      const exp = Date.parse(rawExp);
-      if (!Number.isNaN(exp)) {
-        const diff = Math.floor((exp - Date.now()) / 1000);
-        setSecondsRemaining(diff > 0 ? diff : 0);
-        return;
-      }
+    if (hasValidExpiry) {
+      const diff = Math.floor((parsedExpiryMs - Date.now()) / 1000);
+      setSecondsRemaining(diff > 0 ? diff : 0);
+      return;
     }
     setSecondsRemaining(null);
-  }, [contract]);
+  }, [hasValidExpiry, parsedExpiryMs]);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -429,7 +429,7 @@ Notice: Live trading locked (Read-Only Analytical Output)`;
             {/* Card 1: Candle Closes In */}
             <div className="bg-[#1E2329] border border-[#2B3139] rounded-lg p-5">
               <span className="text-xs text-[#848E9C] font-mono font-medium block">
-                Candle closes in ({selectedTimeframe} candle)
+                Candle closes in ({selectedTimeframe} · local clock est.)
               </span>
               <div className="text-3xl font-bold font-mono text-[#EAECEF] mt-1 tabular-nums">
                 {formatCountdown(candleSecondsRemaining)}
@@ -443,7 +443,7 @@ Notice: Live trading locked (Read-Only Analytical Output)`;
               </span>
               <div className="text-3xl font-bold font-mono text-[#EAECEF] mt-1 flex items-baseline gap-2 tabular-nums">
                 <span>
-                  {contract.valid_until_utc ? new Date(contract.valid_until_utc).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }) + ' UTC' : 'Next Hour'}
+                  {hasValidExpiry ? new Date(parsedExpiryMs).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }) + ' UTC' : 'Unavailable'}
                 </span>
                 <span className={`text-xs font-normal font-sans ${secondsRemaining === 0 ? "text-rose-400 font-bold" : "text-[#848E9C]"}`}>
                   · {secondsRemaining === null ? "Unavailable" : secondsRemaining === 0 ? "EXPIRED" : `${formatCountdown(secondsRemaining)} left`}
