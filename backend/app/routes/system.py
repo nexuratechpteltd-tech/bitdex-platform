@@ -88,15 +88,18 @@ def _read_market_integrity_ro(now_epoch: float) -> Dict[str, Any]:
             live_max, delayed_max = market_integrity._thresholds(pname) if hasattr(market_integrity, "_thresholds") else (15.0, 60.0)
             pstate = getattr(market_integrity, "providers", {}).get(pname)
             conn_state = str(getattr(pstate, "connection_state", "UNAVAILABLE") or "UNAVAILABLE") if pstate is not None else "UNAVAILABLE"
-            is_connected = conn_state.upper() == "CONNECTED"
+            is_connected = conn_state.upper() in ("CONNECTED", "POLLING")
+            market_open = rec.get("market_open")
 
             # Classify strictly from provider_data_age_sec; never substitute receipt_ts
             if prov_age is None:
                 status = "UNAVAILABLE"
             else:
                 status = _mi_classify(prov_age, live_max, delayed_max, connected=is_connected)
+                if pname == "yahoo_fx_metals" and market_open is False and status == "LIVE":
+                    status = "STALE"
 
-            symbols_out.append({
+            sym_entry: Dict[str, Any] = {
                 "symbol": sym,
                 "provider_name": pname,
                 "source_classification": "PUBLIC_INDICATIVE",
@@ -106,7 +109,10 @@ def _read_market_integrity_ro(now_epoch: float) -> Dict[str, Any]:
                 "provider_data_age_sec": prov_age,
                 "server_receipt_age_sec": recv_age,
                 "status": status,
-            })
+            }
+            if market_open is not None:
+                sym_entry["market_open"] = bool(market_open)
+            symbols_out.append(sym_entry)
     except Exception:
         return {
             "source_classification": "PUBLIC_INDICATIVE",

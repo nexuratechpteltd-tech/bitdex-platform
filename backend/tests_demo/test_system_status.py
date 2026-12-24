@@ -203,3 +203,45 @@ def test_database_failure_and_query_failed_classifications(tmp_path):
     c.close()
     assert system_route._read_exness_connections_ro("user-a", bad)["status_source"] == "QUERY_FAILED"
     assert system_route._read_futures_kill_switch_ro("user-a", bad)["status_source"] == "QUERY_FAILED"
+
+
+def test_polling_provider_live_and_yahoo_market_closed_not_live(monkeypatch):
+    now = time.time()
+    p_poll_cg = ProviderState("coingecko", "rest_poll", "https://example")
+    p_poll_cg.connection_state = "POLLING"
+    p_poll_cg.last_message_ts = now - 5.0
+    p_poll_cg.last_success_ts = now - 5.0
+
+    p_poll_fx = ProviderState("yahoo_fx_metals", "rest_poll", "https://example")
+    p_poll_fx.connection_state = "POLLING"
+    p_poll_fx.last_message_ts = now - 5.0
+    p_poll_fx.last_success_ts = now - 5.0
+
+    monkeypatch.setattr(system_route.market_integrity, "providers", {"coingecko": p_poll_cg, "yahoo_fx_metals": p_poll_fx})
+    monkeypatch.setattr(
+        system_route.market_integrity,
+        "records",
+        {
+            "coingecko:BTC": {
+                "provider": "coingecko",
+                "symbol": "BTC",
+                "provider_ts": now - 5.0,
+                "receipt_ts": now - 2.0,
+                "last_success_ts": now - 2.0,
+            },
+            "yahoo_fx_metals:XAUUSD": {
+                "provider": "yahoo_fx_metals",
+                "symbol": "XAUUSD",
+                "provider_ts": now - 5.0,
+                "receipt_ts": now - 2.0,
+                "last_success_ts": now - 2.0,
+                "market_open": False,
+            },
+        },
+    )
+
+    out = system_route._read_market_integrity_ro(now)
+    by_sym = {s["symbol"]: s for s in out["symbols"]}
+    assert by_sym["BTC"]["status"] == "LIVE"
+    assert by_sym["XAUUSD"]["market_open"] is False
+    assert by_sym["XAUUSD"]["status"] != "LIVE"
