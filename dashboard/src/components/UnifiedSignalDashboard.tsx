@@ -6510,7 +6510,7 @@ const handleToggleActiveProfile = async (profileId: string, newState: boolean) =
                     <div className="lg:col-span-5 space-y-4">
                       {executionReceipt ? (
                         /* Execution Receipt & Live Order Tracker */
-                        <div className="p-5 rounded-2xl bg-[#151921] border border-emerald-500/40 space-y-4 animate-in fade-in">
+                        <div className="p-5 rounded-2xl bg-[#151921] border border-[#2B3139] space-y-4 animate-in fade-in">
                           <div className="flex items-center justify-between border-b border-[#2B3139] pb-3">
                             <div className="flex items-center gap-2">
                               <CheckCircle2 className="w-5 h-5 text-[#848E9C]" />
@@ -6521,7 +6521,7 @@ const handleToggleActiveProfile = async (profileId: string, newState: boolean) =
                             </div>
                             <span className={`px-2.5 py-1 rounded-full font-bold text-[10px] uppercase tracking-wider border ${
                               executionReceipt.status === "FILLED"
-                                ? "bg-emerald-950 text-emerald-300 border-emerald-500/50"
+                                ? "bg-[#1E2329] text-[#EAECEF] border-[#2B3139]"
                                 : executionReceipt.status === "OPEN"
                                 ? "bg-cyan-950 text-cyan-300 border-cyan-500/50"
                                 : "bg-amber-950 text-amber-300 border-amber-500/50"
@@ -6541,14 +6541,14 @@ const handleToggleActiveProfile = async (profileId: string, newState: boolean) =
                               <div className="p-1 rounded bg-[#1E2329] text-[#EAECEF] border border-[#2B3139]">{executionReceipt.exchange_order_id ? "Order ID Recorded" : "Order ID: Unavailable"}</div>
                               <div className={`p-1 rounded border ${
                                 executionReceipt.exchange_order_id
-                                  ? "bg-emerald-950 text-emerald-300 border-emerald-500/40"
+                                  ? "bg-[#1E2329] text-[#EAECEF] border-[#2B3139]"
                                   : "bg-slate-900 text-slate-500 border-slate-700"
                               }`}>
-                                {executionReceipt.exchange_order_id ? "✓ Accepted" : "○ Submitting"}
+                                {executionReceipt.exchange_order_id ? "ID Recorded" : "ID Not Recorded"}
                               </div>
                               <div className={`p-1 rounded border ${
                                 executionReceipt.status === "FILLED"
-                                  ? "bg-emerald-950 text-emerald-300 border-emerald-500/40"
+                                  ? "bg-[#1E2329] text-[#EAECEF] border-[#2B3139]"
                                   : executionReceipt.status === "OPEN"
                                   ? "bg-cyan-950 text-cyan-300 border-cyan-500/40"
                                   : "bg-slate-900 text-slate-400 border-slate-700"
@@ -6568,8 +6568,8 @@ const handleToggleActiveProfile = async (profileId: string, newState: boolean) =
                                   {executionReceipt.exchange_order_id || "Not recorded"}
                                 </span>
                               </div>
-                              <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/40 text-[9px] font-bold">
-                                MATCHING ENGINE ID
+                              <span className="px-2 py-0.5 rounded bg-[#1E2329] text-[#848E9C] border border-[#2B3139] text-[9px] font-bold">
+                                RECORDED ID
                               </span>
                             </div>
 
