@@ -143,6 +143,35 @@ class ExecutionGateway:
         self._halt_now([m])
         return {"coid": coid, "state": "UNKNOWN_HALTED", "mismatches": [m.to_dict()]}
 
+    def close(self, coid, reason):
+        """Closes the whole position opened by `coid`. Same gates as an entry (halt flag, kill switch CLOSE, demo account),
+        intent written and fsynced BEFORE the broker call, never retried, never resubmitted. An unknown outcome halts."""
+        st = self._states().get(coid)
+        if st is None or st["state"] not in ("SUBMITTED", "ADOPTED"):
+            raise ValueError("no live position for this client order id")
+        if self.halted():
+            raise Halted("execution halted; a human must clear the halt")
+        self._guard.require("CLOSE")
+        self._check_account()
+        ok, n, head, err = declog.verify_log(self._wal)
+        if not ok:
+            raise Halted("intent log invalid: " + str(err))
+        pos_side = st["side"]
+        self._w(self._wal, "CLOSE_INTENT", {"coid": coid, "instrument": st["instrument"], "side": pos_side, "size": st["size"],
+                                            "reason": str(reason)[:40], "t": self._clock()})
+        try:
+            self._b.close_position(coid, st["instrument"], pos_side, st["size"])
+        except (BrokerError, OrderRefused) as e:        # refused = nothing was sent, but the local and broker views disagree
+            refused = isinstance(e, OrderRefused)
+            kind = "CLOSE_REFUSED" if refused else "CLOSE_UNKNOWN"
+            self._w(self._wal, kind, {"coid": coid, "error": type(e).__name__})
+            m = Mismatch(MismatchClass.UNKNOWN_STATE, coid, "close refused by the broker port" if refused else "close outcome unknown")
+            self._halt_now([m])
+            return {"coid": coid, "state": kind + "_HALTED", "mismatches": [m.to_dict()]}
+        self.record_close(coid)
+        mm = self.reconcile_now()
+        return {"coid": coid, "state": "CLOSED", "mismatches": [m.to_dict() for m in mm]}
+
     def record_close(self, coid):
         """Bookkeeping only (an exit module reports that the broker closed it). Sends nothing."""
         self._w(self._wal, "CLOSED", {"coid": coid, "t": self._clock()})

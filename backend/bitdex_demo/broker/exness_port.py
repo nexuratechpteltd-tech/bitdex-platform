@@ -7,8 +7,9 @@ adapter, so a sync `runner(coro)` is injected too (asyncio.run by default). Safe
   * the lot size must already be a multiple of the adapter's 0.01 step (the adapter rounds silently, which would change risk);
   * the client order id travels as the adapter `comment` and `idempotency_key` (comment is cut at 32 characters);
   * the wrapper starts in dry-run: nothing is sent until a human calls arm_demo();
+  * the only close is a whole-position close of a position this system opened, found by its comment;
   * history is read only through an explicit, verified HistorySchema; without one history is "cannot tell" and the
-    gateway halts. Nothing here closes, cancels or resubmits anything."""
+    gateway halts. Nothing here cancels, modifies or resubmits anything."""
 from __future__ import annotations
 import asyncio
 from dataclasses import dataclass
@@ -117,6 +118,35 @@ class ExnessDemoBroker(BrokerPort):
         if status == "REJECTED":
             raise BrokerError("order rejected by the broker")
         return {"broker_order_id": str((res or {}).get("operation_id") or client_order_id), "status": status}
+
+    def close_position(self, entry_client_order_id, instrument, side, size):
+        """Whole-position close of the one position whose comment is the entry's client order id. Refuses anything
+        ambiguous: not armed, no match, several matches, wrong instrument, wrong side or a different volume."""
+        self._recheck()
+        if self._dry_run:
+            raise OrderRefused("dry-run: the wrapper is not armed")
+        if side not in ("BUY", "SELL"):
+            raise OrderRefused("side must be BUY or SELL")
+        sz = _dec(size)
+        if sz is None or sz <= 0:
+            raise OrderRefused("size must be positive")
+        mine = [p for p in self._run(self._a.get_open_positions()) if str(p.get("comment", "")) == entry_client_order_id]
+        if len(mine) != 1:
+            raise OrderRefused("expected exactly one open position for this client order id, found %d" % len(mine))
+        p = mine[0]
+        vol = _dec(repr(p.get("volume")))
+        if (p.get("instrument") or p.get("symbol")) != instrument or str(p.get("side", "")).upper() != side or vol != sz:
+            raise OrderRefused("the open position does not match the instrument, side and size to close")
+        ticket = str(p.get("ticket") or p.get("position_id") or "")
+        if not ticket:
+            raise OrderRefused("the open position has no ticket")
+        res = self._run(self._a.close_position(ticket, float(sz), dry_run=False)) or {}
+        if res.get("dry_run") is True:
+            raise BrokerError("adapter stayed in dry-run; nothing was closed")
+        code = res.get("http_status")
+        if code is not None and not (isinstance(code, int) and 200 <= code < 300):
+            raise BrokerError("close rejected by the broker")
+        return {"status": str(res.get("status", ""))}
 
     def fetch_positions(self):
         raw = self._run(self._a.get_open_positions())

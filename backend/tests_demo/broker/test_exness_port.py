@@ -61,6 +61,16 @@ class FakeAdapter:
                                     "t": self.clock()}, "event_time": "x"})
         return {"status": "FILLED", "operation_id": f"OP{self.n}"}
 
+    async def close_position(self, ticket, volume=None, dry_run=True):
+        self.close_requests = getattr(self, "close_requests", [])
+        self.close_requests.append((ticket, volume, dry_run))
+        if dry_run or self.live_execution_locked:
+            return {"status": "DRY_RUN", "dry_run": True}
+        if getattr(self, "close_http", 200) != 200:
+            return {"status": "REJECTED", "http_status": self.close_http, "dry_run": False}
+        self.positions = [p for p in self.positions if p["ticket"] != ticket]
+        return {"status": "closed", "http_status": 200, "dry_run": False}
+
     async def get_open_positions(self):
         return list(self.positions)
 
@@ -350,7 +360,7 @@ def test_only_the_wrapper_calls_the_adapters_order_method_and_only_inside_submit
                                                                       "close_partial_position", "modify_position",
                                                                       "attach_sl_tp", "modify_order"):
                     callers.append((fn.name, node.attr))
-    assert set(callers) <= {("submit_order", "submit_order")}      # no close / cancel / modify call exists at all
+    assert set(callers) <= {("submit_order", "submit_order"), ("close_position", "close_position")}   # no cancel / modify call exists at all
 
 
 def test_gateway_itself_refuses_a_non_positive_stop_even_with_a_broker_that_would_accept(tmp_path):
@@ -367,3 +377,100 @@ def test_find_order_cannot_tell_when_history_is_incomplete(e2e):
     a.history_error = BrokerHistoryPaginationError("x")
     with pytest.raises(BrokerError):
         b.find_order("BX999999-zzzzzzzzzz")
+
+
+# ---- close path -----------------------------------------------------------------------------------------
+COID = "BX000001-aaaaaaaaaa"
+
+
+def opened():
+    a, b = make()
+    b.submit_order(COID, "EURUSD", "BUY", "0.05", "1.1", "1.09")
+    return a, b
+
+
+def test_close_sends_the_ticket_and_the_exact_volume_with_dry_run_off():
+    a, b = opened()
+    b.close_position(COID, "EURUSD", "BUY", "0.05")
+    assert a.close_requests == [("P1", 0.05, False)] and a.positions == []
+
+
+def test_close_refused_when_not_armed():
+    a, b = make(armed=False)
+    with pytest.raises(OrderRefused):
+        b.close_position(COID, "EURUSD", "BUY", "0.05")
+    assert not hasattr(a, "close_requests")
+
+
+def test_close_refused_when_environment_is_not_demo_any_more():
+    a, b = opened()
+    a.environment = "REAL"
+    with pytest.raises(OrderRefused):
+        b.close_position(COID, "EURUSD", "BUY", "0.05")
+    assert not hasattr(a, "close_requests")
+
+
+@pytest.mark.parametrize("inst,side,size", [("GBPUSD", "BUY", "0.05"), ("EURUSD", "SELL", "0.05"), ("EURUSD", "BUY", "0.04"),
+                                            ("EURUSD", "BUY", "0.06"), ("EURUSD", "LONG", "0.05"), ("EURUSD", "BUY", "0")])
+def test_close_refused_when_the_position_does_not_match_exactly(inst, side, size):
+    a, b = opened()
+    with pytest.raises(OrderRefused):
+        b.close_position(COID, inst, side, size)
+    assert not hasattr(a, "close_requests") and len(a.positions) == 1
+
+
+def test_close_refused_when_no_position_or_several_match():
+    a, b = opened()
+    with pytest.raises(OrderRefused):
+        b.close_position("BX999999-zzzzzzzzzz", "EURUSD", "BUY", "0.05")
+    a.positions.append(dict(a.positions[0], ticket="P9", position_id="P9"))
+    with pytest.raises(OrderRefused):
+        b.close_position(COID, "EURUSD", "BUY", "0.05")
+    assert not hasattr(a, "close_requests")
+
+
+def test_close_that_the_adapter_left_in_dry_run_is_an_error_not_a_success():
+    a, b = opened()
+    a.live_execution_locked = True
+    with pytest.raises(BrokerError):
+        b.close_position(COID, "EURUSD", "BUY", "0.05")
+    assert len(a.positions) == 1
+
+
+def test_close_with_a_bad_http_status_is_an_error():
+    a, b = opened()
+    a.close_http = 500
+    with pytest.raises(BrokerError):
+        b.close_position(COID, "EURUSD", "BUY", "0.05")
+
+
+def test_gateway_close_end_to_end_clean(e2e):
+    w, a, b = e2e
+    w.gw.submit(gw_intent(), approved())
+    coid = a.positions[0]["comment"]
+    r = w.gw.close(coid, "CH_EXIT")
+    assert r["state"] == "CLOSED" and r["mismatches"] == [] and not w.gw.halted()
+    assert a.positions == [] and a.close_requests[0][2] is False
+    kinds = [__import__("json").loads(x)["kind"] for x in open(str(w.gw._wal))]
+    assert kinds.index("CLOSE_INTENT") < kinds.index("CLOSED")
+
+
+def test_gateway_cannot_close_twice_or_an_unknown_order(e2e):
+    w, a, b = e2e
+    w.gw.submit(gw_intent(), approved())
+    coid = a.positions[0]["comment"]
+    w.gw.close(coid, "CH_EXIT")
+    with pytest.raises(ValueError):
+        w.gw.close(coid, "CH_EXIT")
+    with pytest.raises(ValueError):
+        w.gw.close("NOPE", "CH_EXIT")
+    assert len(a.close_requests) == 1
+
+
+def test_close_when_the_broker_position_is_not_there_halts_and_is_not_retried(e2e):
+    w, a, b = e2e
+    w.gw.submit(gw_intent(), approved())
+    coid = a.positions[0]["comment"]
+    a.positions.clear()                                           # someone closed it by hand
+    r = w.gw.close(coid, "CH_EXIT")
+    assert r["state"] == "CLOSE_REFUSED_HALTED" and w.gw.halted() and not hasattr(a, "close_requests")

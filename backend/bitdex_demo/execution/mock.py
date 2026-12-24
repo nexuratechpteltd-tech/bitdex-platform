@@ -10,7 +10,8 @@ class MockBroker(BrokerPort):
         self._account, self._clock = account, clock
         self.orders, self.trades, self.positions = {}, [], {}
         self.stop_prices = {}
-        self.submit_calls = []          # every submit attempt, to prove no corrective orders were sent
+        self.submit_calls = []
+        self.close_calls = []          # every submit attempt, to prove no corrective orders were sent
         self.skew = 0.0
         self.slip = Decimal("0")
         self.commission, self.swap = Decimal("0.35"), Decimal("0")
@@ -54,6 +55,22 @@ class MockBroker(BrokerPort):
         if self.fault.get("timeout_after_accept"):
             raise BrokerTimeout("timed out after the broker accepted the order")
         return {"broker_order_id": bid}
+
+    def close_position(self, entry_client_order_id, instrument, side, size):
+        self.close_calls.append((entry_client_order_id, instrument, side, size))
+        if self.fault.get("close_timeout"):
+            raise BrokerTimeout("timed out; the close may or may not have happened")
+        if self.fault.get("close_ignored"):
+            return {"status": "ok"}                       # the broker says ok but does nothing
+        cur = self.positions.get(instrument)
+        if cur is None or cur[0] != side or cur[1] < Decimal(size):
+            raise BrokerError("no such position to close")
+        left = cur[1] - Decimal(size)
+        if left == 0:
+            self.positions.pop(instrument)
+        else:
+            self.positions[instrument] = (cur[0], left)
+        return {"status": "ok"}
 
     def find_order(self, client_order_id):
         if self.fault.get("find_error"):

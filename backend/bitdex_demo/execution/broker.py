@@ -21,6 +21,12 @@ class BrokerPort(abc.ABC):
     def submit_order(self, client_order_id: str, instrument: str, side: str, size: str, expected_price: str,
                      stop_price: str = None) -> dict: ...
 
+    def close_position(self, entry_client_order_id: str, instrument: str, side: str, size: str) -> dict:
+        """Closes ONE whole position opened by `entry_client_order_id` (side = the side of the position being closed).
+        Reached only through ExecutionGateway.close. The default refuses, so a broker must opt in."""
+        from .types import OrderRefused
+        raise OrderRefused("this broker cannot close positions")
+
     @abc.abstractmethod
     def find_order(self, client_order_id: str):
         """Returns BrokerOrder or None (definitively absent). Raises BrokerError when it cannot tell."""
