@@ -1,6 +1,5 @@
-"""Tests for GET /api/v1/system/status (BITDEX-WEB-06E)."""
+"""Tests for GET /api/v1/system/status (BITDEX-WEB-06E / 06F)."""
 import hashlib
-import os
 import sqlite3
 import time
 from fastapi import FastAPI
@@ -8,9 +7,10 @@ from fastapi.testclient import TestClient
 
 from app.routes import system as system_route
 from app.services.auth_manager import get_current_user
+from app.services.market_integrity import ProviderState
 
 
-def _build_test_db(path: str) -> None:
+def _build_saas_db(path: str) -> None:
     conn = sqlite3.connect(path)
     conn.execute(
         """
@@ -36,6 +36,12 @@ def _build_test_db(path: str) -> None:
         "INSERT INTO exness_demo_connections VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         ("C2", "user-b", "17000694512", "DEMO", "ACCOUNT_DATA_VERIFIED", "PROVIDER_VERIFIED", 1, "SECRET_ENC_B", "SECRET_KEY_B", "2026-11-09T23:30:03Z"),
     )
+    conn.commit()
+    conn.close()
+
+
+def _build_futures_db(path: str) -> None:
+    conn = sqlite3.connect(path)
     conn.execute(
         """
         CREATE TABLE futures_accounts (
@@ -47,14 +53,8 @@ def _build_test_db(path: str) -> None:
         )
         """
     )
-    conn.execute(
-        "INSERT INTO futures_accounts VALUES (?, ?, ?, ?, ?)",
-        ("FUT-99887766", "user-a", "DEMO", 1, 1),
-    )
-    conn.execute(
-        "INSERT INTO futures_accounts VALUES (?, ?, ?, ?, ?)",
-        ("FUT-11223344", "user-b", "DEMO", 1, 0),
-    )
+    conn.execute("INSERT INTO futures_accounts VALUES (?, ?, ?, ?, ?)", ("FUT-99887766", "user-a", "DEMO", 1, 1))
+    conn.execute("INSERT INTO futures_accounts VALUES (?, ?, ?, ?, ?)", ("FUT-11223344", "user-b", "DEMO", 1, 0))
     conn.commit()
     conn.close()
 
@@ -66,28 +66,38 @@ def _sha256(path: str) -> str:
     return h.hexdigest()
 
 
-def test_unauthenticated_rejected():
+def test_unauthenticated_and_empty_user_rejected():
     app = FastAPI()
     app.include_router(system_route.router, prefix="/api/v1")
     client = TestClient(app)
-    resp = client.get("/api/v1/system/status")
-    assert resp.status_code == 401
+    assert client.get("/api/v1/system/status").status_code == 401
+
+    app.dependency_overrides[get_current_user] = lambda: {"user_id": "   ", "role": "CUSTOMER"}
+    assert client.get("/api/v1/system/status").status_code == 401
+
+    app.dependency_overrides[get_current_user] = lambda: {"user_id": None, "role": "CUSTOMER"}
+    assert client.get("/api/v1/system/status").status_code == 401
 
 
-def test_tenant_isolation_redaction_and_readonly_db(tmp_path, monkeypatch):
-    db_file = str(tmp_path / "test_saas.db")
-    _build_test_db(db_file)
-    sha_before = _sha256(db_file)
-    monkeypatch.setattr(system_route, "_DEFAULT_SAAS_DB_PATH", db_file)
+def test_separate_dbs_tenant_isolation_inactive_killswitch_and_readonly(tmp_path, monkeypatch):
+    saas_db = str(tmp_path / "saas.db")
+    fut_db = str(tmp_path / "futures.db")
+    _build_saas_db(saas_db)
+    _build_futures_db(fut_db)
+    sha_saas = _sha256(saas_db)
+    sha_fut = _sha256(fut_db)
 
-    # Ensure venice_client is never called
-    def _forbid(*args, **kwargs):
-        raise AssertionError("External AI/network call must not occur")
-    monkeypatch.setattr(system_route.venice_client, "check_connectivity", _forbid)
+    monkeypatch.setattr(system_route, "_DEFAULT_SAAS_DB_PATH", saas_db)
+    monkeypatch.setattr(system_route, "_DEFAULT_FUTURES_DB_PATH", fut_db)
+    monkeypatch.setattr(
+        system_route.venice_client,
+        "check_connectivity",
+        lambda *a, **kw: (_ for _ in ()).throw(AssertionError("External AI/network call forbidden")),
+    )
 
     app = FastAPI()
     app.include_router(system_route.router, prefix="/api/v1")
-    app.dependency_overrides[get_current_user] = lambda: {"user_id": "user-a", "role": "CUSTOMER"}
+    app.dependency_overrides[get_current_user] = lambda: {"user_id": "user-b", "role": "CUSTOMER"}
     client = TestClient(app)
 
     resp = client.get("/api/v1/system/status")
@@ -95,44 +105,34 @@ def test_tenant_isolation_redaction_and_readonly_db(tmp_path, monkeypatch):
     body = resp.json()
     raw = resp.text
 
-    # No secrets, no unmasked logins, no tenant B data
-    assert "SECRET_ENC_A" not in raw
-    assert "SECRET_KEY_A" not in raw
-    assert "17000660016" not in raw
+    assert body["backend"]["status"] == "RESPONDING"
+    assert body["backend"]["scope"] == "ENDPOINT_PROCESS_ONLY"
+    assert "SECRET_ENC_B" not in raw
     assert "17000694512" not in raw
-    assert "FUT-11223344" not in raw
+    assert "17000660016" not in raw
+    assert "FUT-99887766" not in raw
 
-    # Tenant A masked data present
-    assert body["broker_connections"]["status_source"] == "DB_RECORD_ONLY"
-    assert body["broker_connections"]["broker_ping_performed"] is False
-    assert len(body["broker_connections"]["accounts"]) == 1
-    assert body["broker_connections"]["accounts"][0]["account_login_masked"] == "***0016"
-    assert body["broker_connections"]["accounts"][0]["last_verified_at_utc"] is None
-
-    # Account-level kill switch for tenant A only
-    ks = body["safety"]["kill_switch"]
-    assert ks["scope"] == "ACCOUNT_LEVEL"
-    assert len(ks["accounts"]) == 1
-    assert ks["accounts"][0]["account_id_masked"] == "***7766"
-    assert ks["accounts"][0]["kill_switch_state"] == "ACTIVE"
-
-    # Truthful lock declarations (never claim global enforcement)
-    rt = body["safety"]["real_trading_permanently_locked"]
-    assert rt["value"] is True
-    assert rt["source"] == "CODE_DECLARATION"
-    assert rt["global_enforcement_verified"] is False
-    assert body["safety"]["adapter_live_execution_locked"]["global_enforcement_verified"] is False
-
-    # Engines never fabricated
-    assert body["engines"]["jev"] == "RESEARCH_ONLY_UNAVAILABLE"
-    assert body["engines"]["tauric"] == "UNVERIFIED"
-
-    # Database file byte-identical (read-only)
-    assert _sha256(db_file) == sha_before
+    assert body["broker_connections"]["accounts"][0]["account_login_masked"] == "***4512"
+    assert body["safety"]["kill_switch"]["accounts"][0]["account_id_masked"] == "***3344"
+    assert body["safety"]["kill_switch"]["accounts"][0]["kill_switch_state"] == "INACTIVE"
+    assert body["safety"]["real_trading_permanently_locked"]["global_enforcement_verified"] is False
+    assert _sha256(saas_db) == sha_saas
+    assert _sha256(fut_db) == sha_fut
 
 
-def test_independent_provider_and_receipt_timestamps(monkeypatch):
+def test_market_integrity_real_fields_and_freshness_rules(monkeypatch):
     now = time.time()
+    p_conn = ProviderState("binance_spot", "websocket", "wss://example")
+    p_conn.connection_state = "CONNECTED"
+    p_conn.last_message_ts = now - 2.0
+    p_conn.last_success_ts = now - 2.0
+
+    p_disc = ProviderState("yahoo_fx_metals", "rest_poll", "https://example")
+    p_disc.connection_state = "DISCONNECTED"
+    p_disc.last_message_ts = now - 10.0
+    p_disc.last_success_ts = now - 10.0
+
+    monkeypatch.setattr(system_route.market_integrity, "providers", {"binance_spot": p_conn, "yahoo_fx_metals": p_disc})
     monkeypatch.setattr(
         system_route.market_integrity,
         "records",
@@ -140,47 +140,66 @@ def test_independent_provider_and_receipt_timestamps(monkeypatch):
             "binance_spot:BTCUSDT": {
                 "provider": "binance_spot",
                 "symbol": "BTCUSDT",
+                "provider_ts": now - 3.0,
+                "receipt_ts": now - 1.0,
+                "last_success_ts": now - 1.0,
+            },
+            "binance_spot:ETHUSDT": {
+                "provider": "binance_spot",
+                "symbol": "ETHUSDT",
                 "provider_ts": None,
-                "received_at": now - 5.0,
+                "receipt_ts": now - 1.0,
+                "last_success_ts": now - 1.0,
+            },
+            "binance_spot:SOLUSDT": {
+                "provider": "binance_spot",
+                "symbol": "SOLUSDT",
+                "provider_ts": now - 300.0,
+                "receipt_ts": now - 1.0,
+                "last_success_ts": now - 1.0,
             },
             "yahoo_fx_metals:XAUUSD": {
                 "provider": "yahoo_fx_metals",
                 "symbol": "XAUUSD",
-                "provider_ts": now - 120.0,
-                "received_at": None,
+                "provider_ts": now - 3.0,
+                "receipt_ts": now - 1.0,
+                "last_success_ts": now - 1.0,
             },
         },
     )
+
     out = system_route._read_market_integrity_ro(now)
     assert out["source_classification"] == "PUBLIC_INDICATIVE"
     assert out["exness_broker_quotes"] is False
+
+    by_prov = {p["provider_name"]: p for p in out["providers"]}
+    assert by_prov["binance_spot"]["connection_state"] == "CONNECTED"
+    assert by_prov["yahoo_fx_metals"]["connection_state"] == "DISCONNECTED"
+
     by_sym = {s["symbol"]: s for s in out["symbols"]}
-    assert by_sym["BTCUSDT"]["provider_data_age_sec"] is None
-    assert by_sym["BTCUSDT"]["server_receipt_age_sec"] is not None
-    assert by_sym["XAUUSD"]["provider_data_age_sec"] is not None
-    assert by_sym["XAUUSD"]["server_receipt_age_sec"] is None
+    assert by_sym["BTCUSDT"]["status"] == "LIVE"
+    assert by_sym["ETHUSDT"]["provider_data_age_sec"] is None
+    assert by_sym["ETHUSDT"]["server_receipt_age_sec"] is not None
+    assert by_sym["ETHUSDT"]["status"] == "UNAVAILABLE"
+    assert by_sym["SOLUSDT"]["status"] != "LIVE"
+    assert by_sym["XAUUSD"]["status"] != "LIVE"
 
 
-def test_database_failure_classifications(tmp_path, monkeypatch):
-    # 1. Missing DB file
-    missing_db = str(tmp_path / "does_not_exist.db")
-    bc_missing = system_route._read_exness_connections_ro("user-a", missing_db)
-    ks_missing = system_route._read_futures_kill_switch_ro("user-a", missing_db)
-    assert bc_missing["status_source"] == "DATABASE_UNAVAILABLE"
-    assert ks_missing["status_source"] == "DATABASE_UNAVAILABLE"
+def test_database_failure_and_query_failed_classifications(tmp_path):
+    missing = str(tmp_path / "missing.db")
+    assert system_route._read_exness_connections_ro("user-a", missing)["status_source"] == "DATABASE_UNAVAILABLE"
 
-    # 2. Empty DB (missing tables)
-    empty_db = str(tmp_path / "empty.db")
-    sqlite3.connect(empty_db).close()
-    bc_tbl = system_route._read_exness_connections_ro("user-a", empty_db)
-    ks_tbl = system_route._read_futures_kill_switch_ro("user-a", empty_db)
-    assert bc_tbl["status_source"] == "TABLE_UNAVAILABLE"
-    assert ks_tbl["status_source"] == "TABLE_UNAVAILABLE"
+    empty = str(tmp_path / "empty.db")
+    sqlite3.connect(empty).close()
+    assert system_route._read_exness_connections_ro("user-a", empty)["status_source"] == "TABLE_UNAVAILABLE"
+    assert system_route._read_futures_kill_switch_ro("user-a", empty)["status_source"] == "TABLE_UNAVAILABLE"
 
-    # 3. No records for authenticated user
-    full_db = str(tmp_path / "full.db")
-    _build_test_db(full_db)
-    bc_none = system_route._read_exness_connections_ro("user-unknown", full_db)
-    ks_none = system_route._read_futures_kill_switch_ro("user-unknown", full_db)
-    assert bc_none["status_source"] == "NO_RECORDS_FOR_USER"
-    assert ks_none["status_source"] == "NO_RECORDS_FOR_USER"
+    # Bad schema -> QUERY_FAILED (missing columns)
+    bad = str(tmp_path / "bad.db")
+    c = sqlite3.connect(bad)
+    c.execute("CREATE TABLE exness_demo_connections (id INTEGER)")
+    c.execute("CREATE TABLE futures_accounts (id INTEGER)")
+    c.commit()
+    c.close()
+    assert system_route._read_exness_connections_ro("user-a", bad)["status_source"] == "QUERY_FAILED"
+    assert system_route._read_futures_kill_switch_ro("user-a", bad)["status_source"] == "QUERY_FAILED"

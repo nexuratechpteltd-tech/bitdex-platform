@@ -24,13 +24,13 @@ async def test_venice_connection():
     return await venice_client.check_connectivity()
 
 
-# ── Read-Only Truthful System Status (BITDEX-WEB-06E) ─────────────────────────
+# ── Read-Only Truthful System Status (BITDEX-WEB-06E / 06F) ──────────────────
 from datetime import datetime, timezone
 import os
 import sqlite3
 import time
 from typing import Any, Dict, List, Optional
-from fastapi import Depends
+from fastapi import Depends, HTTPException
 from ..services.auth_manager import get_current_user
 from ..services.market_integrity import market_integrity, classify as _mi_classify
 
@@ -39,6 +39,7 @@ _DEFAULT_SAAS_DB_PATH = os.path.join(
     "data",
     "tauric_saas.db",
 )
+_DEFAULT_FUTURES_DB_PATH = _DEFAULT_SAAS_DB_PATH
 
 
 def _mask_id(val: Optional[Any]) -> Optional[str]:
@@ -64,35 +65,44 @@ def _read_market_integrity_ro(now_epoch: float) -> Dict[str, Any]:
     symbols_out: List[Dict[str, Any]] = []
     try:
         for pname, pstate in sorted(getattr(market_integrity, "providers", {}).items()):
-            connected = bool(getattr(pstate, "connected", False))
-            last_prov_ts = getattr(pstate, "last_provider_ts", None)
-            last_recv_ts = getattr(pstate, "last_message_at", None) or getattr(pstate, "last_rx", None)
+            conn_state = str(getattr(pstate, "connection_state", "UNAVAILABLE") or "UNAVAILABLE")
+            last_msg_ts = getattr(pstate, "last_message_ts", None)
+            last_ok_ts = getattr(pstate, "last_success_ts", None)
             providers_out.append({
                 "provider_name": pname,
                 "source_classification": "PUBLIC_INDICATIVE",
-                "connection_state": "CONNECTED" if connected else "DISCONNECTED",
-                "last_provider_message_utc": _epoch_to_iso(last_prov_ts),
-                "last_server_receipt_utc": _epoch_to_iso(last_recv_ts),
+                "connection_state": conn_state,
+                "last_message_utc": _epoch_to_iso(last_msg_ts),
+                "last_success_utc": _epoch_to_iso(last_ok_ts),
             })
 
         for _key, rec in sorted(getattr(market_integrity, "records", {}).items()):
             pname = rec.get("provider")
             sym = rec.get("symbol")
             prov_ts = rec.get("provider_ts")
-            recv_ts = rec.get("received_at")
+            recv_ts = rec.get("receipt_ts")
+            last_ok_ts = rec.get("last_success_ts")
             prov_age = round(max(0.0, now_epoch - float(prov_ts)), 3) if prov_ts is not None else None
             recv_age = round(max(0.0, now_epoch - float(recv_ts)), 3) if recv_ts is not None else None
+
             live_max, delayed_max = market_integrity._thresholds(pname) if hasattr(market_integrity, "_thresholds") else (15.0, 60.0)
             pstate = getattr(market_integrity, "providers", {}).get(pname)
-            connected = bool(getattr(pstate, "connected", False)) if pstate is not None else False
-            effective_age = recv_age if recv_age is not None else prov_age
-            status = _mi_classify(effective_age, live_max, delayed_max, connected=connected) if effective_age is not None else "UNAVAILABLE"
+            conn_state = str(getattr(pstate, "connection_state", "UNAVAILABLE") or "UNAVAILABLE") if pstate is not None else "UNAVAILABLE"
+            is_connected = conn_state.upper() == "CONNECTED"
+
+            # Classify strictly from provider_data_age_sec; never substitute receipt_ts
+            if prov_age is None:
+                status = "UNAVAILABLE"
+            else:
+                status = _mi_classify(prov_age, live_max, delayed_max, connected=is_connected)
+
             symbols_out.append({
                 "symbol": sym,
                 "provider_name": pname,
                 "source_classification": "PUBLIC_INDICATIVE",
                 "provider_timestamp_utc": _epoch_to_iso(prov_ts),
                 "server_receipt_timestamp_utc": _epoch_to_iso(recv_ts),
+                "last_success_timestamp_utc": _epoch_to_iso(last_ok_ts),
                 "provider_data_age_sec": prov_age,
                 "server_receipt_age_sec": recv_age,
                 "status": status,
@@ -201,17 +211,21 @@ async def get_truthful_system_status(
     user: Dict[str, Any] = Depends(get_current_user),
 ) -> Dict[str, Any]:
     """Strictly read-only system status endpoint. Zero broker, AI, or external network calls."""
+    raw_uid = user.get("user_id") if isinstance(user, dict) else None
+    user_id = str(raw_uid).strip() if raw_uid is not None else ""
+    if not user_id:
+        raise HTTPException(status_code=401, detail="Invalid authenticated user identity.")
+
     now_epoch = time.time()
-    user_id = str(user.get("user_id") or "")
-    db_path = _DEFAULT_SAAS_DB_PATH
     return {
         "backend": {
-            "status": "ONLINE",
+            "status": "RESPONDING",
+            "scope": "ENDPOINT_PROCESS_ONLY",
             "checked_at_utc": _epoch_to_iso(now_epoch),
             "source": "ACTUAL_BACKEND_OBSERVATION",
         },
         "market_data": _read_market_integrity_ro(now_epoch),
-        "broker_connections": _read_exness_connections_ro(user_id, db_path),
+        "broker_connections": _read_exness_connections_ro(user_id, _DEFAULT_SAAS_DB_PATH),
         "safety": {
             "real_trading_permanently_locked": {
                 "value": True,
@@ -223,7 +237,7 @@ async def get_truthful_system_status(
                 "scope": "ADAPTER_DEFAULT_ONLY",
                 "global_enforcement_verified": False,
             },
-            "kill_switch": _read_futures_kill_switch_ro(user_id, db_path),
+            "kill_switch": _read_futures_kill_switch_ro(user_id, _DEFAULT_FUTURES_DB_PATH),
         },
         "engines": {
             "tauric": "UNVERIFIED",
