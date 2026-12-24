@@ -469,7 +469,7 @@ export default function CustomerPortal({ token, user, onSignOut, children, onSwi
   const [jevTelemetry, setJevTelemetry] = useState<any>({
     status: "READY",
     is_active: false,
-    model: "jev-micro-risk-v1",
+    model: "Unavailable (Research Only)",
     requests_today: null,
     tokens_today: null,
     cost_usd: null,
@@ -869,7 +869,7 @@ export default function CustomerPortal({ token, user, onSignOut, children, onSwi
   const handleFeedRefresh = () => {
     setIsFeedRefreshing(true);
     setTauricTelemetry((prev: any) => ({ ...prev, is_active: true, requests_today: prev.requests_today + 1 }));
-    setJevTelemetry((prev: any) => ({ ...prev, is_active: true, requests_today: prev.requests_today + 1 }));
+    // JEV client-side telemetry simulation removed (research-only backend)
     
     // Dispatch custom event to trigger refresh in UnifiedSignalDashboard if present
     if (typeof window !== "undefined") {
@@ -880,7 +880,7 @@ export default function CustomerPortal({ token, user, onSignOut, children, onSwi
       setIsFeedRefreshing(false);
       setFeedLastSync(new Date().toLocaleTimeString());
       setTauricTelemetry((prev: any) => ({ ...prev, is_active: false }));
-      setJevTelemetry((prev: any) => ({ ...prev, is_active: false }));
+      // JEV client-side telemetry simulation removed
       setFeedback({ type: "success", message: "Live quantitative stream synchronized successfully." });
     }, 1200);
   };
@@ -1680,7 +1680,7 @@ export default function CustomerPortal({ token, user, onSignOut, children, onSwi
           <div className="flex items-center gap-5 shrink-0">
             <span className="bg-[#10B981]/15 text-[#10B981] border border-[#10B981]/30 px-2 py-0.5 rounded text-[10px] font-bold tracking-wider flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
-              LIVE FEED
+              INDICATIVE FEED
             </span>
             {tickerItems && tickerItems.length > 0 ? (
               tickerItems.slice(0, 8).map((t: any) => {

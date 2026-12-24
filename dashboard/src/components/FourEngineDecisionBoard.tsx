@@ -459,7 +459,7 @@ Notice: Live trading locked (Read-Only Analytical Output)`;
                 </span>
                 <span className="text-xs text-[#0ECB81] font-medium font-sans flex items-center gap-1">
                   <span className="w-2 h-2 rounded-full bg-[#0ECB81] animate-pulse"></span>
-                  <span>Live Feed</span>
+                  <span>Indicative Feed</span>
                 </span>
               </div>
             </div>
@@ -503,7 +503,7 @@ Notice: Live trading locked (Read-Only Analytical Output)`;
                       )}
                     </div>
                     <span className="text-[10px] px-2 py-0.5 rounded bg-[#0ECB81]/15 text-[#0ECB81] border border-[#0ECB81]/30">
-                      20% Allocation
+                      Illustrative Split (20%)
                     </span>
                   </div>
                 )}
@@ -520,7 +520,7 @@ Notice: Live trading locked (Read-Only Analytical Output)`;
                       )}
                     </div>
                     <span className="text-[10px] px-2 py-0.5 rounded bg-[#0ECB81]/15 text-[#0ECB81] border border-[#0ECB81]/30">
-                      30% Allocation
+                      Illustrative Split (30%)
                     </span>
                   </div>
                 )}
@@ -537,7 +537,7 @@ Notice: Live trading locked (Read-Only Analytical Output)`;
                       )}
                     </div>
                     <span className="text-[10px] px-2 py-0.5 rounded bg-[#0ECB81]/15 text-[#0ECB81] border border-[#0ECB81]/30">
-                      50% Allocation
+                      Illustrative Split (50%)
                     </span>
                   </div>
                 )}
@@ -553,7 +553,7 @@ Notice: Live trading locked (Read-Only Analytical Output)`;
                     </span>
                   </div>
                   <span className="text-[10px] text-[#00E5FF] font-mono">
-                    Mid Market · Live Feed
+                    Mid Market · Indicative Feed
                   </span>
                 </div>
 
@@ -770,23 +770,23 @@ Notice: Live trading locked (Read-Only Analytical Output)`;
                   <div>
                     <span className="text-[10px] text-[#848E9C] font-bold uppercase tracking-wider block font-mono">Evidence</span>
                     <p className="text-xs text-[#EAECEF] leading-relaxed mt-0.5">
-                      {engines?.tauric?.summary || "Deep multi-agent structural analysis completed."}
+                      {engines?.tauric?.summary || "No result"}
                     </p>
                   </div>
                   <div>
                     <span className="text-[10px] text-[#848E9C] font-bold uppercase tracking-wider block font-mono">Limitations</span>
                     <p className="text-xs text-[#848E9C] leading-relaxed mt-0.5">
-                      Slower, deep-research layer. Confidence: {engines?.tauric?.confidence || 80}%.
+                      Slower, deep-research layer. Confidence: {engines?.tauric?.confidence != null ? `${engines.tauric.confidence}%` : "Unavailable"}.
                     </p>
                   </div>
                   <div className="font-mono text-xs bg-[#1E2329] px-2.5 py-1.5 rounded border border-[#2B3139] flex items-center justify-between">
                     <span className="text-[10px] text-[#848E9C] uppercase font-bold tracking-wider">Quant Confidence</span>
-                    <span className="font-bold text-[#00E5FF] tabular-nums">{renderAsciiBar(engines?.tauric?.confidence || 80)}</span>
+                    <span className="font-bold text-[#00E5FF] tabular-nums">{engines?.tauric?.confidence != null ? renderAsciiBar(engines.tauric.confidence) : "Unavailable"}</span>
                   </div>
                 </div>
                 <div className="pt-3 mt-3 border-t border-[#2B3139] text-[11px] text-[#848E9C] font-mono flex items-center justify-between">
                   <span>Horizon: {engines?.tauric?.horizon || "1h-4h"}</span>
-                  <span className="text-[#00E5FF] font-bold">Multi-Agent</span>
+                  <span className="text-[#00E5FF] font-bold">Research Engine</span>
                 </div>
               </div>
 
@@ -829,12 +829,12 @@ Notice: Live trading locked (Read-Only Analytical Output)`;
                   <div>
                     <span className="text-[10px] text-[#848E9C] font-bold uppercase tracking-wider block font-mono">Limitations</span>
                     <p className="text-xs text-[#848E9C] leading-relaxed mt-0.5">
-                      Fast layer, more sensitive to short-term noise. Confidence: {engines?.jev?.confidence || 75}%.
+                      Fast layer, more sensitive to short-term noise. Confidence: {engines?.jev?.confidence != null ? `${engines.jev.confidence}%` : "Unavailable"}.
                     </p>
                   </div>
                   <div className="font-mono text-xs bg-[#1E2329] px-2.5 py-1.5 rounded border border-[#2B3139] flex items-center justify-between">
                     <span className="text-[10px] text-[#848E9C] uppercase font-bold tracking-wider">Quant Confidence</span>
-                    <span className="font-bold text-[#0ECB81] tabular-nums">{renderAsciiBar(engines?.jev?.confidence || 75)}</span>
+                    <span className="font-bold text-[#0ECB81] tabular-nums">{engines?.jev?.confidence != null ? renderAsciiBar(engines.jev.confidence) : "Unavailable"}</span>
                   </div>
                 </div>
                 <div className="pt-3 mt-3 border-t border-[#2B3139] text-[11px] text-[#848E9C] font-mono flex items-center justify-between">
@@ -887,7 +887,7 @@ Notice: Live trading locked (Read-Only Analytical Output)`;
                   </div>
                   <div className="font-mono text-xs bg-[#1E2329] px-2.5 py-1.5 rounded border border-[#2B3139] flex items-center justify-between">
                     <span className="text-[10px] text-[#848E9C] uppercase font-bold tracking-wider">Quant Confidence</span>
-                    <span className="font-bold text-[#F0B90B] tabular-nums">{renderAsciiBar(engines?.cipher?.confidence || 85)}</span>
+                    <span className="font-bold text-[#F0B90B] tabular-nums">{engines?.cipher?.confidence != null ? renderAsciiBar(engines.cipher.confidence) : "Unavailable"}</span>
                   </div>
                 </div>
                 <div className="pt-3 mt-3 border-t border-[#2B3139] text-[11px] text-[#848E9C] font-mono flex items-center justify-between">
